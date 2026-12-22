@@ -1,0 +1,7 @@
+{
+  // Cloudflare Workers で dist を静的サイトとして配信する設定。name はダッシュボードのプロジェクト名と同じにする
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "hodoku",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

@@ -29,15 +29,17 @@ npm run build    # dist/ に出力
 
 練習用の Colab ノートブックは `notebooks/` にある。本文の `<ColabBadge notebook="ファイル名" />` は GitHub の `main` にあるものを開くので、変更はプッシュすると反映される。
 
-## 公開（GitHub + Cloudflare Pages）
+## 公開（GitHub + Cloudflare Workers）
 
-Cloudflare のダッシュボードで Pages のプロジェクトを作り、GitHub のリポジトリを接続する。push のたびに自動で公開される。
+Cloudflare のダッシュボードで Workers のプロジェクトを作り、GitHub のリポジトリを接続する。push のたびに自動で公開される。配信の設定は `wrangler.jsonc`。
 
 | 項目 | 値 |
 | --- | --- |
+| プロジェクト名 | `hodoku`（`wrangler.jsonc` の `name` と同じにする） |
 | ビルドコマンド | `npm run build` |
-| 出力ディレクトリ | `dist` |
-| 環境変数 `SITE_URL` | 公開URL（例 `https://<プロジェクト名>.pages.dev`）。sitemap と OGP に使う |
+| デプロイコマンド | `npx wrangler deploy` |
+| パス | `/` |
+| ビルド時の変数 `SITE_URL` | 公開URL（例 `https://hodoku.<サブドメイン>.workers.dev`）。sitemap と OGP に使う。後からでよい |
 | Node.js | `.node-version` で指定ずみ |
 
-Cloudflare の公式文書は、新しい Astro サイトには Workers を案内している（2026-12 時点）。このサイトは純粋な静的ファイルなので、移すときも `dist` を配信先に指定するだけでよい。
+Pages で公開する場合は、出力ディレクトリに `dist` を指定する。
