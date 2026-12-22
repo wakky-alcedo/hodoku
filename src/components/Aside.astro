@@ -1,0 +1,9 @@
+---
+/** 必要な人だけ開く補足。詳しい人の邪魔をせず、初めての人を置いていかないための部品 */
+interface Props { title: string }
+---
+<details class="aside"><summary>{Astro.props.title}</summary><div><slot /></div></details>
+<style>
+  .aside { border-left: 3px solid var(--line); padding-left: 1.1rem; margin-block: 1.75rem; font-size: 1rem; }
+  summary { cursor: pointer; color: var(--ai-text); font-weight: 700; }
+</style>

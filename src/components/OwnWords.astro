@@ -1,0 +1,23 @@
+---
+/** 自分の言葉で説明してもらい、そのあとで見本と観点を見せる */
+interface Props { id: string; ask: string; checks: string[]; recall?: string }
+const { id, ask, checks, recall } = Astro.props;
+---
+<hd-own-words class="w" data-id={id} data-recall={recall}>
+  <p class="ask">{ask}</p>
+  <p class="recall" hidden></p>
+  <textarea aria-label={ask} placeholder="友だちに話すつもりで。単語だけでもかまいません"></textarea>
+  <div class="row"><button type="button" class="btn go">書けたので見くらべる</button><span class="note">入力はこの端末にだけ保存されます</span></div>
+  <div class="answer" hidden>
+    <p><b>自分の説明に入っているものへチェック</b></p>
+    {checks.map((c) => <label class="ck"><input type="checkbox" /> <span>{c}</span></label>)}
+    <p class="score" aria-live="polite"></p>
+    <p><b>見本</b></p>
+    <slot />
+  </div>
+</hd-own-words>
+<script>import '../widgets/own-words.ts';</script>
+<style>
+  .ck { display: grid; grid-template-columns: auto 1fr; gap: .6rem; margin-block: .5rem; cursor: pointer; }
+  .ck input { width: 1.2rem; height: 1.2rem; margin-top: .25rem; accent-color: var(--moegi); }
+</style>

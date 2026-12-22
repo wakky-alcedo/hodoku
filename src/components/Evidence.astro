@@ -1,0 +1,15 @@
+---
+/** 主張の根拠。何を調べた研究か（本文）と、どこまで言えるか（limit）を必ずセットで書く */
+interface Props { source: string; href: string; limit?: string }
+const { source, href, limit } = Astro.props;
+---
+<aside class="ev">
+  <div class="b"><slot /></div>
+  {limit && <p><b>どこまで言えるか</b>　{limit}</p>}
+  <p class="src"><a href={href}>{source}</a></p>
+</aside>
+<style>
+  .ev { border-top: 2px solid var(--ink); padding-top: .9rem; margin-block: 2.25rem; font-size: .9375rem; line-height: 1.85; }
+  .ev :global(p) { margin-block: .4rem; }
+  .src { font-size: .875rem; }
+</style>

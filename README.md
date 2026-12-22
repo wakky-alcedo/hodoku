@@ -1,0 +1,36 @@
+# ほどく
+
+ややこしいことを、自分の手で動かしながら理解するための解説サイト。
+Astro + MDX の静的サイトで、図はすべて依存なしの TypeScript と SVG で描いている。
+
+## 開発
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm test         # 計算部分（量子状態・月の満ち欠け・統計）のテスト
+npm run check    # 型チェック
+npm run build    # dist/ に出力
+```
+
+## 解説を1本足す
+
+1. 計算があれば `src/lib/` に書き、`tests/` で解析解とくらべる
+2. 図を `src/widgets/<名前>.ts` に作る（カスタム要素 `hd-<名前>`。`base.ts` の `Widget` を継承）
+3. `src/content/articles/<slug>.mdx` を書く。`<Widget name="<名前>" />` で図が入り、そのページだけで読み込まれる
+4. 書きかけは frontmatter に `draft: true`（本番ビルドから外れる）
+
+使える部品：`Choice`（予想の質問）、`Widget`（図）、`Evidence`（根拠と限界）、`Aside`（折りたたむ補足）、`OwnWords`（自分の言葉で説明）。
+
+## 公開（GitHub + Cloudflare Pages）
+
+Cloudflare のダッシュボードで Pages のプロジェクトを作り、GitHub のリポジトリを接続する。push のたびに自動で公開される。
+
+| 項目 | 値 |
+| --- | --- |
+| ビルドコマンド | `npm run build` |
+| 出力ディレクトリ | `dist` |
+| 環境変数 `SITE_URL` | 公開URL（例 `https://<プロジェクト名>.pages.dev`）。sitemap と OGP に使う |
+| Node.js | `.node-version` で指定ずみ |
+
+Cloudflare の公式文書は、新しい Astro サイトには Workers を案内している（2026-12 時点）。このサイトは純粋な静的ファイルなので、移すときも `dist` を配信先に指定するだけでよい。

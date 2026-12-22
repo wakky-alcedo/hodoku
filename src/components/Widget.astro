@@ -1,0 +1,14 @@
+---
+/** <Widget name="moon" mode="predict" /> のように使う。JS が無いときは代わりの文章（slot）が出る */
+interface Props { name: string; [k: string]: string }
+const { name, ...opts } = Astro.props;
+const Tag = `hd-${name}` as any;
+const data = Object.fromEntries(Object.entries(opts).map(([k, v]) => [`data-${k}`, v]));
+---
+<Tag class="w" {...data}><slot /></Tag>
+<script>
+  // ページに置かれた部品だけを読み込む
+  const mods = import.meta.glob('../widgets/*.ts');
+  const names = new Set([...document.querySelectorAll('*')].map((e) => e.localName).filter((n) => n.startsWith('hd-')));
+  for (const n of names) void mods[`../widgets/${n.slice(3)}.ts`]?.();
+</script>

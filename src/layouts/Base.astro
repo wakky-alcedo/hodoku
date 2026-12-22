@@ -1,0 +1,70 @@
+---
+import '@fontsource/biz-udpgothic/400.css';
+import '@fontsource/biz-udpgothic/700.css';
+import '@fontsource/zen-maru-gothic/700.css';
+import '../styles/global.css';
+import { SITE } from '../site.ts';
+interface Props { title?: string; description?: string; reading?: boolean }
+const { title, description = SITE.description, reading = false } = Astro.props;
+const full = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={reading ? 'article' : 'website'} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.name} />
+    {canonical && <meta property="og:url" content={canonical} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ</a>
+    <header class:list={['top', { reading }]}>
+      <a class="brand" href="/">{SITE.name}</a>
+      {reading && <svg class="progress" aria-hidden="true" height="36"><path fill="none" stroke="var(--akane)" stroke-width="2" stroke-linejoin="round" /></svg>}
+      <nav><a href="/#articles">解説の一覧</a></nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} {SITE.author}</span>
+      <a href="/explanation/">このサイトの作り方の根拠</a>
+    </footer>
+    {reading && <script>
+      import { threadPath, smooth } from '../lib/thread.ts';
+      // 読み終えたところまで、ヘッダーの糸がほどけていく
+      const svg = document.querySelector<SVGSVGElement>('.progress')!;
+      const path = svg.querySelector('path')!;
+      let queued = false;
+      const draw = () => {
+        queued = false;
+        const w = svg.clientWidth;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? scrollY / max : 1;
+        path.setAttribute('d', threadPath(w - 12, 21, 8, w / 26, (u) => smooth((u - p * 1.12 + 0.12) / 0.12) * smooth((1 - u) / 0.04)));
+      };
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+      addEventListener('scroll', ask, { passive: true });
+      new ResizeObserver(ask).observe(document.body);
+    </script>}
+  </body>
+</html>
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--paper); padding: .5rem 1rem; }
+  .top { display: flex; align-items: center; gap: 1.25rem; padding: .6rem clamp(1rem, 4vw, 2.5rem); background: var(--paper); z-index: 10; }
+  .top.reading { position: sticky; top: 0; border-bottom: 1px solid var(--faint); }
+  .brand { font: 700 1.375rem/1.4 var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .progress { flex: 1; min-width: 0; height: 36px; }
+  nav { margin-left: auto; font-size: .9375rem; white-space: nowrap; }
+  nav a { color: var(--sub); text-decoration: none; }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+  main { padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 7rem; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 2.5rem; border-top: 1px solid var(--faint); font-size: .875rem; color: var(--sub); }
+</style>

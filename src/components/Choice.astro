@@ -1,0 +1,12 @@
+---
+/** 先に予想してもらうための選択問題。答えたあとに、選んだ選択肢ごとの説明を出す */
+interface Option { text: string; reply: string; ok?: boolean }
+interface Props { id: string; ask: string; options: Option[]; hold?: boolean }
+const { id, ask, options, hold = false } = Astro.props;
+---
+<hd-choice class="w" data-id={id} data-hold={hold ? '' : undefined} data-options={JSON.stringify(options)}>
+  <p class="ask">{ask}</p>
+  <div class="choices">{options.map((o) => <button type="button" class="btn">{o.text}</button>)}</div>
+  <p class="say" aria-live="polite" hidden></p>
+</hd-choice>
+<script>import '../widgets/choice.ts';</script>

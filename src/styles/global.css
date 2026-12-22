@@ -1,0 +1,93 @@
+/* 色はすべてここで定義する。図（SVG）も var() で参照するので、ダークモードには自動で追従する */
+:root {
+  --paper: #ffffff; --stage: #edf1f4; --card: #ffffff;
+  --ink: #1a2233; --sub: #566074; --line: #cfd6df; --faint: #dfe5ec;
+  --ai: #2f5fd0;      /* 藍: 主役・プラスの振幅・操作できるもの */
+  --akane: #d8433f;   /* 茜: 対比・マイナスの振幅 */
+  --kihada: #c98a00;  /* 黄蘗: 光・注目点 */
+  --moegi: #1f8f6a;   /* 萌黄: 正解・達成 */
+  --ai-text: #2650b8; --akane-text: #b8302c; --moegi-text: #14704f;
+  --ai-soft: #dfe8fb; --kihada-soft: #fbeecb; --moegi-soft: #d8f0e6;
+  --moon: #f3d374; --night: #26304a; --on-ai: #ffffff;
+  --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --prose: 40rem; --wide: 54rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10141c; --stage: #171c26; --card: #202734;
+    --ink: #e8ecf3; --sub: #a3adbf; --line: #384254; --faint: #2a3241;
+    --ai: #5b86ee; --akane: #e04f6a; --kihada: #b89a1a; --moegi: #2f9c78;
+    --ai-text: #94b1f7; --akane-text: #f58ea0; --moegi-text: #6fd0ae;
+    --ai-soft: #22315a; --kihada-soft: #3b3313; --moegi-soft: #17382e;
+    --moon: #f0d585; --night: #0b0f18; --on-ai: #0c1120;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.95 var(--body); overflow-wrap: anywhere; line-break: strict; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.45; text-wrap: balance; word-break: auto-phrase; }
+a { color: var(--ai-text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--ai); outline-offset: 3px; border-radius: 4px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+svg { display: block; max-width: 100%; }
+svg text { font-family: var(--body); fill: var(--ink); }
+.katex .cjk_fallback, .katex .text { font-family: var(--body); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .25rem 0; }
+
+/* 記事 */
+.prose > * { max-width: var(--prose); margin-inline: auto; }
+.prose > .w { max-width: var(--wide); }
+.prose p { margin-block: 1.35em; }
+.prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); margin-block: 5.5rem 1.2rem; }
+.prose h3 { font-size: 1.25rem; margin-block: 3rem .8rem; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin-block: .5em; }
+.prose strong { font-weight: 700; background: linear-gradient(transparent 68%, var(--kihada-soft) 68%); }
+.prose blockquote { margin-block: 1.75rem; padding: .25rem 1.4rem; background: var(--stage); border-radius: 8px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.7; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 700; color: var(--sub); }
+
+/* さわれる部品の共通枠 */
+.w { display: block; background: var(--stage); border-radius: 14px; padding: clamp(1rem, 3vw, 1.75rem); margin-block: 2.5rem; line-height: 1.7; font-size: 1rem; }
+.w .ask { font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.6; margin: 0 0 1rem; }
+.w p { margin-block: .75rem; max-width: 42rem; }
+.w .note { font-size: .875rem; color: var(--sub); }
+.w .say { min-height: 3.4em; margin-block: 1rem 0; }
+.w svg { width: 100%; height: auto; touch-action: manipulation; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-block: 1rem 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 1.75rem; align-items: center; }
+.btn { appearance: none; border: 1.5px solid var(--line); background: var(--card); border-radius: 8px; padding: .5rem .95rem; min-height: 2.75rem; line-height: 1.5; cursor: pointer; text-align: left; transition: border-color .15s, background .15s, transform .1s; }
+.btn:hover:not(:disabled) { border-color: var(--ai); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { cursor: default; opacity: .5; }
+.btn.go { background: var(--ai); border-color: var(--ai); color: var(--on-ai); font-weight: 700; }
+.btn[aria-pressed="true"] { border-color: var(--ai); background: var(--ai-soft); }
+.btn.right, .btn.right:disabled { border-color: var(--moegi); background: var(--moegi-soft); opacity: 1; }
+.btn.miss, .btn.miss:disabled { border-color: var(--akane); border-style: dashed; opacity: 1; }
+.choices { display: grid; gap: .6rem; }
+label.range { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; margin-block: 1rem 0; }
+label.range output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+input[type="range"] { width: 100%; min-width: 0; height: 2.25rem; accent-color: var(--ai); cursor: pointer; }
+.big { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.draggable { cursor: grab; touch-action: none; }
+.draggable:active { cursor: grabbing; }
+textarea { width: 100%; min-height: 8rem; padding: .8rem 1rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); line-height: 1.8; resize: vertical; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* 狭い画面では図が縮むので、中の文字だけ大きくして読めるようにする */
+@media (max-width: 620px) {
+  .w { margin-inline: -.5rem; }
+  .w svg[viewBox^="0 0 6"] text { font-size: 22px; }
+  .w svg[viewBox^="0 0 4"] text:is([font-size="14"], [font-size="15"]) { font-size: 19px; }
+  label.range { grid-template-columns: 1fr auto; gap: 0 .8rem; }
+  label.range input { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
