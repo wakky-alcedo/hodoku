@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const mods = (await getCollection('ml')).sort((a, b) => a.data.number - b.data.number);
+---
+<Base title="機械学習を、動かして学ぶ（全7回）" description="つまみを動かしながら、機械学習のしくみを7回で学ぶコース。">
+  <div class="prose">
+    <h1>機械学習を、動かして学ぶ</h1>
+    <p>直線のあてはめから始めて、画像の分類、転移学習、物体検出までを7回で進みます。必要なのは線形代数と微積分の基礎だけで、情報工学の知識はいりません。</p>
+    <p>どの回にも、先に予想する質問、動かせる図、自分の言葉で説明する欄、確認クイズがあります。わからない言葉は<a href="/machine-learning/glossary/">用語集</a>で引けます。</p>
+    <ol class="list">
+      {mods.map(({ id, data }) => (
+        <li><a href={`/machine-learning/${id}/`}>
+          <span class="n">{data.number}</span>
+          <span><b>{data.title}</b><span class="d">{data.description}</span></span>
+          <span class="m">約{data.minutes}分<br /><span data-quiz={id}></span></span>
+        </a></li>
+      ))}
+    </ol>
+    <p class="src">このコースは、大学院の講義「Machine Learning for Innovation」で学んだ内容をもとに以前作った教材 <a href="https://github.com/wakky-alcedo/ml-visual-lab">ml-visual-lab</a> を、このサイトに合わせて取り込んだものです。教科書に近い作りなので、ほかの解説より文章が多めです。</p>
+  </div>
+</Base>
+<script>
+  import { loadProgress } from '../../ml/lib/quiz-progress.ts';
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((el) => {
+    const p = loadProgress(el.dataset.quiz!);
+    if (p && p.answered.some((a) => a != null)) el.textContent = `クイズ ${p.correct}/${p.total}`;
+  });
+</script>
+<style>
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); margin-block: clamp(2rem, 6vw, 4rem) 1.5rem; }
+  .list { list-style: none; padding: 0; margin-block: 3rem; }
+  .list li { margin: 0; border-top: 1px solid var(--line); }
+  .list li:last-child { border-bottom: 1px solid var(--line); }
+  .list a { display: grid; grid-template-columns: 2rem 1fr auto; gap: 1rem; padding: 1.25rem 0; color: var(--ink); text-decoration: none; }
+  .n { font: 700 1.5rem/1.4 var(--display); color: var(--ai-text); }
+  b { font: 700 1.1875rem/1.5 var(--display); display: block; }
+  .list a:hover b { color: var(--ai-text); }
+  .d { font-size: .9375rem; line-height: 1.75; color: var(--sub); }
+  .m { font-size: .875rem; color: var(--sub); text-align: right; white-space: nowrap; }
+  .src { font-size: .9375rem; color: var(--sub); }
+</style>

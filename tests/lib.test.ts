@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { apply, bestIterations, diffuse, interfere0, oracle, probs, sample, uniform, zero, type Gate } from '../src/lib/quantum.ts';
 import { litFraction, litPath } from '../src/lib/moon.ts';

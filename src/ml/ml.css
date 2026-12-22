@@ -1,0 +1,41 @@
+/* 取り込んだ機械学習コースの部品を、サイト全体の色と文字に合わせる */
+.ml {
+  --color-bg: var(--card); --color-surface: var(--stage); --color-surface-2: var(--faint); --color-border: var(--line);
+  --color-text: var(--ink); --color-text-muted: var(--sub);
+  --color-accent: var(--ai); --color-accent-hover: var(--ai-text); --color-accent-soft: var(--ai-soft);
+  --color-correct: var(--moegi); --color-correct-soft: var(--moegi-soft); --color-incorrect: var(--akane); --color-incorrect-soft: #fbe3e1;
+  --color-class-0: var(--ai); --color-class-1: #ea580c; --color-grid: var(--faint);
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-8: 3rem; --space-10: 4rem;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 14px; --shadow-sm: none; --shadow-md: none;
+  --font-sans: var(--body); --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --leading-body: 1.8; --width-prose: var(--prose); --width-wide: var(--wide); --control-height: 2rem;
+}
+.ml .pg { max-width: var(--wide); line-height: 1.7; }
+.ml .quiz { max-width: var(--prose); margin-inline: auto; }
+.ml .pg__title { margin: 0; }
+.ml .column__title { font-family: var(--display); }
+.ml .pg .btn { font-size: .875rem; }
+.ml .btn-accent { background: var(--color-accent); border-color: var(--color-accent); color: #fff; font-weight: 700; }
+.ml .pg svg, .ml .pg canvas { max-width: 100%; }
+.ml pre { overflow-x: auto; padding: 1rem; border-radius: 8px; font-size: .875rem; line-height: 1.7; }
+.ml :not(pre) > code { background: var(--stage); border-radius: 4px; padding: .1em .35em; font-size: .9em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Canvas の色は明るい背景を前提に作られているので、ダークモードでも図の枠の中だけは明るく保つ */
+@media (prefers-color-scheme: dark) {
+  .ml { --color-incorrect-soft: #452029; --color-class-1: #f0854a; }
+  .ml .pg, .ml .inline-chart svg {
+    --ink: #1a2233; --sub: #566074; --line: #cfd6df; --faint: #dfe5ec; --stage: #edf1f4; --card: #fff;
+    --ai: #2f5fd0; --akane: #d8433f; --moegi: #1f8f6a; --ai-text: #2650b8; --ai-soft: #dfe8fb; --moegi-soft: #d8f0e6; --on-ai: #fff;
+    --color-bg: #fff; --color-surface: #edf1f4; --color-surface-2: #dfe5ec; --color-border: #cfd6df; --color-text: #1a2233; --color-text-muted: #566074;
+    --color-accent: #2f5fd0; --color-accent-hover: #2650b8; --color-accent-soft: #dfe8fb; --color-correct: #1f8f6a; --color-correct-soft: #d8f0e6;
+    --color-incorrect: #d8433f; --color-incorrect-soft: #fbe3e1; --color-class-0: #2f5fd0; --color-class-1: #ea580c; --color-grid: #dfe5ec;
+    color: #1a2233; color-scheme: light;
+  }
+}
+/* 取り込んだ図・コラムを本文の幅にそろえる */
+.ml .prose > .inline-chart, .ml .prose > .column, .ml .prose > .colab { margin-inline: auto; max-width: var(--prose); }
+.ml .prose > .colab { display: flex; }
+.ml .inline-chart svg { margin-inline: auto; }
+.ml .pg svg { overflow: visible; }
+.ml .pg strong { background: none; }

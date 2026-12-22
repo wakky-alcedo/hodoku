@@ -1,0 +1,48 @@
+---
+import '../../ml/ml.css';
+import Base from '../../layouts/Base.astro';
+import { glossary } from '../../ml/data/glossary';
+import SigmoidChart from '../../ml/components/charts/SigmoidChart.astro';
+import CrossEntropyChart from '../../ml/components/charts/CrossEntropyChart.astro';
+import ReLUChart from '../../ml/components/charts/ReLUChart.astro';
+---
+<Base title="機械学習の用語集" description="機械学習の用語を、日本語と英語の両方で引ける用語集。">
+  <div class="prose ml">
+    <h1>機械学習の用語集</h1>
+    <p><a href="/machine-learning/">機械学習コース</a>に出てくる{glossary.length}語をまとめました。本文で点線の引かれた言葉から、ここへ移動できます。</p>
+    <label class="find">言葉をしぼりこむ <input type="search" placeholder="例：過学習、loss" /></label>
+    <dl>
+      {glossary.map((t) => (
+        <div id={t.id} data-t={`${t.ja} ${t.en}`.toLowerCase()}>
+          <dt>{t.ja} <span>{t.en}</span></dt>
+          <dd>
+            {t.description}
+            {t.chart === 'sigmoid' && <SigmoidChart />}{t.chart === 'cross-entropy' && <CrossEntropyChart />}{t.chart === 'relu' && <ReLUChart />}
+            {t.modules && t.modules.length > 0 && <p class="where">出てくる回：{t.modules.map((m) => <a href={`/machine-learning/m${m}/`}>第{m}回</a>)}</p>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="none" hidden>あてはまる言葉がありません。</p>
+  </div>
+</Base>
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('[data-t]')];
+  document.querySelector<HTMLInputElement>('.find input')!.addEventListener('input', (e) => {
+    const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+    items.forEach((i) => { i.hidden = !i.dataset.t!.includes(q); });
+    document.querySelector<HTMLElement>('.none')!.hidden = items.some((i) => !i.hidden);
+  });
+</script>
+<style>
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3rem); margin-block: clamp(2rem, 6vw, 4rem) 1.5rem; }
+  .find { display: grid; gap: .4rem; font-weight: 700; }
+  .find input { padding: .6rem .9rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); font-weight: 400; }
+  dl > div { border-top: 1px solid var(--line); padding-block: 1.25rem; }
+  dl > div:target { background: var(--ai-soft); border-radius: 8px; padding-inline: 1rem; }
+  dt { font: 700 1.1875rem/1.5 var(--display); }
+  dt span { font: 400 .9375rem var(--body); color: var(--sub); margin-left: .5em; }
+  dd { margin: .5rem 0 0; }
+  .where { font-size: .875rem; color: var(--sub); margin-block: .5rem 0; }
+  .where a { margin-right: .8em; }
+</style>

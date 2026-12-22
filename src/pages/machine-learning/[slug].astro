@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../../ml/ml.css';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('ml')).sort((a, b) => a.data.number - b.data.number);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title}（機械学習 ${d.number}/7）`} description={d.description} reading>
+  <article class="ml">
+    <header class="head">
+      <p class="meta"><a href="/machine-learning/">機械学習を、動かして学ぶ</a>　{d.number}/7 ・ 約{d.minutes}分</p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <details>
+        <summary>この回の流れ</summary>
+        <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    </header>
+    <div class="prose"><Content /></div>
+    <nav class="pager" aria-label="前後の回">
+      {prev ? <a href={`/machine-learning/${prev.id}/`}>前の回<b>{prev.data.title}</b></a> : <span />}
+      {next && <a class="next" href={`/machine-learning/${next.id}/`}>次の回<b>{next.data.title}</b></a>}
+    </nav>
+  </article>
+</Base>
+<style>
+  .head, .pager { max-width: var(--prose); margin-inline: auto; }
+  .head { margin-block: clamp(2.5rem, 7vw, 5rem) 3rem; }
+  h1 { font-size: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem); line-height: 1.35; margin: .5rem 0 0; }
+  .lead { font-size: 1.125rem; margin-block: 1.25rem; }
+  .meta { color: var(--sub); font-size: .9375rem; margin: 0; }
+  summary { cursor: pointer; color: var(--ai-text); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .875rem; }
+  .pager a { color: var(--sub); text-decoration: none; }
+  .pager b { display: block; font: 700 1.0625rem/1.5 var(--display); color: var(--ai-text); }
+  .next { text-align: right; }
+</style>

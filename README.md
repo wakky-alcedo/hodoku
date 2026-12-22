@@ -1,7 +1,7 @@
 # ほどく
 
 ややこしいことを、自分の手で動かしながら理解するための解説サイト。
-Astro + MDX の静的サイトで、図はすべて依存なしの TypeScript と SVG で描いている。
+Astro + MDX の静的サイトで、図は依存なしの TypeScript と SVG で描いている（機械学習コースだけは React）。
 
 ## 開発
 
@@ -21,6 +21,11 @@ npm run build    # dist/ に出力
 4. 書きかけは frontmatter に `draft: true`（本番ビルドから外れる）
 
 使える部品：`Choice`（予想の質問）、`Widget`（図）、`Evidence`（根拠と限界）、`Aside`（折りたたむ補足）、`OwnWords`（自分の言葉で説明）。
+
+## 機械学習コース
+
+`src/content/ml/`（本文7回）と `src/ml/`（React の図・クイズ・用語集・計算）は、[ml-visual-lab](https://github.com/wakky-alcedo/ml-visual-lab) から取り込んだもの。以後の更新はこちらで行う。
+Colab のノートブックは元のリポジトリに置いたままで、本文からそこへリンクしている（元のリポジトリを消したり名前を変えたりするとリンクが切れる）。
 
 ## 公開（GitHub + Cloudflare Pages）
 

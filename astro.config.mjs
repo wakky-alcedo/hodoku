@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
@@ -12,7 +13,7 @@ const site = process.env.SITE_URL;
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  integrations: [mdx(), ...(site ? [sitemap()] : [])],
+  integrations: [react(), mdx(), ...(site ? [sitemap()] : [])],
   markdown: {
     processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
   },
