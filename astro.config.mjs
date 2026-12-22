@@ -7,13 +7,10 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// 公開URLが決まったら環境変数 SITE_URL に入れる（sitemap と OGP の絶対URLに使う）
-const site = process.env.SITE_URL;
-
 export default defineConfig({
-  site,
+  site: 'https://hodoku.alcedoworks.com', // sitemap と OGP の絶対URLに使う
   trailingSlash: 'always',
-  integrations: [react(), mdx(), ...(site ? [sitemap()] : [])],
+  integrations: [react(), mdx(), sitemap()],
   markdown: {
     processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
   },

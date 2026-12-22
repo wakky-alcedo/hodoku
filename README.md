@@ -39,7 +39,7 @@ Cloudflare のダッシュボードで Workers のプロジェクトを作り、
 | ビルドコマンド | `npm run build` |
 | デプロイコマンド | `npx wrangler deploy` |
 | パス | `/` |
-| ビルド時の変数 `SITE_URL` | 公開URL（例 `https://hodoku.<サブドメイン>.workers.dev`）。sitemap と OGP に使う。後からでよい |
+| 公開URL | `https://hodoku.alcedoworks.com`（ダッシュボードの Custom Domains で追加。変えるときは `astro.config.mjs` の `site` も直す） |
 | Node.js | `.node-version` で指定ずみ |
 
 Pages で公開する場合は、出力ディレクトリに `dist` を指定する。
