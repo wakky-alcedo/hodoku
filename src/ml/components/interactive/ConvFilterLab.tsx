@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PlaygroundFrame from "../ui/PlaygroundFrame";
 import { conv2d, clamp2d, normalizeAbs } from "../../lib/conv";
+import { figColors, useDark } from "../../lib/theme";
 import type { ConvFilterLabProps } from "../../lib/types";
 
 // ---- 画像サイズ ----
@@ -204,6 +205,7 @@ export default function ConvFilterLab({ imageSrc }: ConvFilterLabProps) {
     img.src = imageSrc;
   }, [imageSrc]);
 
+  const dark = useDark();
   const sourceImage = loadedImage ?? proceduralImage;
 
   // カーネル変更のたびに畳み込みを実行
@@ -223,25 +225,27 @@ export default function ConvFilterLab({ imageSrc }: ConvFilterLabProps) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const color = figColors(canvas);
     ctx.clearRect(0, 0, width, CANVAS_H);
-    ctx.fillStyle = "#f6f7f9";
+    ctx.fillStyle = color("--color-surface");
     ctx.fillRect(0, 0, width, CANVAS_H);
 
     const labelH = 22;
+    const footH = 20;
     const pad = 12;
     const halfW = Math.floor(width / 2);
-    const imgSize = Math.min(halfW - pad * 2, CANVAS_H - labelH - pad);
+    const imgSize = Math.min(halfW - pad * 2, CANVAS_H - labelH - footH);
 
     // --- 元画像（左半分）---
     const origX = pad;
-    const origY = labelH + Math.round((CANVAS_H - labelH - imgSize) / 2);
+    const origY = labelH + Math.round((CANVAS_H - labelH - footH - imgSize) / 2);
     drawGrayscaleToCanvas(ctx, sourceImage, origX, origY, imgSize, imgSize);
-    ctx.strokeStyle = "#d9dde2";
+    ctx.strokeStyle = color("--color-border");
     ctx.lineWidth = 1;
     ctx.strokeRect(origX, origY, imgSize, imgSize);
 
     ctx.font = 'bold 12px "BIZ UDPGothic", system-ui, sans-serif';
-    ctx.fillStyle = "#5b636d";
+    ctx.fillStyle = color("--color-text-muted");
     ctx.textAlign = "center";
     ctx.fillText("元画像", origX + imgSize / 2, 15);
 
@@ -249,16 +253,16 @@ export default function ConvFilterLab({ imageSrc }: ConvFilterLabProps) {
     const filtX = halfW + pad;
     const filtY = origY;
     drawGrayscaleToCanvas(ctx, filteredImage, filtX, filtY, imgSize, imgSize);
-    ctx.strokeStyle = "#d9dde2";
+    ctx.strokeStyle = color("--color-border");
     ctx.lineWidth = 1;
     ctx.strokeRect(filtX, filtY, imgSize, imgSize);
 
-    ctx.fillStyle = "#5b636d";
+    ctx.fillStyle = color("--color-text-muted");
     ctx.textAlign = "center";
     ctx.fillText("フィルタ後", filtX + imgSize / 2, 15);
 
     // --- 中央区切り線 ---
-    ctx.strokeStyle = "#d9dde2";
+    ctx.strokeStyle = color("--color-border");
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(halfW, 0);
@@ -270,10 +274,10 @@ export default function ConvFilterLab({ imageSrc }: ConvFilterLabProps) {
     const normLabel =
       Math.abs(kernelSum) < 0.05 ? "絶対値正規化" : "値をクランプ [0,255]";
     ctx.font = '10px "BIZ UDPGothic", system-ui, sans-serif';
-    ctx.fillStyle = "#5b636d";
+    ctx.fillStyle = color("--color-text-muted");
     ctx.textAlign = "center";
-    ctx.fillText(normLabel, filtX + imgSize / 2, CANVAS_H - 4);
-  }, [sourceImage, filteredImage, kernel, width]);
+    ctx.fillText(normLabel, filtX + imgSize / 2, origY + imgSize + 14);
+  }, [sourceImage, filteredImage, kernel, width, dark]);
 
   const handleReset = () => {
     setKernel(PRESETS[DEF_PRESET]!);

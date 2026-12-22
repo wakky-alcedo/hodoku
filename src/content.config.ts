@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 export const collections = {
-  /** 機械学習コース（全7回）。ml-visual-lab から取り込んだもの */
+  /** 機械学習コース（全7回）。本文はここ、図とクイズは src/ml/ にある */
   ml: defineCollection({
     loader: glob({ pattern: 'm*.mdx', base: './src/content/ml' }),
     schema: z.object({
@@ -11,7 +11,6 @@ export const collections = {
       title: z.string(),
       minutes: z.number().int().positive(),
       description: z.string(),
-      colab: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
     }),
   }),
   articles: defineCollection({

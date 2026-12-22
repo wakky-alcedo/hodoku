@@ -91,11 +91,11 @@
 }
 .quiz__choice.is-correct .quiz__marker {
   background: var(--color-correct);
-  color: #fff;
+  color: var(--fig-on);
 }
 .quiz__choice.is-wrong .quiz__marker {
   background: var(--color-incorrect);
-  color: #fff;
+  color: var(--fig-on);
 }
 
 .quiz__explain {

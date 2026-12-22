@@ -4,7 +4,7 @@
   --color-text: var(--ink); --color-text-muted: var(--sub);
   --color-accent: var(--ai); --color-accent-hover: var(--ai-text); --color-accent-soft: var(--ai-soft);
   --color-correct: var(--moegi); --color-correct-soft: var(--moegi-soft); --color-incorrect: var(--akane); --color-incorrect-soft: #fbe3e1;
-  --color-class-0: var(--ai); --color-class-1: #ea580c; --color-grid: var(--faint);
+  --color-class-0: var(--fig-blue); --color-class-1: var(--fig-orange); --color-grid: var(--faint);
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-8: 3rem; --space-10: 4rem;
   --radius-sm: 4px; --radius-md: 8px; --radius-lg: 14px; --shadow-sm: none; --shadow-md: none;
   --font-sans: var(--body); --font-mono: ui-monospace, Menlo, Consolas, monospace;
@@ -16,26 +16,31 @@
 .ml .pg__title { margin: 0; }
 .ml .column__title { font-family: var(--display); }
 .ml .pg .btn { font-size: .875rem; }
-.ml .btn-accent { background: var(--color-accent); border-color: var(--color-accent); color: #fff; font-weight: 700; }
+.ml .btn-accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--on-ai); font-weight: 700; }
 .ml .pg svg, .ml .pg canvas { max-width: 100%; }
 .ml pre { overflow-x: auto; padding: 1rem; border-radius: 8px; font-size: .875rem; line-height: 1.7; }
 .ml :not(pre) > code { background: var(--stage); border-radius: 4px; padding: .1em .35em; font-size: .9em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Canvas の色は明るい背景を前提に作られているので、ダークモードでも図の枠の中だけは明るく保つ */
+/* 図の色。ライトとダークで別々に選ぶ。SVG は var() で、Canvas は lib/theme.ts を通して使う */
+.ml {
+  --fig-blue: #2563eb; --fig-orange: #d9530b; --fig-red: #d32f2f; --fig-green: #15803d; --fig-purple: #7c3aed; --fig-pink: #c42469; --fig-yellow: #a16207; --fig-gray: #6b7280;
+  --fig-blue-soft: #dbeafe; --fig-orange-soft: #fff0e8; --fig-green-soft: #dcfce7; --fig-yellow-soft: #fef9c3; --fig-gray-soft: #f3f4f6;
+  --fig-mid: #f6f7f9; --fig-ring: #ffffff; --fig-line: #111827; --fig-on: #ffffff;
+  --fig-heat-low: #f0f8ff; --fig-heat-high: #6f9bdf; --fig-contour: #4a76bb;
+}
 @media (prefers-color-scheme: dark) {
-  .ml { --color-incorrect-soft: #452029; --color-class-1: #f0854a; }
-  .ml .pg, .ml .inline-chart svg {
-    --ink: #1a2233; --sub: #566074; --line: #cfd6df; --faint: #dfe5ec; --stage: #edf1f4; --card: #fff;
-    --ai: #2f5fd0; --akane: #d8433f; --moegi: #1f8f6a; --ai-text: #2650b8; --ai-soft: #dfe8fb; --moegi-soft: #d8f0e6; --on-ai: #fff;
-    --color-bg: #fff; --color-surface: #edf1f4; --color-surface-2: #dfe5ec; --color-border: #cfd6df; --color-text: #1a2233; --color-text-muted: #566074;
-    --color-accent: #2f5fd0; --color-accent-hover: #2650b8; --color-accent-soft: #dfe8fb; --color-correct: #1f8f6a; --color-correct-soft: #d8f0e6;
-    --color-incorrect: #d8433f; --color-incorrect-soft: #fbe3e1; --color-class-0: #2f5fd0; --color-class-1: #ea580c; --color-grid: #dfe5ec;
-    color: #1a2233; color-scheme: light;
+  .ml {
+    --color-incorrect-soft: #452029;
+    --fig-blue: #7ea6ff; --fig-orange: #f58b4c; --fig-red: #ff8088; --fig-green: #4fc78f; --fig-purple: #b79cff; --fig-pink: #f58abf; --fig-yellow: #dcb53c; --fig-gray: #a3adbf;
+    --fig-blue-soft: #22315a; --fig-orange-soft: #43281a; --fig-green-soft: #17382e; --fig-yellow-soft: #3b3313; --fig-gray-soft: #2a3241;
+    --fig-mid: #1b2230; --fig-ring: #10141c; --fig-line: #f2f5fa; --fig-on: #10141c;
+    --fig-heat-low: #141b29; --fig-heat-high: #34528f; --fig-contour: #5b7fc7;
   }
 }
 /* 取り込んだ図・コラムを本文の幅にそろえる */
 .ml .prose > .inline-chart, .ml .prose > .column, .ml .prose > .colab { margin-inline: auto; max-width: var(--prose); }
 .ml .prose > .colab { display: flex; }
 .ml .inline-chart svg { margin-inline: auto; }
+.ml .inline-chart svg text { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
 .ml .pg svg { overflow: visible; }
 .ml .pg strong { background: none; }

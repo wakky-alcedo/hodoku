@@ -256,7 +256,7 @@ export default function PolyFitLab() {
               y={toSvgY(Math.max(Y_MIN, Math.min(Y_MAX, p.y))) - 3.5}
               width={7}
               height={7}
-              fill="#888"
+              fill="var(--fig-gray)"
               opacity={0.7}
             />
           ))}
@@ -289,7 +289,7 @@ export default function PolyFitLab() {
             <text x={24} y={10} fontSize={11} fill="var(--color-text-muted)">真の関数</text>
             <circle cx={10} cy={22} r={4} fill="var(--color-class-0)" opacity={0.8} />
             <text x={24} y={26} fontSize={11} fill="var(--color-text-muted)">訓練データ</text>
-            <rect x={4} y={33} width={12} height={12} fill="#888" opacity={0.7} />
+            <rect x={4} y={33} width={12} height={12} fill="var(--fig-gray)" opacity={0.7} />
             <text x={24} y={42} fontSize={11} fill="var(--color-text-muted)">テストデータ</text>
             <line x1={0} y1={56} x2={20} y2={56} stroke="var(--color-incorrect)" strokeWidth={2} />
             <text x={24} y={60} fontSize={11} fill="var(--color-text-muted)">フィット曲線</text>
@@ -320,7 +320,7 @@ export default function PolyFitLab() {
             </text>
 
             {/* テスト誤差 */}
-            <rect x={PAD_L + 80} y={0} width={72} height={40} fill="#fff0e8" rx={4} />
+            <rect x={PAD_L + 80} y={0} width={72} height={40} fill="var(--fig-orange-soft)" rx={4} />
             <text x={PAD_L + 80 + 36} y={14} textAnchor="middle" fontSize={10} fill="var(--color-class-1)" fontWeight="bold">
               テスト MSE
             </text>

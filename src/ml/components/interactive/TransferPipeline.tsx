@@ -52,15 +52,15 @@ const STEPS = [
 type StepHighlight = (typeof STEPS)[number]["highlight"];
 
 const HIGHLIGHT_COLORS: Record<StepHighlight, { fill: string; stroke: string; text: string }> = {
-  neutral: { fill: "#f3f4f6", stroke: "#9ca3af", text: "#374151" },
-  frozen: { fill: "#dbeafe", stroke: "#2563eb", text: "#1e40af" },
-  learned: { fill: "#dcfce7", stroke: "#16a34a", text: "#14532d" },
+  neutral: { fill: "var(--fig-gray-soft)", stroke: "var(--fig-gray)", text: "var(--color-text)" },
+  frozen: { fill: "var(--fig-blue-soft)", stroke: "var(--fig-blue)", text: "var(--color-text)" },
+  learned: { fill: "var(--fig-green-soft)", stroke: "var(--fig-green)", text: "var(--color-text)" },
 };
 
 const ACTIVE_GLOW: Record<StepHighlight, string> = {
-  neutral: "#6b7280",
-  frozen: "#2563eb",
-  learned: "#16a34a",
+  neutral: "var(--fig-gray)",
+  frozen: "var(--fig-blue)",
+  learned: "var(--fig-green)",
 };
 
 export default function TransferPipeline() {
@@ -155,8 +155,8 @@ export default function TransferPipeline() {
                   display: "inline-block",
                   width: 14,
                   height: 14,
-                  background: "#dbeafe",
-                  border: "2px solid #2563eb",
+                  background: "var(--fig-blue-soft)",
+                  border: "2px solid var(--fig-blue)",
                   borderRadius: 3,
                 }}
               />
@@ -168,8 +168,8 @@ export default function TransferPipeline() {
                   display: "inline-block",
                   width: 14,
                   height: 14,
-                  background: "#dcfce7",
-                  border: "2px solid #16a34a",
+                  background: "var(--fig-green-soft)",
+                  border: "2px solid var(--fig-green)",
                   borderRadius: 3,
                 }}
               />
@@ -205,12 +205,12 @@ export default function TransferPipeline() {
                   y1={ay}
                   x2={ax2 - 8}
                   y2={ay}
-                  stroke={active ? "#6b7280" : "var(--color-border)"}
+                  stroke={active ? "var(--fig-gray)" : "var(--color-border)"}
                   strokeWidth={active ? 2 : 1.5}
                 />
                 <polygon
                   points={`${ax2 - 8},${ay - 5} ${ax2 - 8},${ay + 5} ${ax2},${ay}`}
-                  fill={active ? "#6b7280" : "var(--color-border)"}
+                  fill={active ? "var(--fig-gray)" : "var(--color-border)"}
                 />
               </g>
             );
@@ -233,8 +233,8 @@ export default function TransferPipeline() {
                   width={BOX_W}
                   height={BOX_H}
                   rx={8}
-                  fill={isPast || isActive ? colors.fill : "#f9fafb"}
-                  stroke={isActive ? ACTIVE_GLOW[s.highlight] : isPast ? colors.stroke : "#d1d5db"}
+                  fill={isPast || isActive ? colors.fill : "var(--color-bg)"}
+                  stroke={isActive ? ACTIVE_GLOW[s.highlight] : isPast ? colors.stroke : "var(--color-border)"}
                   strokeWidth={isActive ? 3 : 1.5}
                 />
                 {/* アクティブ時のグロー */}
@@ -258,7 +258,7 @@ export default function TransferPipeline() {
                   y={boxY + 14}
                   textAnchor="middle"
                   fontSize={10}
-                  fill={isPast || isActive ? colors.text : "#9ca3af"}
+                  fill={isPast || isActive ? colors.text : "var(--color-text-muted)"}
                   fontWeight={600}
                 >
                   ステップ{i + 1}
@@ -272,7 +272,7 @@ export default function TransferPipeline() {
                       y={boxY + 28}
                       textAnchor="middle"
                       fontSize={9.5}
-                      fill={isPast || isActive ? colors.text : "#6b7280"}
+                      fill={isPast || isActive ? colors.text : "var(--color-text-muted)"}
                       fontWeight={700}
                     >
                       {s.label.slice(0, (s.label.includes("CNN") ? s.label.indexOf("CNN") : Math.ceil(s.label.length / 2)))}
@@ -282,7 +282,7 @@ export default function TransferPipeline() {
                       y={boxY + 40}
                       textAnchor="middle"
                       fontSize={9.5}
-                      fill={isPast || isActive ? colors.text : "#6b7280"}
+                      fill={isPast || isActive ? colors.text : "var(--color-text-muted)"}
                       fontWeight={700}
                     >
                       {s.label.slice((s.label.includes("CNN") ? s.label.indexOf("CNN") : Math.ceil(s.label.length / 2)))}
@@ -294,7 +294,7 @@ export default function TransferPipeline() {
                     y={boxY + 33}
                     textAnchor="middle"
                     fontSize={9.5}
-                    fill={isPast || isActive ? colors.text : "#6b7280"}
+                    fill={isPast || isActive ? colors.text : "var(--color-text-muted)"}
                     fontWeight={700}
                   >
                     {s.label}
@@ -311,7 +311,7 @@ export default function TransferPipeline() {
             y={boxY + BOX_H + 22}
             textAnchor="middle"
             fontSize={8.5}
-            fill="#2563eb"
+            fill="var(--fig-blue)"
           >
             ImageNet: 約1400万枚・1000クラス
           </text>

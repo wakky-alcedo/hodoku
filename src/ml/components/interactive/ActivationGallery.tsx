@@ -28,7 +28,7 @@ const ACT_FUNCTIONS: Record<ActFn, ActDef> = {
   },
   tanh: {
     label: "tanh",
-    color: "#7c3aed",
+    color: "var(--fig-purple)",
     fn: (x) => Math.tanh(x),
     grad: (x) => 1 - Math.tanh(x) ** 2,
     description: "tanh(x)、出力範囲 (−1,1)",

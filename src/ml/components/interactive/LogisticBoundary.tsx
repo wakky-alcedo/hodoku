@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import PlaygroundFrame from "../ui/PlaygroundFrame";
 import Slider from "../ui/Slider";
 import { makeDataset, makeGauss } from "../../lib/datasets";
+import { diverging, figColors, toRGB, useDark } from "../../lib/theme";
 import type { Dataset2DKind } from "../../lib/types";
 
 const DPR = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
@@ -71,28 +72,6 @@ function predict(model: LogRegResult, x0: number, x1: number): number {
 }
 
 // ──────────────────────────────────────────────
-// 色マッピング（0→暖色系, 1→寒色系）
-// ──────────────────────────────────────────────
-function probToRGB(p: number): [number, number, number] {
-  // p=0 → オレンジ, p=0.5 → 白, p=1 → 青
-  if (p < 0.5) {
-    const t = p / 0.5; // 0→1
-    return [
-      Math.round(255 - t * (255 - 219)),
-      Math.round(80 + t * (234 - 80)),
-      Math.round(30 + t * (238 - 30)),
-    ];
-  } else {
-    const t = (p - 0.5) / 0.5; // 0→1
-    return [
-      Math.round(219 - t * (219 - 37)),
-      Math.round(234 - t * (234 - 99)),
-      Math.round(238 - t * (238 - 235)),
-    ];
-  }
-}
-
-// ──────────────────────────────────────────────
 // メインコンポーネント
 // ──────────────────────────────────────────────
 const DATASET_LABELS: Record<Dataset2DKind, string> = {
@@ -121,6 +100,8 @@ export default function LogisticBoundary() {
     return trainLogReg(dataset.points, dataset.labels, lambda, 600, 0.5);
   }, [dataset, lambda]);
 
+  const dark = useDark();
+
   // Canvas描画
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -132,6 +113,11 @@ export default function LogisticBoundary() {
     canvas.height = hDev;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const color = figColors(canvas);
+    const low = toRGB(color("--fig-orange"));
+    const mid = toRGB(color("--fig-mid"));
+    const high = toRGB(color("--fig-blue"));
 
     // データ座標 → Canvas CSS px
     const MARGIN = 0.18;
@@ -150,14 +136,14 @@ export default function LogisticBoundary() {
       for (let px = 0; px < wDev; px += step) {
         const worldX = xLo + (px / wDev) * (xHi - xLo);
         const p = predict(model, worldX, worldY);
-        const [r, g, b] = probToRGB(p);
+        const [r, g, b] = diverging(p, low, mid, high, 0.6);
         for (let dy = 0; dy < step && py + dy < hDev; dy++) {
           for (let dx = 0; dx < step && px + dx < wDev; dx++) {
             const o = ((py + dy) * wDev + (px + dx)) * 4;
             data[o] = r;
             data[o + 1] = g;
             data[o + 2] = b;
-            data[o + 3] = 200;
+            data[o + 3] = 255;
           }
         }
       }
@@ -187,7 +173,7 @@ export default function LogisticBoundary() {
       ctx.beginPath();
       ctx.moveTo(pxA, pyA);
       ctx.lineTo(pxB, pyB);
-      ctx.strokeStyle = "#111827";
+      ctx.strokeStyle = color("--fig-line");
       ctx.lineWidth = 2.5;
       ctx.setLineDash([]);
       ctx.stroke();
@@ -199,7 +185,7 @@ export default function LogisticBoundary() {
         ctx.beginPath();
         ctx.moveTo(toCanvasX(xA), toCanvasY(yA2));
         ctx.lineTo(toCanvasX(xB), toCanvasY(yB2));
-        ctx.strokeStyle = "#6b7280";
+        ctx.strokeStyle = color("--color-text-muted");
         ctx.lineWidth = 1.5;
         ctx.setLineDash([6, 5]);
         ctx.stroke();
@@ -213,14 +199,15 @@ export default function LogisticBoundary() {
         ctx.beginPath();
         ctx.moveTo(px, 0);
         ctx.lineTo(px, cssH);
-        ctx.strokeStyle = "#111827";
+        ctx.strokeStyle = color("--fig-line");
         ctx.lineWidth = 2.5;
         ctx.stroke();
       }
     }
 
     // ── グリッド ──
-    ctx.strokeStyle = "rgba(0,0,0,0.12)";
+    ctx.globalAlpha = 0.2;
+    ctx.strokeStyle = color("--fig-line");
     ctx.lineWidth = 0.5;
     ctx.setLineDash([]);
     for (const v of [-0.5, 0, 0.5]) {
@@ -236,6 +223,8 @@ export default function LogisticBoundary() {
       ctx.stroke();
     }
 
+    ctx.globalAlpha = 1;
+
     // ── データ点 ──
     if (showPoints) {
       for (let i = 0; i < dataset.points.length; i++) {
@@ -245,9 +234,9 @@ export default function LogisticBoundary() {
         const cy = toCanvasY(py);
         ctx.beginPath();
         ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = label === 0 ? "#ea580c" : "#2563eb";
+        ctx.fillStyle = color(label === 0 ? "--fig-orange" : "--fig-blue");
         ctx.fill();
-        ctx.strokeStyle = "#fff";
+        ctx.strokeStyle = color("--fig-ring");
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
@@ -256,14 +245,20 @@ export default function LogisticBoundary() {
     // ── ラベル注記 ──
     ctx.setLineDash([]);
     ctx.font = 'bold 11px "BIZ UDPGothic", system-ui, sans-serif';
-    ctx.fillStyle = "#111827";
-    ctx.fillText("しきい値線", 8, 16);
+    ctx.fillStyle = color("--fig-line");
+    ctx.strokeStyle = color("--fig-mid");
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    const note = (text: string, y: number) => {
+      ctx.strokeText(text, 8, y);
+      ctx.fillText(text, 8, y);
+    };
+    note("実線: しきい値の境界", cssH - 10);
     if (Math.abs(threshold - 0.5) > 0.01) {
       ctx.font = '11px "BIZ UDPGothic", system-ui, sans-serif';
-      ctx.fillStyle = "#6b7280";
-      ctx.fillText("破線: 確率0.5の境界", 8, 32);
+      note("破線: 確率0.5の境界", cssH - 28);
     }
-  }, [dataset, model, threshold, showPoints, cssW, cssH]);
+  }, [dataset, model, threshold, showPoints, cssW, cssH, dark]);
 
   const handleReset = () => {
     setKind("gauss");
@@ -349,11 +344,11 @@ export default function LogisticBoundary() {
 
           <div style={{ marginTop: 12, fontSize: "var(--text-sm)", lineHeight: 1.8 }}>
             <span
-              style={{ display: "inline-block", width: 12, height: 12, background: "#ea580c", borderRadius: "50%", marginRight: 4 }}
+              style={{ display: "inline-block", width: 12, height: 12, background: "var(--fig-orange)", borderRadius: "50%", marginRight: 4 }}
             />
             クラス0
             <span
-              style={{ display: "inline-block", width: 12, height: 12, background: "#2563eb", borderRadius: "50%", marginRight: 4, marginLeft: 12 }}
+              style={{ display: "inline-block", width: 12, height: 12, background: "var(--fig-blue)", borderRadius: "50%", marginRight: 4, marginLeft: 12 }}
             />
             クラス1
           </div>

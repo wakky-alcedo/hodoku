@@ -8,6 +8,7 @@ import PlaygroundFrame from "../ui/PlaygroundFrame";
 import Slider from "../ui/Slider";
 import { createMLP } from "../../lib/nn";
 import { makeDataset } from "../../lib/datasets";
+import { diverging, figColors, toRGB, useDark } from "../../lib/theme";
 import type { Activation, Dataset2D, Dataset2DKind, MLP, MLPConfig } from "../../lib/types";
 
 const SEED = 42;
@@ -103,6 +104,8 @@ export default function MiniNNTrainer() {
     return correct / data.points.length;
   }
 
+  const dark = useDark();
+
   // 描画＋訓練ループ。
   useEffect(() => {
     const canvas = boundaryRef.current;
@@ -118,6 +121,12 @@ export default function MiniNNTrainer() {
     lossCanvas.height = Math.round(lossH * dpr);
     const lctx = lossCanvas.getContext("2d");
     if (!ctx || !lctx) return;
+
+    const color = figColors(canvas);
+    const low = toRGB(color("--fig-blue"));
+    const mid = toRGB(color("--fig-mid"));
+    const high = toRGB(color("--fig-orange"));
+    const [blue, orange, ring, border] = ["--fig-blue", "--fig-orange", "--fig-ring", "--color-border"].map(color);
 
     const GRID = 46;
     const toPx = (v: number) => ((v + DOMAIN) / (2 * DOMAIN)) * board;
@@ -155,23 +164,7 @@ export default function MiniNNTrainer() {
             const y = DOMAIN - ((gy + 0.5) / GRID) * (2 * DOMAIN);
             const p = mlp.predict([x, y])[0]; // クラス1の確率
             // クラス0=青, クラス1=橙。境界付近は淡く。
-            const strength = Math.min(1, Math.abs(p - 0.5) * 2) * 0.5;
-            let cr: number;
-            let cg: number;
-            let cb: number;
-            if (p >= 0.5) {
-              cr = 234;
-              cg = 88;
-              cb = 12;
-            } else {
-              cr = 37;
-              cg = 99;
-              cb = 235;
-            }
-            const r = Math.round(255 + (cr - 255) * strength);
-            const g = Math.round(255 + (cg - 255) * strength);
-            const b = Math.round(255 + (cb - 255) * strength);
-            ctx.fillStyle = `rgb(${r},${g},${b})`;
+            ctx.fillStyle = `rgb(${diverging(p, low, mid, high, 0.5).join(",")})`;
             ctx.fillRect(gx * cell, gy * cell, cell + 1, cell + 1);
           }
         }
@@ -182,23 +175,22 @@ export default function MiniNNTrainer() {
         const [x, y] = data.points[i];
         ctx.beginPath();
         ctx.arc(toPx(x), toPy(y), 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = data.labels[i] === 1 ? "#c2410c" : "#1e40af";
+        ctx.fillStyle = data.labels[i] === 1 ? orange : blue;
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.strokeStyle = ring;
         ctx.stroke();
       }
 
       // --- 損失曲線 ---
       lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       lctx.clearRect(0, 0, lossW, lossH);
-      lctx.fillStyle = "var(--color-surface)";
       const hist = histRef.current;
       if (hist.length > 1) {
         let hi = 0;
         for (const v of hist) if (v > hi) hi = v;
         hi = hi || 1;
-        lctx.strokeStyle = "#2563eb";
+        lctx.strokeStyle = blue;
         lctx.lineWidth = 2;
         lctx.beginPath();
         for (let i = 0; i < hist.length; i++) {
@@ -210,7 +202,7 @@ export default function MiniNNTrainer() {
         lctx.stroke();
       }
       // 枠線
-      lctx.strokeStyle = "var(--color-border)";
+      lctx.strokeStyle = border;
       lctx.lineWidth = 1;
       lctx.strokeRect(0.5, 0.5, lossW - 1, lossH - 1);
 
@@ -219,7 +211,7 @@ export default function MiniNNTrainer() {
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [board]);
+  }, [board, dark]);
 
   const handleReset = () => {
     setDatasetKind("circle");
@@ -364,7 +356,7 @@ export default function MiniNNTrainer() {
             display: "block",
             borderRadius: 8,
             border: "1px solid var(--color-border)",
-            background: "#fff",
+            background: "var(--color-bg)",
           }}
           aria-label="決定境界（青=クラス0 / 橙=クラス1）"
         />

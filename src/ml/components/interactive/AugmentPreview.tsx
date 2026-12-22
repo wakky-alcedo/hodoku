@@ -4,6 +4,7 @@
 // 表示する。「1枚が何枚分になるか」の組合せ数も示し、再生成ボタンで別の乱数例に差し替える。
 import { useEffect, useMemo, useRef, useState } from "react";
 import PlaygroundFrame from "../ui/PlaygroundFrame";
+import { figColors, useDark } from "../../lib/theme";
 import { mulberry32, DEFAULT_SEED } from "../../lib/rng";
 import type { AugmentPreviewProps } from "../../lib/types";
 
@@ -74,6 +75,7 @@ export default function AugmentPreview({ imageSrc }: AugmentPreviewProps) {
   const [ready, setReady] = useState(false);
   const width = useContainerWidth(wrapRef, 380);
   const board = Math.min(384, width);
+  const dark = useDark();
 
   // ベース画像を用意（imageSrc があれば読み込み、なければプロシージャル生成）。
   useEffect(() => {
@@ -127,6 +129,7 @@ export default function AugmentPreview({ imageSrc }: AugmentPreviewProps) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, board, board);
 
+    const color = figColors(canvas);
     const gap = 4;
     const cell = (board - gap * 2) / 3;
     const rng = mulberry32(DEFAULT_SEED + regen * 101);
@@ -179,12 +182,12 @@ export default function AugmentPreview({ imageSrc }: AugmentPreviewProps) {
         ctx.restore();
 
         // セル枠
-        ctx.strokeStyle = "var(--color-border)";
+        ctx.strokeStyle = color("--color-border");
         ctx.lineWidth = 1;
         ctx.strokeRect(cx + 0.5, cy + 0.5, cell - 1, cell - 1);
       }
     }
-  }, [flip, crop, erase, brightness, regen, board, ready]);
+  }, [flip, crop, erase, brightness, regen, board, ready, dark]);
 
   const handleReset = () => {
     setFlip(true);
@@ -279,7 +282,7 @@ export default function AugmentPreview({ imageSrc }: AugmentPreviewProps) {
             display: "block",
             borderRadius: 8,
             border: "1px solid var(--color-border)",
-            background: "#fff",
+            background: "var(--color-bg)",
           }}
           aria-label="データ拡張の3×3プレビュー"
         />

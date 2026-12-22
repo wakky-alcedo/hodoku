@@ -1,14 +1,16 @@
 ---
-// 「Open in Colab」バッジリンク。URL は notebooks/ の GitHub 経由 Colab リンクを渡す。
-// 使い方: <ColabBadge url="https://colab.research.google.com/github/..." label="論理演算の練習" />
+// 「Open in Colab」バッジリンク。このリポジトリの notebooks/ にあるノートブックを Colab で開く。
+// 使い方: <ColabBadge notebook="01_logic_minmax" label="論理演算の練習" />
+import { REPO } from "../../../site.ts";
 interface Props {
-  /** Colab を開くURL。 */
-  url: string;
+  /** notebooks/ の中のファイル名（拡張子なし）。 */
+  notebook: string;
   /** バッジ横に添えるノートブックの説明（任意）。 */
   label?: string;
 }
 
-const { url, label } = Astro.props;
+const { notebook, label } = Astro.props;
+const url = `https://colab.research.google.com/github/${REPO}/blob/main/notebooks/${notebook}.ipynb`;
 ---
 
 <a class="colab" href={url} target="_blank" rel="noopener noreferrer">

@@ -288,7 +288,7 @@ export default function LogicNeuronBoard() {
                   y={rowY}
                   width={width}
                   height={ROW_H}
-                  fill={ri % 2 === 0 ? "#ffffff" : "var(--color-surface)"}
+                  fill={ri % 2 === 0 ? "var(--color-bg)" : "var(--color-surface)"}
                 />
 
                 {/* x₁ */}

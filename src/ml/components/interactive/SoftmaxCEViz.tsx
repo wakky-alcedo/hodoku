@@ -78,13 +78,13 @@ export default function SoftmaxCEViz() {
     ceLoss < 0.5
       ? "var(--color-correct)"
       : ceLoss < 2.0
-        ? "#ca8a04"
+        ? "var(--fig-yellow)"
         : "var(--color-incorrect)";
   const lossBg =
     ceLoss < 0.5
       ? "var(--color-correct-soft)"
       : ceLoss < 2.0
-        ? "#fef9c3"
+        ? "var(--fig-yellow-soft)"
         : "var(--color-incorrect-soft)";
 
   return (

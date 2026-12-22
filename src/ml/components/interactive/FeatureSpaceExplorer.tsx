@@ -6,12 +6,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PlaygroundFrame from "../ui/PlaygroundFrame";
 import type { EmbeddingDataset, FeatureSpaceExplorerProps } from "../../lib/types";
+import { figColors, mix, toRGB, useDark } from "../../lib/theme";
 import rawEmbeddingsData from "../../data/embeddings-demo.json";
 
 const ALL_DATASETS = rawEmbeddingsData as unknown as EmbeddingDataset[];
 
-const CLASS_COLORS = ["#e53e3e", "#16a34a", "#2563eb", "#ea580c", "#7c3aed", "#db2777"];
-const CLASS_COLORS_DARK = ["#c53030", "#15803d", "#1d4ed8", "#c2410c", "#6d28d9", "#be185d"];
+const CLASS_COLORS = ["red", "green", "blue", "orange", "purple", "pink"].map((c) => `--fig-${c}`);
 
 const DPR = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
 
@@ -79,13 +79,6 @@ function argmax(arr: number[]): number {
   return idx;
 }
 
-function hexToRgb(hex: string): [number, number, number] {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const bl = parseInt(hex.slice(5, 7), 16);
-  return [r, g, bl];
-}
-
 export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerProps) {
   // dataUrl 指定時は fetch、省略時は静的 import を使う
   const [fetchedDatasets, setFetchedDatasets] = useState<EmbeddingDataset[] | null>(null);
@@ -114,6 +107,8 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cssW = useContainerWidth(wrapRef, 640);
   const cssH = Math.round(Math.min(460, Math.max(300, cssW * 0.62)));
+
+  const dark = useDark();
 
   // データ範囲を計算
   const bounds = useMemo(() => {
@@ -156,19 +151,22 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const color = figColors(canvas);
+    const surface = toRGB(color("--color-surface"));
+
     const { xLo, xHi, yLo, yHi } = bounds;
     const toCanvasX = (x: number) => ((x - xLo) / (xHi - xLo)) * cssW;
     const toCanvasY = (y: number) => cssH - ((y - yLo) / (yHi - yLo)) * cssH;
 
     // 背景
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#f9fafb";
+    ctx.fillStyle = color("--color-surface");
     ctx.fillRect(0, 0, wDev, hDev);
 
     // 決定領域（線形分離線 ON 時のみ）
     if (showSeparator && classifier) {
       const { W, b } = classifier;
-      const numClasses = dataset.classNames.length;
+      const regions = dataset.classNames.map((_, k) => mix(surface, toRGB(color(CLASS_COLORS[k % CLASS_COLORS.length])), 0.2));
       const imgData = ctx.getImageData(0, 0, wDev, hDev);
       const data = imgData.data;
       const step = Math.max(2, Math.round(DPR));
@@ -178,14 +176,14 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
           const worldX = xLo + (px / wDev) * (xHi - xLo);
           const scores = W.map((w, k) => w[0] * worldX + w[1] * worldY + b[k]);
           const cls = argmax(scores);
-          const clsColor = hexToRgb(CLASS_COLORS[cls % CLASS_COLORS.length]);
+          const clsColor = regions[cls];
           for (let dy = 0; dy < step && py + dy < hDev; dy++) {
             for (let dx = 0; dx < step && px + dx < wDev; dx++) {
               const o = ((py + dy) * wDev + (px + dx)) * 4;
               data[o] = clsColor[0];
               data[o + 1] = clsColor[1];
               data[o + 2] = clsColor[2];
-              data[o + 3] = 38;
+              data[o + 3] = 255;
             }
           }
         }
@@ -198,22 +196,22 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
 
     const numClasses = dataset.classNames.length;
     for (let cls = 0; cls < numClasses; cls++) {
-      const color = CLASS_COLORS[cls % CLASS_COLORS.length];
-      const dark = CLASS_COLORS_DARK[cls % CLASS_COLORS_DARK.length];
+      const fill = color(CLASS_COLORS[cls % CLASS_COLORS.length]);
+      const ring = color("--fig-ring");
       for (const pt of dataset.points) {
         if (pt.label !== cls) continue;
         const cx = toCanvasX(pt.xy[0]);
         const cy = toCanvasY(pt.xy[1]);
         ctx.beginPath();
         ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = color;
+        ctx.fillStyle = fill;
         ctx.fill();
-        ctx.strokeStyle = dark;
+        ctx.strokeStyle = ring;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
-  }, [dataset, showSeparator, classifier, bounds, cssW, cssH]);
+  }, [dataset, showSeparator, classifier, bounds, cssW, cssH, dark]);
 
   const handleReset = () => {
     setBackboneIdx(0);
@@ -283,11 +281,11 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
             <div
               style={{
                 padding: "8px 10px",
-                background: "rgba(234,179,8,0.1)",
-                border: "1px solid rgba(234,179,8,0.5)",
+                background: "var(--fig-yellow-soft)",
+                border: "1px solid var(--fig-yellow)",
                 borderRadius: 6,
                 fontSize: "var(--text-sm)",
-                color: "#92400e",
+                color: "var(--color-text)",
                 marginBottom: 12,
                 lineHeight: 1.5,
               }}
@@ -309,7 +307,7 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
                       width: 12,
                       height: 12,
                       borderRadius: "50%",
-                      background: CLASS_COLORS[i % CLASS_COLORS.length],
+                      background: `var(${CLASS_COLORS[i % CLASS_COLORS.length]})`,
                       display: "inline-block",
                       flexShrink: 0,
                     }}

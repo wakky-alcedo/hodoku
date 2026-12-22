@@ -8,4 +8,4 @@
 - 図は SVG。色は `src/styles/global.css` の変数だけを `var()` で使う（ダークモードに自動で追従）。藍=主役・プラス、茜=対比・マイナス、黄蘗=光・注目、萌黄=正解。
 - 自動で動き出すアニメーションは置かない（トップページの糸だけ例外）。`base.ts` の `tween` / `loop` を使えば `prefers-reduced-motion` と画面外での停止に対応する。
 - 変更後は `npm test`、`npm run check`、`npm run build`。見た目は幅375pxとダークモードでも確認する。
-- `src/ml/` は取り込んだ React の部品。新しい解説の図は `src/widgets/` の方式で作り、React は増やさない。色は `src/ml/ml.css` でサイトの変数に対応づけている。
+- `src/ml/` は機械学習コース専用の React の部品。新しい解説の図は `src/widgets/` の方式で作り、React は増やさない。色は `src/ml/ml.css` の変数（`--fig-*`、`--color-*`）だけを使い、Canvas では `src/ml/lib/theme.ts` の `figColors` と `useDark` で読む。

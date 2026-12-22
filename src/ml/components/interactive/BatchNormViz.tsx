@@ -86,7 +86,7 @@ function HistPanel({ values, lo, hi, bins, color, title, subtitle, w, h }: HistP
             y1={PAD_T}
             x2={gx}
             y2={PAD_T + innerH}
-            stroke="var(--color-grid, #e5e7eb)"
+            stroke="var(--color-grid)"
             strokeWidth={0.5}
             strokeDasharray="3 3"
           />
@@ -129,7 +129,7 @@ function HistPanel({ values, lo, hi, bins, color, title, subtitle, w, h }: HistP
         y1={PAD_T + innerH}
         x2={w - PAD_R}
         y2={PAD_T + innerH}
-        stroke="var(--color-border, #d1d5db)"
+        stroke="var(--color-border)"
         strokeWidth={1}
       />
 
@@ -286,7 +286,7 @@ export default function BatchNormViz() {
             lo={displayLo}
             hi={displayHi}
             bins={NUM_BINS}
-            color="#2563eb"
+            color="var(--fig-blue)"
             title="① 入力 x"
             subtitle="ずれた・ばらついた分布"
             w={panelW}
@@ -335,7 +335,7 @@ export default function BatchNormViz() {
             lo={displayLo}
             hi={displayHi}
             bins={NUM_BINS}
-            color="#16a34a"
+            color="var(--fig-green)"
             title="② 正規化後 x̂"
             subtitle="平均0・分散1に揃う"
             w={panelW}
@@ -384,7 +384,7 @@ export default function BatchNormViz() {
             lo={displayLo}
             hi={displayHi}
             bins={NUM_BINS}
-            color="#ea580c"
+            color="var(--fig-orange)"
             title="③ γ・β適用後 y"
             subtitle="学習で必要な分布に戻す"
             w={panelW}
@@ -393,9 +393,9 @@ export default function BatchNormViz() {
         </div>
 
         <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-muted)", marginTop: 8 }}>
-          <span style={{ color: "#2563eb", fontWeight: 600 }}>①</span> 入力が偏っていても、
-          <span style={{ color: "#16a34a", fontWeight: 600 }}> ②</span> 正規化で平均0・分散1に揃え、
-          <span style={{ color: "#ea580c", fontWeight: 600 }}> ③</span>{" "}
+          <span style={{ color: "var(--fig-blue)", fontWeight: 600 }}>①</span> 入力が偏っていても、
+          <span style={{ color: "var(--fig-green)", fontWeight: 600 }}> ②</span> 正規化で平均0・分散1に揃え、
+          <span style={{ color: "var(--fig-orange)", fontWeight: 600 }}> ③</span>{" "}
           γ・βで必要な分布形に戻す——BatchNorm の二段構えです。
         </p>
       </div>

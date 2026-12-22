@@ -24,8 +24,10 @@ npm run build    # dist/ に出力
 
 ## 機械学習コース
 
-`src/content/ml/`（本文7回）と `src/ml/`（React の図・クイズ・用語集・計算）は、[ml-visual-lab](https://github.com/wakky-alcedo/ml-visual-lab) から取り込んだもの。以後の更新はこちらで行う。
-Colab のノートブックは元のリポジトリに置いたままで、本文からそこへリンクしている（元のリポジトリを消したり名前を変えたりするとリンクが切れる）。
+本文7回は `src/content/ml/`、図（React）・クイズ・用語集・計算は `src/ml/` にある。
+図の色は `src/ml/ml.css` の `--fig-*` にライトとダークの両方を定義している。Canvas の図は `src/ml/lib/theme.ts` を通して読む。
+
+練習用の Colab ノートブックは `notebooks/` にある。本文の `<ColabBadge notebook="ファイル名" />` は GitHub の `main` にあるものを開くので、変更はプッシュすると反映される。
 
 ## 公開（GitHub + Cloudflare Pages）
 

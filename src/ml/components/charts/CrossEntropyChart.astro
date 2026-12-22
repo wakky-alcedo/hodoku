@@ -25,32 +25,32 @@ const yTicks = [0, 1, 2, 3, 4].map((v) => ({ v, py: toY(v) }));
 
 <figure class="inline-chart">
   <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-label="交差エントロピー損失のグラフ" role="img">
-    <rect x="0" y="0" width={W} height={H} fill="#f6f7f9" rx="6" />
+    <rect x="0" y="0" width={W} height={H} fill="var(--color-surface)" rx="6" />
 
     {yTicks.map(({ py }) => (
-      <line x1={axisX} y1={py} x2={axisX + plotW} y2={py} stroke="#d9dde2" stroke-width="1" />
+      <line x1={axisX} y1={py} x2={axisX + plotW} y2={py} stroke="var(--color-border)" stroke-width="1" />
     ))}
 
-    <line x1={axisX} y1={padTop} x2={axisX} y2={axisY} stroke="#1b1f24" stroke-width="1.5" />
-    <line x1={axisX} y1={axisY} x2={axisX + plotW} y2={axisY} stroke="#1b1f24" stroke-width="1.5" />
+    <line x1={axisX} y1={padTop} x2={axisX} y2={axisY} stroke="var(--color-text)" stroke-width="1.5" />
+    <line x1={axisX} y1={axisY} x2={axisX + plotW} y2={axisY} stroke="var(--color-text)" stroke-width="1.5" />
 
-    <polyline points={polyline} fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" />
+    <polyline points={polyline} fill="none" stroke="var(--fig-red)" stroke-width="2.5" stroke-linejoin="round" />
 
     {yTicks.map(({ v, py }) => (
-      <text x={axisX - 8} y={py + 4} text-anchor="end" font-size="12" fill="#5b636d">{v}</text>
+      <text x={axisX - 8} y={py + 4} text-anchor="end" font-size="12" fill="var(--color-text-muted)">{v}</text>
     ))}
     {xTicks.map(({ v, px }) => (
-      <text x={px} y={axisY + 16} text-anchor="middle" font-size="11" fill="#5b636d">{v}</text>
+      <text x={px} y={axisY + 16} text-anchor="middle" font-size="11" fill="var(--color-text-muted)">{v}</text>
     ))}
 
-    <text x={axisX + plotW + 8} y={axisY + 4} font-size="12" fill="#1b1f24" font-style="italic">ŷ</text>
-    <text x={axisX - 6} y={padTop - 6} text-anchor="middle" font-size="12" fill="#1b1f24">L</text>
+    <text x={axisX + plotW + 8} y={axisY + 4} font-size="12" fill="var(--color-text)" font-style="italic">ŷ</text>
+    <text x={axisX - 6} y={padTop - 6} text-anchor="middle" font-size="12" fill="var(--color-text)">L</text>
 
-    <circle cx={toX(1.0)} cy={toY(0)} r="4" fill="#dc2626" />
-    <text x={toX(1.0) - 10} y={toY(0) - 7} text-anchor="end" font-size="11" fill="#dc2626">ŷ=1 → L=0</text>
+    <circle cx={toX(1.0)} cy={toY(0)} r="4" fill="var(--fig-red)" />
+    <text x={toX(1.0) - 10} y={toY(0) - 26} text-anchor="end" font-size="11" fill="var(--fig-red)">ŷ=1 → L=0</text>
 
-    <circle cx={toX(0.1)} cy={toY(-Math.log(0.1))} r="4" fill="#dc2626" />
-    <text x={toX(0.1) + 8} y={toY(-Math.log(0.1)) - 4} font-size="11" fill="#dc2626">ŷ=0.1 → L≈2.3</text>
+    <circle cx={toX(0.1)} cy={toY(-Math.log(0.1))} r="4" fill="var(--fig-red)" />
+    <text x={toX(0.1) + 8} y={toY(-Math.log(0.1)) - 4} font-size="11" fill="var(--fig-red)">ŷ=0.1 → L≈2.3</text>
   </svg>
   <figcaption>図: 交差エントロピー損失 L = −log(ŷ)（正解クラスが y=1 の場合）── 予測確率 ŷ が0に近いほど損失が急増し、1に近いほど0へ近づく。</figcaption>
 </figure>
@@ -68,6 +68,6 @@ const yTicks = [0, 1, 2, 3, 4].map((v) => ({ v, py: toY(v) }));
   .inline-chart figcaption {
     margin-top: 0.5rem;
     font-size: 0.85rem;
-    color: var(--color-text-muted, #5b636d);
+    color: var(--color-text-muted);
   }
 </style>

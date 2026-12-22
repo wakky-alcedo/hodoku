@@ -45,7 +45,7 @@ const NMS_INIT_BOXES: BBox[] = [
   [150, 160, 380, 310], // score 0.55
 ];
 const NMS_SCORES = [0.92, 0.78, 0.65, 0.88, 0.61, 0.55];
-const NMS_BOX_COLORS = ["#e53e3e", "#ea580c", "#ca8a04", "#16a34a", "#2563eb", "#7c3aed"];
+const NMS_BOX_COLORS = ["red", "orange", "yellow", "green", "blue", "purple"].map((c) => `var(--fig-${c})`);
 
 // ────────────────────────────────────────────────────────────────
 // ResizeObserver フック
@@ -105,7 +105,8 @@ function DraggableBox({ box, color, label, onMouseDownMove, onMouseDownHandle }:
         y={y1}
         width={x2 - x1}
         height={y2 - y1}
-        fill={`${color}22`}
+        fill={color}
+        fillOpacity={0.14}
         stroke={color}
         strokeWidth={2.5}
         rx={3}
@@ -124,7 +125,7 @@ function DraggableBox({ box, color, label, onMouseDownMove, onMouseDownHandle }:
           cy={h.y}
           r={HANDLE_R}
           fill={color}
-          stroke="#fff"
+          stroke="var(--fig-ring)"
           strokeWidth={1.5}
           style={{ cursor: h.kind === "tl" || h.kind === "br" ? "nwse-resize" : "nesw-resize" }}
           onMouseDown={(e) => onMouseDownHandle(e, h.kind)}
@@ -308,11 +309,11 @@ export default function IoUNMSPlayground() {
               }}
             >
               <div>
-                <span style={{ color: "#2563eb", fontWeight: 700 }}>ボックスA</span>{" "}
+                <span style={{ color: "var(--fig-blue)", fontWeight: 700 }}>ボックスA</span>{" "}
                 面積: {Math.round((iouBoxes[0][2] - iouBoxes[0][0]) * (iouBoxes[0][3] - iouBoxes[0][1]))}
               </div>
               <div>
-                <span style={{ color: "#ea580c", fontWeight: 700 }}>ボックスB</span>{" "}
+                <span style={{ color: "var(--fig-orange)", fontWeight: 700 }}>ボックスB</span>{" "}
                 面積: {Math.round((iouBoxes[1][2] - iouBoxes[1][0]) * (iouBoxes[1][3] - iouBoxes[1][1]))}
               </div>
               <div>
@@ -322,11 +323,11 @@ export default function IoUNMSPlayground() {
                 和集合面積（Union）: <strong>{Math.round(uniArea)}</strong>
               </div>
               <div style={{ fontSize: "1.1em", marginTop: 4 }}>
-                <strong style={{ color: iouValue >= 0.5 ? "#16a34a" : "#dc2626" }}>
+                <strong style={{ color: iouValue >= 0.5 ? "var(--fig-green)" : "var(--fig-red)" }}>
                   IoU = {iouValue.toFixed(3)}
                 </strong>
                 {iouValue >= 0.5 && (
-                  <span style={{ color: "#16a34a", marginLeft: 8 }}>✓ 0.5以上（検出成功の目安）</span>
+                  <span style={{ color: "var(--fig-green)", marginLeft: 8 }}>✓ 0.5以上（検出成功の目安）</span>
                 )}
               </div>
               <div style={{ color: "var(--color-text-muted)", marginTop: 4, fontSize: 11 }}>
@@ -438,8 +439,9 @@ export default function IoUNMSPlayground() {
                   y={interRect[1]}
                   width={interRect[2] - interRect[0]}
                   height={interRect[3] - interRect[1]}
-                  fill="rgba(250,204,21,0.55)"
-                  stroke="#ca8a04"
+                  fill="var(--fig-yellow)"
+                  fillOpacity={0.35}
+                  stroke="var(--fig-yellow)"
                   strokeWidth={1.5}
                   rx={2}
                 />
@@ -448,7 +450,7 @@ export default function IoUNMSPlayground() {
               {/* ボックス A */}
               <DraggableBox
                 box={iouBoxes[0]}
-                color="#2563eb"
+                color="var(--fig-blue)"
                 label="A"
                 onMouseDownMove={(e) => startDrag(e, 0, "move")}
                 onMouseDownHandle={(e, k) => startDrag(e, 0, k)}
@@ -457,15 +459,15 @@ export default function IoUNMSPlayground() {
               {/* ボックス B */}
               <DraggableBox
                 box={iouBoxes[1]}
-                color="#ea580c"
+                color="var(--fig-orange)"
                 label="B"
                 onMouseDownMove={(e) => startDrag(e, 1, "move")}
                 onMouseDownHandle={(e, k) => startDrag(e, 1, k)}
               />
 
               {/* IoU ラベル */}
-              <rect x={VB_W / 2 - 80} y={VB_H - 40} width={160} height={30} rx={8} fill="var(--color-bg, #fff)" stroke="var(--color-border)" />
-              <text x={VB_W / 2} y={VB_H - 20} textAnchor="middle" fontSize={14} fontWeight={700} fill={iouValue >= 0.5 ? "#16a34a" : "#dc2626"}>
+              <rect x={VB_W / 2 - 80} y={VB_H - 40} width={160} height={30} rx={8} fill="var(--color-bg)" stroke="var(--color-border)" />
+              <text x={VB_W / 2} y={VB_H - 20} textAnchor="middle" fontSize={14} fontWeight={700} fill={iouValue >= 0.5 ? "var(--fig-green)" : "var(--fig-red)"}>
                 IoU = {iouValue.toFixed(3)}
               </text>
 
@@ -476,7 +478,7 @@ export default function IoUNMSPlayground() {
                   y={(interRect[1] + interRect[3]) / 2 + 5}
                   textAnchor="middle"
                   fontSize={11}
-                  fill="#92400e"
+                  fill="var(--color-text)"
                   fontWeight={600}
                 >
                   Intersection
@@ -498,7 +500,7 @@ export default function IoUNMSPlayground() {
 
                 let opacity = 1;
                 let strokeW = 2;
-                let fillAlpha = "22";
+                let fillAlpha = 0.14;
                 let textDecoration = "";
                 if (isSuppressed) {
                   opacity = 0.25;
@@ -506,7 +508,7 @@ export default function IoUNMSPlayground() {
                 }
                 if (isPivot) {
                   strokeW = 3.5;
-                  fillAlpha = "44";
+                  fillAlpha = 0.27;
                 }
                 if (isJustSuppressed) {
                   opacity = 0.4;
@@ -519,7 +521,8 @@ export default function IoUNMSPlayground() {
                       y={y1}
                       width={x2 - x1}
                       height={y2 - y1}
-                      fill={`${color}${fillAlpha}`}
+                      fill={color}
+                      fillOpacity={fillAlpha}
                       stroke={color}
                       strokeWidth={strokeW}
                       rx={3}
@@ -532,7 +535,7 @@ export default function IoUNMSPlayground() {
                       y={y1 - 9}
                       textAnchor="middle"
                       fontSize={11}
-                      fill="#fff"
+                      fill="var(--fig-on)"
                       fontWeight={700}
                     >
                       {isSuppressed ? "×除去" : `スコア ${NMS_SCORES[i].toFixed(2)}`}
@@ -550,8 +553,8 @@ export default function IoUNMSPlayground() {
               {/* 完了メッセージ */}
               {nmsStep >= steps.length - 1 && (
                 <g>
-                  <rect x={VB_W / 2 - 100} y={VB_H - 46} width={200} height={36} rx={8} fill="#dcfce7" stroke="#16a34a" strokeWidth={1.5} />
-                  <text x={VB_W / 2} y={VB_H - 24} textAnchor="middle" fontSize={13} fill="#14532d" fontWeight={700}>
+                  <rect x={VB_W / 2 - 100} y={VB_H - 46} width={200} height={36} rx={8} fill="var(--fig-green-soft)" stroke="var(--fig-green)" strokeWidth={1.5} />
+                  <text x={VB_W / 2} y={VB_H - 24} textAnchor="middle" fontSize={13} fill="var(--color-text)" fontWeight={700}>
                     NMS 完了 — {keptSet.size}ボックス残存
                   </text>
                 </g>

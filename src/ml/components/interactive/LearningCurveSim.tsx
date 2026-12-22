@@ -117,7 +117,7 @@ export default function LearningCurveSim() {
     curves.gap < 0.08
       ? "var(--color-correct)"
       : curves.gap < 0.25
-        ? "#b45309"
+        ? "var(--fig-yellow)"
         : "var(--color-incorrect)";
 
   const handleReset = () => {
@@ -221,7 +221,7 @@ export default function LearningCurveSim() {
             </g>
           ))}
           {/* 乖離の塗り */}
-          <path d={gapArea} fill="rgba(234,88,12,0.12)" stroke="none" />
+          <path d={gapArea} fill="var(--fig-orange)" fillOpacity={0.14} stroke="none" />
           {/* 早期終了マーカー */}
           <line
             x1={xOf(curves.bestEpoch)}
@@ -233,8 +233,8 @@ export default function LearningCurveSim() {
             strokeDasharray="4 4"
           />
           {/* 曲線 */}
-          <path d={toPath(curves.train)} fill="none" stroke="#2563eb" strokeWidth={2.5} />
-          <path d={toPath(curves.val)} fill="none" stroke="#ea580c" strokeWidth={2.5} />
+          <path d={toPath(curves.train)} fill="none" stroke="var(--fig-blue)" strokeWidth={2.5} />
+          <path d={toPath(curves.val)} fill="none" stroke="var(--fig-orange)" strokeWidth={2.5} />
           {/* 軸ラベル */}
           <text x={padL + plotW / 2} y={H - 8} textAnchor="middle" fontSize={12} fill="var(--color-text-muted)">
             エポック →
@@ -252,11 +252,11 @@ export default function LearningCurveSim() {
           {/* 凡例 */}
           <g transform={`translate(${W - padR - 150}, ${padT + 6})`}>
             <rect x={0} y={0} width={148} height={44} rx={6} fill="var(--color-bg)" stroke="var(--color-border)" />
-            <line x1={10} x2={30} y1={15} y2={15} stroke="#2563eb" strokeWidth={2.5} />
+            <line x1={10} x2={30} y1={15} y2={15} stroke="var(--fig-blue)" strokeWidth={2.5} />
             <text x={36} y={19} fontSize={12} fill="var(--color-text)">
               train（訓練）
             </text>
-            <line x1={10} x2={30} y1={33} y2={33} stroke="#ea580c" strokeWidth={2.5} />
+            <line x1={10} x2={30} y1={33} y2={33} stroke="var(--fig-orange)" strokeWidth={2.5} />
             <text x={36} y={37} fontSize={12} fill="var(--color-text)">
               val（検証）
             </text>

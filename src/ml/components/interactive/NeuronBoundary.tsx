@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import PlaygroundFrame from "../ui/PlaygroundFrame";
 import Slider from "../ui/Slider";
+import { diverging, figColors, toRGB, useDark } from "../../lib/theme";
 
 // ---- デフォルト値 ----
 const DEF_W1 = 2.0;
@@ -17,26 +18,6 @@ const Y_MAX = 2.5;
 
 // ---- Canvas 高さ（幅は ResizeObserver で追跡）----
 const CANVAS_H = 260;
-
-// ---- カラーパレット（CSS 変数に合わせた RGBA 値）----
-// class-0 (blue)  #2563eb → 37, 99, 235
-// class-1 (orange) #ea580c → 234, 88, 12
-// neutral #f6f7f9 → 246, 247, 249
-const BLUE: [number, number, number] = [37, 99, 235];
-const ORANGE: [number, number, number] = [234, 88, 12];
-const NEUTRAL: [number, number, number] = [246, 247, 249];
-
-function lerp3(
-  a: [number, number, number],
-  b: [number, number, number],
-  t: number,
-): [number, number, number] {
-  return [
-    Math.round(a[0] + (b[0] - a[0]) * t),
-    Math.round(a[1] + (b[1] - a[1]) * t),
-    Math.round(a[2] + (b[2] - a[2]) * t),
-  ];
-}
 
 function sigmoid(z: number): number {
   return 1 / (1 + Math.exp(-z));
@@ -53,6 +34,12 @@ function drawBoundary(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const color = figColors(canvas);
+  const line = color("--fig-line");
+  const orange = toRGB(color("--fig-orange"));
+  const mid = toRGB(color("--fig-mid"));
+  const blue = toRGB(color("--fig-blue"));
+
   // --- 1. シグモイド出力による色分け（ImageData で高速描画）---
   const imageData = ctx.createImageData(W, H);
   const data = imageData.data;
@@ -64,12 +51,7 @@ function drawBoundary(
       const z = w1 * x1 + w2 * x2 + b;
       const sig = sigmoid(z);
 
-      let rgb: [number, number, number];
-      if (sig >= 0.5) {
-        rgb = lerp3(NEUTRAL, BLUE, (sig - 0.5) * 2 * 0.7);
-      } else {
-        rgb = lerp3(NEUTRAL, ORANGE, (0.5 - sig) * 2 * 0.7);
-      }
+      const rgb = diverging(sig, orange, mid, blue, 0.7);
 
       const idx = (py * W + px) * 4;
       data[idx] = rgb[0];
@@ -82,7 +64,8 @@ function drawBoundary(
 
   // --- 2. グリッド線 ---
   ctx.save();
-  ctx.strokeStyle = "rgba(0,0,0,0.12)";
+  ctx.globalAlpha = 0.2;
+  ctx.strokeStyle = line;
   ctx.lineWidth = 0.5;
   ctx.setLineDash([4, 4]);
   for (let v = Math.ceil(X_MIN); v <= Math.floor(X_MAX); v++) {
@@ -102,7 +85,8 @@ function drawBoundary(
 
   // --- 3. 軸（x₁=0, x₂=0 の実線）---
   ctx.save();
-  ctx.strokeStyle = "rgba(0,0,0,0.4)";
+  ctx.globalAlpha = 0.45;
+  ctx.strokeStyle = line;
   ctx.lineWidth = 1.5;
   const zeroX = ((0 - X_MIN) / (X_MAX - X_MIN)) * W;
   const zeroY = ((Y_MAX - 0) / (Y_MAX - Y_MIN)) * H;
@@ -119,9 +103,6 @@ function drawBoundary(
   // --- 4. 決定境界線（w₁·x₁ + w₂·x₂ + b = 0）---
   if (Math.abs(w2) > 0.001 || Math.abs(w1) > 0.001) {
     ctx.save();
-    ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 2.5;
-
     // 線を複数区間でクリップしながら描く（端点を求める）
     // w₁·x₁ + w₂·x₂ + b = 0 の直線をピクセル空間で描画
     const points: Array<{ px: number; py: number }> = [];
@@ -176,15 +157,15 @@ function drawBoundary(
     if (unique.length >= 2) {
       const p0 = unique[0]!;
       const p1 = unique[1]!;
-      // 白いアウトライン
-      ctx.strokeStyle = "rgba(255,255,255,0.8)";
+      // 地の色の縁取り
+      ctx.strokeStyle = color("--fig-ring");
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(p0.px, p0.py);
       ctx.lineTo(p1.px, p1.py);
       ctx.stroke();
-      // 黒い線
-      ctx.strokeStyle = "#111111";
+      // 境界線
+      ctx.strokeStyle = line;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(p0.px, p0.py);
@@ -198,7 +179,7 @@ function drawBoundary(
   // --- 5. 軸ラベルと目盛り値 ---
   ctx.save();
   ctx.font = '11px "BIZ UDPGothic", system-ui, sans-serif';
-  ctx.fillStyle = "rgba(0,0,0,0.55)";
+  ctx.fillStyle = line;
   ctx.textAlign = "center";
   for (let v = Math.ceil(X_MIN); v <= Math.floor(X_MAX); v++) {
     if (v === 0) continue;
@@ -221,14 +202,14 @@ function drawBoundary(
   ctx.save();
   ctx.font = '11px "BIZ UDPGothic", system-ui, sans-serif';
   // 青: y=1 領域
-  ctx.fillStyle = "rgba(37,99,235,0.85)";
+  ctx.fillStyle = color("--fig-blue");
   ctx.fillRect(W - 80, 8, 12, 12);
-  ctx.fillStyle = "rgba(0,0,0,0.6)";
+  ctx.fillStyle = line;
   ctx.fillText("y=1", W - 64, 19);
   // 橙: y=0 領域
-  ctx.fillStyle = "rgba(234,88,12,0.85)";
+  ctx.fillStyle = color("--fig-orange");
   ctx.fillRect(W - 80, 26, 12, 12);
-  ctx.fillStyle = "rgba(0,0,0,0.6)";
+  ctx.fillStyle = line;
   ctx.fillText("y=0", W - 64, 37);
   ctx.restore();
 }
@@ -241,6 +222,7 @@ export default function NeuronBoundary() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [width, setWidth] = useState(400);
+  const dark = useDark();
 
   // コンテナ幅追跡
   useEffect(() => {
@@ -260,7 +242,7 @@ export default function NeuronBoundary() {
     canvas.width = width;
     canvas.height = CANVAS_H;
     drawBoundary(canvas, w1, w2, b);
-  }, [w1, w2, b, width]);
+  }, [w1, w2, b, width, dark]);
 
   const handleReset = () => {
     setW1(DEF_W1);
