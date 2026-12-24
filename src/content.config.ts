@@ -11,6 +11,8 @@ export const collections = {
       title: z.string(),
       minutes: z.number().int().positive(),
       description: z.string(),
+      /** この回の想定読者と、必要な前提。冒頭に出す */
+      reader: z.string(),
     }),
   }),
   /** 特許を1つの原理から読む解説。請求項などのデータは src/patents/data/ にある */

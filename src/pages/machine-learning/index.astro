@@ -1,12 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Reader from '../../components/Reader.astro';
+import Route from '../../components/Route.astro';
+import { routeSteps } from '../../ml/course.ts';
 const mods = (await getCollection('ml')).sort((a, b) => a.data.number - b.data.number);
 ---
 <Base title="機械学習を、動かして学ぶ（全7回）" description="つまみを動かしながら、機械学習のしくみを7回で学ぶコース。">
   <div class="prose">
     <h1>機械学習を、動かして学ぶ</h1>
-    <p>直線のあてはめから始めて、画像の分類、転移学習、物体検出までを7回で進みます。必要なのは線形代数と微積分の基礎だけで、情報工学の知識はいりません。</p>
+    <p>データから「学ぶ」とき、コンピュータの中では何が起きているのでしょうか。直線のあてはめから始めて、写真に写ったものを見つけるところまで、7回で進みます。</p>
+    <Reader>機械工学を学んだ人。行列、偏微分、最小二乗法は使いますが、機械学習や情報工学の知識はいりません。例には、ばね、加工、外観検査などを使います。Colab の練習だけは、Python を少し読みます。</Reader>
+    <Route steps={routeSteps} label="コース全体の道すじ" />
+    <p>第1回で全体の骨組みをつかみ、それを部品に分け、部品をつないで学ばせ、最後に手元の課題で使います。途中の回から読むときは、各回の冒頭の「想定読者」で、必要な前提を確かめてください。</p>
     <p>どの回にも、先に予想する質問、動かせる図、自分の言葉で説明する欄、確認クイズがあります。わからない言葉は<a href="/machine-learning/glossary/">用語集</a>で引けます。</p>
     <ol class="list">
       {mods.map(({ id, data }) => (
@@ -17,7 +23,7 @@ const mods = (await getCollection('ml')).sort((a, b) => a.data.number - b.data.n
         </a></li>
       ))}
     </ol>
-    <p class="src">このコースは、大学院の講義「Machine Learning for Innovation」で学んだ内容をもとにしています。教科書に近い作りなので、ほかの解説より文章が多めです。</p>
+    <p class="src">このコースは、大学院の講義「Machine Learning for Innovation」で学んだ内容をもとにしています。</p>
   </div>
 </Base>
 <script>
