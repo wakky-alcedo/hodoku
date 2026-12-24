@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import type { Cue } from '../../lib/claim.ts';
+import { BASIS, type Cue, type Work } from '../../lib/claim.ts';
 import { getPatent, getThumb, patents } from '../../patents/index.ts';
 const all = (await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const cues: [Cue, string, string][] = [
@@ -9,6 +9,8 @@ const cues: [Cue, string, string][] = [
   ['place', 'どこにいるかで変わる', '人やボールの位置を調べて、光り方を決めます。'],
   ['watch', '見ているだけで変わって見える', '光の当て方や色の分け方で、目に映るものを変えます。'],
 ];
+/** 一覧では作品名のあとに根拠を短く添える */
+const named = (w: Work) => `《${w.title}》（${BASIS[w.basis]}）`;
 const list = [...patents.values()];
 ---
 <Base title="特許から、仕組みを読む" description="チームラボの特許を1つずつ取り上げ、中心にある原理を動かして確かめ、何が作れるかまで考える。">
@@ -23,7 +25,7 @@ const list = [...patents.values()];
           <span class="th" set:html={getThumb(data.patents[0])} />
           <span class="q">{data.question}</span>
           <b>{data.title}</b>
-          <span class="d">作品：{data.patents.flatMap((n) => getPatent(n).works.map((w) => `《${w.title}》${w.basis === 'guess' ? '（推定）' : ''}`)).join('、') || '見つかっていません'}</span>
+          <span class="d">作品：{data.patents.flatMap((n) => getPatent(n).works.slice(0, 1).map(named)).join('、') || '見つかっていません'}</span>
           <span class="d">{data.patents.map((n) => `特許第${n}号「${getPatent(n).name}」`).join('、')}　約{data.minutes}分</span>
         </a></li>
       ))}
@@ -39,7 +41,7 @@ const list = [...patents.values()];
             <li><a href={`/patents/no/${p.number}/`}>
               <span class="th" set:html={getThumb(p.number)} />
               <b>{p.guide.title}</b>
-              <span class="d">{p.works.length ? `作品：《${p.works[0].title}》${p.works[0].basis === 'guess' ? '（推定）' : ''}` : '作品：特定できていません'}</span>
+              <span class="d">{p.works.length ? `作品：${named(p.works[0])}` : '作品：特定できていません'}</span>
               <span class="d">特許第{p.number}号</span>
             </a></li>
           ))}

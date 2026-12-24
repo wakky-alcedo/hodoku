@@ -3,8 +3,10 @@ export default {
   number: '7370955', name: '発光制御システム及び発光制御方法', issued: '2023-10-30', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7370955B2/ja',
   works: [
-    { title: '共鳴する浮遊ランプ', url: 'https://www.teamlab.art/jp/w/floatinglamps/', basis: 'guess', note: '水に浮かぶランプです。押すとリズムが変わり、近くのランプとまたそろっていきます。' },
-    { title: '共鳴する茶', url: 'https://www.teamlab.art/jp/w/tea_spontaneous_order/', basis: 'guess', note: '茶を点てると光りはじめ、近くの茶やランプとリズムが近づいていきます。' },
+    { title: '共鳴する茶', url: 'https://www.teamlab.art/jp/w/tea_spontaneous_order/', basis: 'match', note: '茶を点てると光りはじめ、近くの茶とリズムが近づいていく作品です。',
+      proof: '公報が挙げる使い方は、コップどうしが近い距離で呼応し、点滅の周期とタイミングが少しずつそろう、というものです。作品の説明と重なります。' },
+    { title: '共鳴する浮遊ランプ', url: 'https://www.teamlab.art/jp/w/floatinglamps/', basis: 'guess', note: '水に浮かぶランプです。押すとリズムが変わり、近くのランプとまたそろっていきます。',
+      proof: 'リズムがそろう仕組みは同じですが、公報の例はコップで、水に浮かぶランプは出てきません。' },
   ],
   guide: {
     title: '触れた照明のリズムが、近くの照明とそろっていく', cue: 'push', widget: 'neighbors',

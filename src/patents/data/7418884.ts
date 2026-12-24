@@ -3,7 +3,9 @@ export default {
   number: '7418884', name: '波照明システム及び波照明方法', issued: '2024-01-22', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7418884B1/ja',
   works: [
-    { title: '生命は結晶化したうごめく光', url: 'https://www.teamlab.art/jp/w/living_crystallized_light/', basis: 'gazette', note: '水面に虹色の光の形が現れ、うごめきつづける作品です。公報は、英語の題名と同じ名前の動画で発明を公開したと書いています。' },
+    { title: '生命は結晶化したうごめく光', url: 'https://www.teamlab.art/jp/w/living_crystallized_light/', basis: 'gazette', note: '水面に虹色の光の形が現れ、うごめきつづける作品です。',
+      proof: '公報は、2022年7月に「かみさまがすまう森」の会場と、この作品の英語名の付いた動画で発明を公開した、と書いています。公式サイトも、その動画をこの作品のものとして載せています。', source: 'https://www.teamlab.art/jp/e/mifuneyamarakuen/',
+      video: { id: 'tEC8D9pEO_c', title: 'Living Crystallized Light', look: '水面は細かく揺れているのに、光の形と色はゆっくり変わって見えるでしょうか。' } },
   ],
   guide: {
     title: '止まった波の色が、ゆっくり変わる水面', cue: 'watch', widget: 'wave-color',

@@ -2,7 +2,7 @@ import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { apparentHz, colorAt, colorDwell, colorSegments } from '../src/lib/strobe.ts';
-import { coversAll, mistakes, type Patent } from '../src/lib/claim.ts';
+import { BASIS, coversAll, mistakes, type Patent } from '../src/lib/claim.ts';
 import { assign, mapColor, nextBeat, onBeam, within } from '../src/lib/patent-demos.ts';
 import { getPatent, patents } from '../src/patents/index.ts';
 
@@ -34,7 +34,9 @@ test('要素が1つでも欠ければ、文言どおりには当てはまらな�
 test('特許データの形がそろい、記事が使う特許はすべて登録されている', () => {
   for (const [n, p] of patents as Map<string, Patent>) {
     assert.match(n, /^\d{7}$/); assert.ok(p.url.includes(n)); assert.match(p.issued, /^\d{4}-\d\d-\d\d$/); assert.match(p.checked, /^\d{4}-\d\d-\d\d$/);
-    for (const w of p.works) assert.match(w.url, /^https:\/\/www\.teamlab\.art\/jp\/w\/[^/]+\/$/);
+    const rank = Object.keys(BASIS), order = p.works.map((w) => rank.indexOf(w.basis));
+    assert.deepEqual(order, [...order].sort((a, b) => a - b), `${n} の作品は根拠の強い順に並べる`);
+    for (const w of p.works) { assert.match(w.url, /^https:\/\/www\.teamlab\.art\/jp\/(w|ew)\/[^/]+\/$/); assert.ok(w.proof.length > 10, n); if (w.video) assert.match(w.video.id, /^[\w-]{11}$/); }
     for (const c of p.claims) assert.equal(new Set(c.parts.map((x) => x.id)).size, c.parts.length);
   }
   for (const f of readdirSync('src/content/patents')) {

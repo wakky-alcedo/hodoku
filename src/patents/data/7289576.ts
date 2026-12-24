@@ -3,7 +3,8 @@ export default {
   number: '7289576', name: '発光制御システム及び発光制御方法', issued: '2023-06-12', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7289576B1/ja',
   works: [
-    { title: '共鳴する茶', url: 'https://www.teamlab.art/jp/w/tea_spontaneous_order/', basis: 'guess', note: '遠くから見ると同じ色のまま、茶の中では色が変わりつづける作品です。' },
+    { title: '共鳴する茶 - 動的定常色', url: 'https://www.teamlab.art/jp/ew/tea-spontaneousorder-gc/', basis: 'match', note: '遠くから見ると同じ色のまま、近くで見ると色が変わりつづける茶の作品です。',
+      proof: '公報は、1つ1つの部品の色は変わっても、コップ全体では元の色に見えると説明しています。公式サイトが「動的定常色」と呼ぶ見え方と重なります。' },
   ],
   guide: {
     title: '「1色」と伝えるだけで、中では色が動きつづける', cue: 'watch', widget: 'split',

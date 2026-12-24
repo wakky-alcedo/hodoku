@@ -3,8 +3,10 @@ export default {
   number: '6999924', name: '起き上がり小法師の様な照明装置及びそれを利用した照明演出システム，照明演出方法', issued: '2022-01-19', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP6999924B2/ja',
   works: [
-    { title: '自立しつつも呼応する生命の森', url: 'https://www.teamlab.art/jp/w/forest_of_autonomous/', basis: 'guess', note: '卵形の光が並び、倒れると起き上がりながら色を変え、周りの光も続いて同じ色になる作品です。' },
-    { title: '自立しつつも呼応する生命', url: 'https://www.teamlab.art/jp/w/autonomous_resonating_life/', basis: 'guess', note: '同じ仲間の作品です。押されたり風に吹かれたりすると倒れかけ、すぐ起き上がって光ります。' },
+    { title: '自立しつつも呼応する生命の森', url: 'https://www.teamlab.art/jp/w/forest_of_autonomous/', basis: 'guess', note: '卵形の光が並び、倒れると起き上がりながら色を変え、周りの光も続いて同じ色になる作品です。',
+      proof: '起き上がる形と、周りへ色が伝わるところが合います。照明どうしが直接通信しているかどうかは、公式の説明からは分かりません。' },
+    { title: '自立しつつも呼応する生命', url: 'https://www.teamlab.art/jp/w/autonomous_resonating_life/', basis: 'guess', note: '同じ仲間の作品です。押されたり風に吹かれたりすると倒れかけ、すぐ起き上がって光ります。',
+      proof: '作品の年と出願の年が、どちらも2017年です。' },
   ],
   guide: {
     title: '倒しても起き上がり、色が隣へ伝わる照明', cue: 'push', widget: 'relay',

@@ -7,6 +7,7 @@ import Widget from '../../../components/Widget.astro';
 import { getPatent, getThumb, patents } from '../../../patents/index.ts';
 export const getStaticPaths = () => [...patents.keys()].map((number) => ({ params: { number } }));
 const p = getPatent(Astro.params.number!), g = p.guide;
+const films = p.works.flatMap((w) => (w.video ? [{ ...w.video, work: w.title }] : []));
 const deep = (await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft)).filter((e) => e.data.patents.includes(p.number));
 const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return `${y}年${m}月${d}日`; };
 ---
@@ -20,6 +21,14 @@ const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return 
     </header>
     <PatentOverview scene={g.scene} problem={g.problem} idea={g.idea} patents={[p]} />
     <div class="prose">
+      {films.length > 0 && <h2>作品の映像を見る</h2>}
+      {films.map((v) => (
+        <>
+          <p>{v.look}</p>
+          <Widget name="video" id={v.id} title={v.title}><p><a href={`https://www.youtube.com/watch?v=${v.id}`}>YouTube で「{v.title}」を見る</a></p></Widget>
+          <p class="d">《{v.work}》の公式動画「{v.title}」（teamLab の YouTube チャンネル）。ボタンを押すまで YouTube には接続しません。カメラで撮った映像なので、会場で見るのとは見え方が違うことがあります。</p>
+        </>
+      ))}
       <h2>動かして確かめる</h2>
       <Widget name={g.widget} {...g.opts}><p>図を動かすには JavaScript を有効にしてください。{g.idea}</p></Widget>
       <p class="d">仕組みを見やすくするため、数値、色、動きは説明用に決めています。</p>

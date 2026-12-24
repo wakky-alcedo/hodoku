@@ -3,7 +3,10 @@ export default {
   number: '7144882', name: '起き上がり小法師の様な照明装置', issued: '2022-09-30', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7144882B2/ja',
   works: [
-    { title: '自立しつつも呼応する生命の森', url: 'https://www.teamlab.art/jp/w/forest_of_autonomous/', basis: 'guess', note: '卵形の光が倒れて起き上がりながら色を変えます。光が周りへ伝わるところは、この請求項1には含まれません。' },
+    { title: '呼応する小宇宙 - 固形化された光', url: 'https://www.teamlab.art/jp/ew/resonatingmicrocosms-kyoto/', basis: 'article', note: '卵形の彫刻が、押されて倒れると強く光り、音を響かせながら起き上がる作品です。',
+      proof: '企業に勤める弁理士が、京都の会場の《呼応する小宇宙》について、光を扱う特許としてこの番号を挙げています。書き手の見立てで、チームラボの発表ではありません。', source: 'https://toreru.jp/media/patent/9878/' },
+    { title: '自立しつつも呼応する生命の森', url: 'https://www.teamlab.art/jp/w/forest_of_autonomous/', basis: 'guess', note: '卵形の光が倒れて起き上がりながら色を変えます。',
+      proof: '起き上がる形と、動きで色が変わるところが合います。傾きの条件を使っているかどうかは、公式の説明からは分かりません。' },
   ],
   guide: {
     title: '押された衝撃と、床にぶつかった衝撃を見分ける照明', cue: 'push', widget: 'two-hits',

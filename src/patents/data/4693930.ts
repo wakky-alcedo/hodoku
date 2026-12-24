@@ -3,7 +3,8 @@ export default {
   number: '4693930', name: 'バルーン照明システム', issued: '2011-06-01', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP4693930B1/ja',
   works: [
-    { title: 'チームラボボール', url: 'https://www.teamlab.art/jp/w/teamlabball/', basis: 'guess', note: '触れると色や音が変わる球です。公式の説明は、球どうしが無線で同期すると書いており、外の指示装置が色を決めるという請求項1とは、書き方が違います。' },
+    { title: 'チームラボボール', url: 'https://www.teamlab.art/jp/w/teamlabball/', basis: 'official', note: '触れると色や音が変わる球です。',
+      proof: '公式ページに「特許出願済」とあり、作品の年と出願の年はどちらも2009年です。ただし番号は書かれていません。公式の説明は「球どうしが無線で同期する」としていて、外の指示装置が色を決める請求項1とは書き方が違います。', source: 'https://www.teamlab.art/jp/w/teamlabball/' },
   ],
   guide: {
     title: '風船を1つ弾くと、会場じゅうの風船の色が変わる', cue: 'push', widget: 'balloons',
