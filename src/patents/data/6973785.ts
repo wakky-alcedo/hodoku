@@ -3,7 +3,8 @@ export default {
   number: '6973785', name: '照明演出システム及び照明演出方法', issued: '2021-12-01', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP6973785B2/ja',
   works: [
-    { title: '奏でる光', url: 'https://www.teamlab.art/jp/w/lightchords/', basis: 'guess', note: '光の筋が弦になり、触れると光が跳ねて音が鳴る作品です。' },
+    { title: '奏でる光', url: 'https://www.teamlab.art/jp/w/lightchords/', basis: 'guess', note: '光の筋が弦になり、触れると光が跳ねて音が鳴る作品です。',
+      proof: '光に触れると演出が起きるところが合い、公報も効果音を例に挙げています。ただし作品の公開は2016年12月で、出願（2017年10月）より先です。作品をもとに、あとから出願したのかどうかは確かめられていません。' },
   ],
   guide: {
     title: '光の筋に触れると、弦のように応える', cue: 'place', widget: 'beam',

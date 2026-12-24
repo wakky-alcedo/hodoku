@@ -3,8 +3,10 @@ export default {
   number: '7352918', name: '発光するボールを利用した照明演出システム及び照明演出方法', issued: '2023-09-29', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7352918B2/ja',
   works: [
-    { title: '同期され変容する空間 - teamLabBall', url: 'https://www.teamlab.art/jp/w/ballsynchronizing-night/', basis: 'guess', note: '球は自由に漂いますが、空間全体では立体的な映像になる作品です。' },
-    { title: '意思を持ち変容する空間、広がる立体的存在 - 平面化する3色と曖昧な9色、自由浮遊', url: 'https://www.teamlab.art/jp/w/transformingspace/', basis: 'guess', note: '空間を埋める光の球をかき分けて歩く作品です。球がどこへ動いても、近くの球から順に色が広がります。' },
+    { title: '同期され変容する空間 - teamLabBall', url: 'https://www.teamlab.art/jp/w/ballsynchronizing-night/', basis: 'guess', note: '球は自由に漂いますが、空間全体では立体的な映像になる作品です。',
+      proof: '「球が動いても、全体では立体の映像になる」という説明が、請求項1の仕組みとよく合います。作品の公開は2017年7月で、出願（同年10月）より先です。' },
+    { title: '意思を持ち変容する空間、広がる立体的存在 - 平面化する3色と曖昧な9色、自由浮遊', url: 'https://www.teamlab.art/jp/w/transformingspace/', basis: 'guess', note: '空間を埋める光の球をかき分けて歩く作品です。球がどこへ動いても、近くの球から順に色が広がります。',
+      proof: '2018年の作品で、出願のあとです。球の位置をどう調べているかは、公式の説明からは分かりません。' },
   ],
   guide: {
     title: 'ボールが動いても、空間に描いた絵はくずれない', cue: 'place', widget: 'ball-map',

@@ -3,7 +3,10 @@ export default {
   number: '7295586', name: '演出システム及び演出方法', issued: '2023-06-21', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7295586B2/ja',
   works: [
-    { title: '奏でる生命 - teamLabBall 奏でる球体', url: 'https://www.teamlab.art/jp/w/ballsound-night/', basis: 'guess', note: '球を叩くと音が鳴り、みんなの音が重なって音楽になります。作品の球は光りますが、この請求項1は光を条件にしていません。' },
+    { title: '呼応する小宇宙 - 固形化された光', url: 'https://www.teamlab.art/jp/ew/resonatingmicrocosms-kyoto/', basis: 'article', note: '卵形の彫刻が、押されて倒れると音を響かせながら起き上がり、周りも続いて鳴る作品です。',
+      proof: '企業に勤める弁理士が、京都の会場の《呼応する小宇宙》について、音を扱う特許としてこの番号を挙げています。書き手の見立てで、チームラボの発表ではありません。合うのは、起き上がる形を扱う請求項2のほうです。', source: 'https://toreru.jp/media/patent/9878/' },
+    { title: '奏でる生命 - teamLabBall 奏でる球体', url: 'https://www.teamlab.art/jp/w/ballsound-night/', basis: 'guess', note: '球を叩くと音が鳴り、みんなの音が重なって音楽になります。',
+      proof: '請求項1のボールの形に合います。作品の公開は2017年7月で、もとの出願（同年11月）より先です。音を合図にそろえているかどうかは、公式の説明からは分かりません。' },
   ],
   guide: {
     title: '光らなくてもよい、音のそろうボール', cue: 'push', widget: 'beat',

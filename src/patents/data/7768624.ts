@@ -3,7 +3,8 @@ export default {
   number: '7768624', name: '水滴演出システム及び水滴演出方法', issued: '2025-11-12', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7768624B1/ja',
   works: [
-    { title: 'はかない結晶の雨', url: 'https://www.teamlab.art/jp/w/ephemeral-crystallizedrain/', basis: 'guess', note: '降る雨が、宙に浮かぶ光の粒に見える作品です。公報が発明を公開した場所として挙げる会場で展示されていますが、作品名は公報にありません。' },
+    { title: 'はかない結晶の雨', url: 'https://www.teamlab.art/jp/w/ephemeral-crystallizedrain/', basis: 'gazette', note: '降る雨が、宙に浮かぶ光の粒に見える作品です。',
+      proof: '公報は、発明を公開した動画のアドレスを挙げています。同じ動画が、この作品の公式ページに載っています。公開した会場「風と雨と太陽の草原」も一致します。', source: 'https://www.teamlab.art/jp/w/ephemeral-crystallizedrain/' },
   ],
   guide: {
     title: '落ちる水滴を、いくつもの照明で明るく塗り分ける', cue: 'watch', widget: 'drops',

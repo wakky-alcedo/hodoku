@@ -1,8 +1,17 @@
 /** 請求項を要素に分けて読むための型と計算。DOM にも特定の特許にも依存しない */
 export interface Part { id: string; /** 公報の原文 */ text: string; /** 短い言いかえ */ plain: string }
 export interface Claim { n: number; subject: string; parts: Part[] }
-/** 特許と結びつく作品。公報が作品や公開した場所を挙げていれば gazette、作品の説明と仕組みが合うだけなら guess */
-export interface Work { title: string; url: string; basis: 'gazette' | 'guess'; note: string }
+/** 特許と作品を結びつける根拠。上ほど強い */
+export const BASIS = {
+  gazette: '公報で確認',
+  official: '公式サイトに特許への言及',
+  match: '公報の例と作品の説明が一致',
+  article: '弁理士の記事による',
+  guess: '仕組みからの推定',
+} as const;
+export type Basis = keyof typeof BASIS;
+/** 特許と結びつく作品。根拠の強い順に並べる。proof には、なぜ結びつくと言えるか、どこが弱いかを書く */
+export interface Work { title: string; url: string; basis: Basis; note: string; proof: string; /** 根拠を読めるページ */ source?: string }
 /** 図鑑で何をきっかけに変わるかの分け方。push=触る・動かす、place=位置で決まる、watch=見ているだけ */
 export type Cue = 'push' | 'place' | 'watch';
 /** 図鑑のページに出す説明。公報を読んで自分の言葉で書く */

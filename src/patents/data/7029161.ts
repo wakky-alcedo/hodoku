@@ -3,8 +3,10 @@ export default {
   number: '7029161', name: '演出装置，演出システム，及び演出方法', issued: '2022-03-03', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7029161B2/ja',
   works: [
-    { title: '光のボールでオーケストラ', url: 'https://www.teamlab.art/jp/w/orchestra/', basis: 'guess', note: '転がすと色が変わり、音が鳴るボールの作品です。' },
-    { title: '奏でる生命 - teamLabBall 奏でる球体', url: 'https://www.teamlab.art/jp/w/ballsound-night/', basis: 'guess', note: '球を叩くと色が変わって音が鳴り、みんなの音が重なって音楽になります。' },
+    { title: '奏でる生命 - teamLabBall 奏でる球体', url: 'https://www.teamlab.art/jp/w/ballsound-night/', basis: 'guess', note: '球を叩くと色が変わって音が鳴り、みんなの音が重なって音楽になります。',
+      proof: '光と音の出るボールという形が合います。作品の公開は2017年7月で、出願（同年11月）より先です。音を合図にそろえているかどうかは、公式の説明からは分かりません。' },
+    { title: '光のボールでオーケストラ', url: 'https://www.teamlab.art/jp/w/orchestra/', basis: 'guess', note: '転がすと色が変わり、音が鳴るボールの作品です。',
+      proof: '形は合いますが、2013年からの作品で、出願の4年前にあたります。結びつきは弱めです。' },
   ],
   guide: {
     title: 'ばらばらに弾いても、音楽になる光のボール', cue: 'push', widget: 'beat',
