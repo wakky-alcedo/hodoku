@@ -29,6 +29,11 @@ test('グローバーは解析解 sin²((2k+1)θ) に一致し、やりすぎる
   }
   assert.equal(bestIterations(8), 2); assert.equal(bestIterations(16), 3);
 });
+test('本文の手本：箱4個は1周で必ず当たり、16個は1周で約47%', () => {
+  diffuse(oracle(uniform(4), 2)).forEach((v, i) => near(v, i === 2 ? 1 : 0));
+  const s = diffuse(oracle(uniform(16), 2));
+  near(s[2], 0.6875); near(s[2] ** 2, 0.4727, 1e-4);
+});
 test('測定は確率の区間どおりに選ぶ', () => {
   assert.equal(sample([0.25, 0.75], 0.2), 0); assert.equal(sample([0.25, 0.75], 0.25), 1); assert.equal(sample([0.5, 0.5], 0.9999999), 1);
 });
