@@ -12,8 +12,8 @@ export const BASIS = {
 export type Basis = keyof typeof BASIS;
 /** 特許と結びつく作品。根拠の強い順に並べる。proof には、なぜ結びつくと言えるか、どこが弱いかを書く */
 export interface Work { title: string; url: string; basis: Basis; note: string; proof: string; /** 根拠を読めるページ */ source?: string; /** 公式チャンネルの動画。look には見るところを書く */ video?: { id: string; title: string; look: string } }
-/** 図鑑で何をきっかけに変わるかの分け方。push=触る・動かす、place=位置で決まる、watch=見ているだけ */
-export type Cue = 'push' | 'place' | 'watch';
+/** 図鑑の分け方。push=触る・動かす、place=位置で決まる、draw=持ちこんだものが映像に加わる、watch=見ているだけ、build=会場や装置のつくり、service=作品の外の技術 */
+export type Cue = 'push' | 'place' | 'draw' | 'watch' | 'build' | 'service';
 /** 図鑑のページに出す説明。公報を読んで自分の言葉で書く */
 export interface Guide {
   title: string; cue: Cue; /** src/widgets/ の図の名前 */ widget: string; opts?: Record<string, string>;

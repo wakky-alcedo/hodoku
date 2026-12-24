@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { apparentHz, colorAt, colorDwell, colorSegments } from '../src/lib/strobe.ts';
 import { BASIS, coversAll, mistakes, type Patent } from '../src/lib/claim.ts';
-import { assign, mapColor, nextBeat, onBeam, within } from '../src/lib/patent-demos.ts';
+import { assign, bestShift, locate, mapColor, nextBeat, onBeam, seenCell, within, wordGap } from '../src/lib/patent-demos.ts';
+import { AREAS, GAP, group, LOOP, run } from '../src/lib/rail.ts';
 import { getPatent, patents } from '../src/patents/index.ts';
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
@@ -66,4 +67,37 @@ test('光の筋は前にあるものだけに当たり、色の地図は端で�
   assert.equal(onBeam(0, 100, 10, 20), true); assert.equal(onBeam(0, 100, 30, 20), false); assert.equal(onBeam(0, -100, 0, 20), false);
   assert.deepEqual([mapColor('stripes', 0, 0), mapColor('stripes', 1, 0), mapColor('ring', 0.5, 0.5), mapColor('ring', 0, 0)], [0, 2, 0, 2]);
   assert.deepEqual(within([[0, 0], [3, 4], [9, 9]], 0, 5), [0, 1]);
+});
+test('公報の例：ABC と ACB の差は 0.5、ABC と ABD の差は 1', () => {
+  near(wordGap('ABC', 'ACB'), 0.5); near(wordGap('ABC', 'ABD'), 1); near(wordGap('ABC', 'ABC'), 0);
+  assert.ok(wordGap('ひわまり', 'ひまわり') < wordGap('ひわまり', 'ともだち'));
+});
+test('手本をずらすと、放送の遅れと同じ量で点が最も高くなる', () => {
+  const model = [0.6, 1.1, 1.6, 1.85, 2.4], b = bestShift(model, model.map((m) => m + 0.4), [0, 0.1, 0.2, 0.3, 0.4, 0.5], 0.05);
+  assert.deepEqual([b.shift, b.hit], [0.4, 5]);
+});
+test('面に触れた手は2台のカメラで同じマスに、浮いた手は違うマスに見える', () => {
+  assert.equal(seenCell([0, 200], [100, 0], 20), seenCell([300, 200], [100, 0], 20));
+  assert.notEqual(seenCell([0, 200], [100, 80], 20), seenCell([300, 200], [100, 80], 20));
+});
+test('3つの距離から、もとの場所が求まる', () => {
+  const b = [[0, 0], [100, 0], [0, 100]] as const, [x, y] = locate(b, b.map(([a, c]) => Math.hypot(30 - a, 40 - c)));
+  near(x, 30, 1e-6); near(y, 40, 1e-6);
+});
+test('走る装置：合図のあとは全台が停車エリアか列の後ろで止まり、休む場所を決めると群れになる', () => {
+  for (let n = 3; n <= 9; n++) {
+    const cars = run('goal', n, 60, 2);
+    const inArea = (x: number) => AREAS.some(([a, b]) => x >= a - 1 && x <= b + 1), queued = (x: number) => cars.some((d) => d.x > x && d.x - x <= GAP);
+    assert.ok(cars.every((c) => c.stop && (inArea(c.x) || queued(c.x))), `${n}台`); // エリアに入りきらない装置は、前の装置のすぐ後ろで止まる
+  }
+  const x = run('head', 7, 90).map((c) => c.x).sort((a, b) => a - b), gaps = x.map((a, i) => (x[(i + 1) % x.length] - a + LOOP) % LOOP).sort((a, b) => b - a);
+  assert.ok(gaps[0] > LOOP - 7 * GAP * 1.6, `いちばん広いすき間 ${gaps[0]}`);
+  assert.deepEqual([0, 1, 2, 3, 6].map((i) => group(i, 3)), [0, 0, 0, 1, 2]);
+});
+test('請求項の条件には記号と言いかえがそろい、同じ文章の使い回しがない', () => {
+  const seen = new Map<string, string>();
+  for (const [n, p] of patents) {
+    for (const c of p.claims) for (const x of c.parts) assert.ok(x.text && x.plain && x.id, n);
+    for (const s of [p.guide.title, p.guide.scene, p.guide.idea, p.guide.key]) { assert.ok(!seen.has(s), `${n} と ${seen.get(s)}`); seen.set(s, n); }
+  }
 });
