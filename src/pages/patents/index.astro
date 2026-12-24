@@ -6,8 +6,11 @@ import { getPatent, getThumb, patents } from '../../patents/index.ts';
 const all = (await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const cues: [Cue, string, string][] = [
   ['push', '触ったり動かしたりすると応える', '押す、弾く、回すといった動きをセンサで調べます。'],
-  ['place', 'どこにいるかで変わる', '人やボールの位置を調べて、光り方を決めます。'],
-  ['watch', '見ているだけで変わって見える', '光の当て方や色の分け方で、目に映るものを変えます。'],
+  ['place', 'どこにいるかで変わる', '人やボールなどの位置を調べて、光や映像を決めます。'],
+  ['draw', '描いた絵や持ちものが、映像に加わる', '紙に描いた絵、置いた積み木、手元のスマートフォンなどをきっかけに、映像が変わります。'],
+  ['watch', '見ているだけで変わって見える', '光、風、水の使い方で、目に映るものを変えます。'],
+  ['build', '会場や装置を支える', '作品が安全に、きれいに見えるように、設備や走る装置を工夫します。'],
+  ['service', '店、放送、スマートフォンで使う', '作品の外で使われる技術です。店の画面、テレビ番組、写真を見分ける仕組みなどがあります。'],
 ];
 /** 一覧では作品名のあとに根拠を短く添える */
 const named = (w: Work) => `《${w.title}》（${BASIS[w.basis]}）`;
@@ -31,24 +34,27 @@ const list = [...patents.values()];
       ))}
     </ol>
     <h2 id="all">特許の図鑑</h2>
-    <p>何をきっかけに変わるかで、{list.length}件を分けました。</p>
+    <p>何をきっかけに変わるか、どこで使うかで、{list.length}件を分けました。見たいものから選べます。</p>
+    <ul class="jump">
+      {cues.map(([cue, name]) => <li><a href={`#${cue}`}>{name}</a>（{list.filter((p) => p.guide.cue === cue).length}件）</li>)}
+    </ul>
     {cues.map(([cue, name, about]) => (
       <section>
-        <h3>{name}</h3>
+        <h3 id={cue}>{name}</h3>
         <p class="d">{about}</p>
         <ul class="cards">
           {list.filter((p) => p.guide.cue === cue).map((p) => (
             <li><a href={`/patents/no/${p.number}/`}>
               <span class="th" set:html={getThumb(p.number)} />
               <b>{p.guide.title}</b>
-              <span class="d">{p.works.length ? `作品：${named(p.works[0])}` : '作品：特定できていません'}</span>
+              <span class="d">{p.works.length ? `作品：${named(p.works[0])}` : '作品：特定していません'}</span>
               <span class="d">特許第{p.number}号</span>
             </a></li>
           ))}
         </ul>
       </section>
     ))}
-    <p class="src">チームラボとは関係のない、個人の学習用の解説です。絵は仕組みを表したもので、作品の写しではありません。実際の姿は、各ページのリンクから公式サイトで見られます。この図鑑は、別の作者による<a href="https://teamlab-patent-atlas.vercel.app/">Patent Atlas</a>に触発されて作りました。もっと多くの特許を見わたせます。このサイトの文章、図、分け方は、公報を読んで新しく作ったものです。</p>
+    <p class="src">チームラボとは関係のない、個人の学習用の解説です。絵は仕組みを表したもので、作品の写しではありません。実際の姿は、各ページのリンクから公式サイトで見られます。この図鑑は、別の作者による<a href="https://teamlab-patent-atlas.vercel.app/">Patent Atlas</a>に触発されて作りました。このサイトの文章、図、分け方は、公報を読んで新しく作ったものです。</p>
   </div>
 </Base>
 <style>
@@ -58,6 +64,7 @@ const list = [...patents.values()];
   .list li:last-child { border-bottom: 1px solid var(--line); }
   .list a { display: grid; gap: .25rem; padding: 1.5rem 0; color: var(--ink); text-decoration: none; }
   .q, .d, .src { color: var(--sub); font-size: .9375rem; line-height: 1.75; }
+  .jump { padding-left: 1.25rem; margin-block: 1.25rem; line-height: 2; }
   .cards { list-style: none; padding: 0; margin-block: 1.25rem 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
   .cards li { margin: 0; }
   .cards a { display: grid; gap: .3rem; color: var(--ink); text-decoration: none; }

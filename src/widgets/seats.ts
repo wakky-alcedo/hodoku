@@ -1,4 +1,4 @@
-import { C, GLOWS, L, R, T, night, panel, seq, white } from './panel.ts';
+import { C, GLOWS, L, R, T, night, panel, white } from './panel.ts';
 const PIC = ['..XX.XX..', '.XXXXXXX.', '..XXXXX..', '...XXX...', '....X....'];
 /** 客席のライトで1枚の絵を作る。席と番号の対応づけ → 先にデータ → いっせいに合図 */
 panel('seats', () => ({

@@ -1,4 +1,4 @@
-import { C, L, R, T, night, panel, white } from './panel.ts';
+import { C, L, R, T, night, panel } from './panel.ts';
 /** 画面とセンサのずれ直し。縮む枠が目を導き、輪が残り時間を示す */
 panel('calib', () => ({
   ask: '画面の印を順に触って、センサのずれを直します。初めての人が迷わない工夫は？', alt: '画面の印のまわりで枠が縮み、輪が残り時間を示す', h: 330, play: '印を出す', until: 5,
