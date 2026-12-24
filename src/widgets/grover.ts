@@ -1,37 +1,57 @@
 import { Widget, define, lerp } from './base.ts';
-import { diffuse, mean, oracle, probs, sample, uniform, type State } from '../lib/quantum.ts';
-/** 振幅の棒グラフ。naive は「全部同時に計算して測るだけ」、通常はグローバーの探索 */
+import { diffuse, oracle, probs, sample, uniform, type State } from '../lib/quantum.ts';
+const N = 16, X = (i: number) => 14 + i * 38.6;
+const star = (i: number, y: number) => `<path d="M${X(i) + 15} ${y}l3.5 7 7.7 1-5.6 5.4 1.4 7.6-7-3.7-7 3.7 1.4-7.6-5.6-5.4 7.7-1z" fill="var(--kihada)"/>`;
+const ring = (i: number, h: number) => `<rect x="${X(i) - 3}" y="6" width="36" height="${h}" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+/** naive は「全部同時に調べて測るだけ」を何度も試し、出た箱を数える。通常はグローバーの探索で、棒は振幅 */
 define('hd-grover', class extends Widget {
-  protected setup() {
-    const naive = this.dataset.mode === 'naive', N = 16;
-    this.innerHTML = `<p class="ask">${naive ? '16個の箱のうち、当たりは1つ。重ね合わせで「全部の箱を同時に」調べてから測ります。' : '測るまえに、当たりの矢印を育てます。2つの操作を順番に押してください。'}</p><svg viewBox="0 0 640 ${naive ? 200 : 290}" role="img" aria-label="16個の箱それぞれの振幅"></svg>
-      <div class="row">${naive ? '<button type="button" class="btn go measure">測る</button><button type="button" class="btn m100">100回くり返す</button>' : '<button type="button" class="btn go mark">① 当たりに印をつける</button><button type="button" class="btn go flip">② 平均で折り返す</button><button type="button" class="btn measure">測る</button><button type="button" class="btn reset">はじめから</button>'}</div><p class="say" aria-live="polite"></p>`;
-    const svg = this.$('svg'), say = this.$('.say'), Z = naive ? 150 : 170, K = 140;
-    let s: State = uniform(N), target = 0, k = 0, half = false, busy = false, last = -1, tries = 0, hits = 0;
-    const p = () => probs(s)[target];
-    const draw = (v: State, line?: number) => {
-      svg.innerHTML = `<path d="M10 ${Z}H630" stroke="var(--sub)" stroke-width="1.5"/>${v.map((a, i) => { const x = 14 + i * 38.6, h = Math.abs(a) * K, hot = i === target; return `<rect x="${x}" y="${a >= 0 ? Z - h : Z}" width="30" height="${h}" rx="3" fill="${a < 0 ? 'var(--akane)' : 'var(--ai)'}"/>${hot ? `<path d="M${x + 15} ${naive ? 178 : 262}l3.5 7 7.7 1-5.6 5.4 1.4 7.6-7-3.7-7 3.7 1.4-7.6-5.6-5.4 7.7-1z" fill="var(--kihada)"/>` : ''}${i === last ? `<rect x="${x - 3}" y="8" width="36" height="${Z + 2}" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/>` : ''}`; }).join('')}
-        ${line === undefined ? '' : `<path d="M10 ${Z - line * K}H630" stroke="var(--kihada)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="628" y="${Z - line * K - 7}" text-anchor="end" font-size="13">平均</text>`}`;
+  protected setup() { if (this.dataset.mode === 'naive') this.naive(); else this.search(); }
+
+  private naive() {
+    this.innerHTML = `<p class="ask">16個の箱を、重ね合わせで全部同時に調べてから測ります。★が当たりです。</p><svg viewBox="0 0 640 200" role="img" aria-label="16個の箱それぞれが、測って出た回数"></svg>
+      <div class="row"><button type="button" class="btn go measure">1回測る</button><button type="button" class="btn m100">100回くり返す</button></div><p class="say" aria-live="polite"></p>`;
+    const Z = 160, target = 10, count: number[] = Array(N).fill(0), p = probs(uniform(N));
+    let last = -1, tries = 0;
+    const draw = () => {
+      const top = Math.max(8, ...count);
+      this.$('svg').innerHTML = `<path d="M10 ${Z}H630" stroke="var(--sub)" stroke-width="1.5"/>${count.map((c, i) => { const h = (c / top) * 120; return `<rect x="${X(i)}" y="${Z - h}" width="30" height="${h}" rx="3" fill="var(--ai)"/>${c ? `<text x="${X(i) + 15}" y="${Z - h - 7}" text-anchor="middle" font-size="14">${c}</text>` : ''}`; }).join('')}${star(target, 170)}${last >= 0 ? ring(last, 190) : ''}`;
     };
-    const btn = (c: string) => this.$<HTMLButtonElement>(c);
-    const sync = () => { if (naive) return; btn('.mark').disabled = busy || half; btn('.flip').disabled = busy || !half; btn('.measure').disabled = busy || half; };
-    const move = async (to: State, ms: number, line?: number) => { busy = true; sync(); const from = s; await this.tween(ms, (t) => draw(from.map((a, i) => lerp(a, to[i], t)), line)); s = to; busy = false; sync(); };
-    const reset = () => { s = uniform(N); target = Math.floor(Math.random() * N); k = 0; half = false; last = -1; draw(s); say.textContent = naive ? '' : `いま測ると、当たる確率は ${Math.round(p() * 100)}%。★が当たりです（本物の計算では、どれが当たりかは測るまで見えません）。`; sync(); };
-    if (naive) {
-      const once = () => { const r = sample(probs(s), Math.random()); last = r; tries++; if (r === target) hits++; };
-      const report = (t: string) => { draw(s); say.textContent = `${t} ここまで${tries}回のうち当たりは${hits}回（${Math.round((hits / tries) * 100)}%）。`; };
-      btn('.measure').addEventListener('click', () => { once(); report(last === target ? '当たり！ でも、運がよかっただけです。' : 'はずれ。測ると、箱が1つでたらめに選ばれます。'); });
-      btn('.m100').addEventListener('click', () => { for (let i = 0; i < 100; i++) once(); report('でたらめに箱を選ぶのと同じ、16分の1（約6%）に近づきます。'); });
-    } else {
-      btn('.mark').addEventListener('click', async () => { half = true; last = -1; await move(oracle(s, target), 600); say.textContent = '当たりの矢印だけ、向きが逆になりました。長さは同じなので、いま測っても当たる確率は変わりません。'; });
-      btn('.flip').addEventListener('click', async () => {
-        const m = mean(s), before = probs(s)[target]; draw(s, m); await move(diffuse(s), 1100, m); half = false; k++; sync();
-        const now = p(); draw(s);
-        say.textContent = `${k}周目が終わって、当たる確率は ${Math.round(now * 100)}%。${now < before ? '下がりました。やりすぎです。矢印は育ちつづけるのではなく、回りつづけるからです。' : k === 3 ? 'ここが頂点です。もう1周すると、どうなると思いますか？' : ''}`;
-      });
-      btn('.measure').addEventListener('click', () => { last = sample(probs(s), Math.random()); draw(s); say.textContent = `${last === target ? '当たりが出ました！' : 'はずれが出ました。'}（当たる確率は ${Math.round(p() * 100)}% でした）`; });
-      btn('.reset').addEventListener('click', () => { this.stop(); busy = false; reset(); });
-    }
+    const run = (n: number) => {
+      for (let i = 0; i < n; i++) { last = sample(p, Math.random()); count[last]++; tries++; }
+      draw();
+      const hit = count[target], total = `これまで${tries}回のうち、当たりは${hit}回（${Math.round((hit / tries) * 100)}%）。`;
+      this.$('.say').textContent = (n > 1 ? 'どの箱も出やすさは同じで、回数の差は偶然です。' : last === target ? '当たり！ でも、運がよかっただけです。' : 'はずれの箱が出ました。') + total;
+    };
+    this.$('.measure').addEventListener('click', () => run(1));
+    this.$('.m100').addEventListener('click', () => run(100));
+    draw();
+  }
+
+  private search() {
+    this.innerHTML = `<p class="ask">①と②を順番に押して、当たりの振幅を育ててください。★が当たりです。</p><svg viewBox="0 0 640 290" role="img" aria-label="16個の箱それぞれの振幅"></svg>
+      <div class="row"><button type="button" class="btn go mark">① 印をつける</button><button type="button" class="btn go mix">② 混ぜる</button><button type="button" class="btn measure">測る</button><button type="button" class="btn reset">はじめから</button></div><p class="say" aria-live="polite"></p>`;
+    const Z = 170, K = 140, say = this.$('.say'), btn = (c: string) => this.$<HTMLButtonElement>(c);
+    let s: State = uniform(N), target = 0, k = 0, half = false, busy = false, last = -1;
+    const pct = () => Math.round(probs(s)[target] * 100);
+    const draw = (v: State) => {
+      this.$('svg').innerHTML = `<path d="M10 ${Z}H630" stroke="var(--sub)" stroke-width="1.5"/>${v.map((a, i) => { const h = Math.abs(a) * K; return `<rect x="${X(i)}" y="${a >= 0 ? Z - h : Z}" width="30" height="${h}" rx="3" fill="${a < 0 ? 'var(--akane)' : 'var(--ai)'}"/>`; }).join('')}${star(target, 262)}${last >= 0 ? ring(last, Z + 4) : ''}`;
+    };
+    const sync = () => { btn('.mark').disabled = busy || half; btn('.mix').disabled = busy || !half; btn('.measure').disabled = busy || half; };
+    const move = async (to: State, ms: number) => {
+      busy = true; last = -1; sync();
+      const from = s; s = to;
+      if (!(await this.tween(ms, (t) => draw(from.map((a, i) => lerp(a, to[i], t)))))) return false;
+      busy = false; sync(); return true;
+    };
+    const reset = () => { this.stop(); s = uniform(N); target = Math.floor(Math.random() * N); k = 0; half = busy = false; last = -1; draw(s); say.textContent = '振幅はどれも 0.25。いま測ると、当たる確率は6%です。'; sync(); };
+    btn('.mark').addEventListener('click', async () => { half = true; if (await move(oracle(s, target), 600)) say.textContent = '当たりの振幅だけ、プラスとマイナスが逆になりました。棒の長さは同じなので、確率は変わりません。'; });
+    btn('.mix').addEventListener('click', async () => {
+      const before = probs(s)[target]; half = false; k++;
+      if (!(await move(diffuse(s), 1100))) return;
+      say.textContent = `${k}周で、当たりの振幅は ${s[target].toFixed(2).replace('-', '−')}、当たる確率は${pct()}%。${probs(s)[target] < before ? '下がってしまいました。' : k === 3 ? 'はずれの棒が、わずかにマイナスになっています。もう1周すると、どうなるでしょう？' : ''}`;
+    });
+    btn('.measure').addEventListener('click', () => { last = sample(probs(s), Math.random()); draw(s); say.textContent = `${last === target ? '当たりが出ました！' : 'はずれが出ました。'}（当たる確率は${pct()}%でした）`; });
+    btn('.reset').addEventListener('click', reset);
     reset();
   }
 });

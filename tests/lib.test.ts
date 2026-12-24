@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { apply, bestIterations, diffuse, interfere0, oracle, probs, sample, uniform, zero, type Gate } from '../src/lib/quantum.ts';
+import { apply, arrivals, bestIterations, diffuse, hitAmplitude, interfere0, oracle, probs, sample, uniform, zero, type Gate } from '../src/lib/quantum.ts';
 import { litFraction, litPath } from '../src/lib/moon.ts';
 import { cdf } from '../src/lib/stats.ts';
 
@@ -33,6 +33,21 @@ test('本文の手本：箱4個は1周で必ず当たり、16個は1周で約47%
   diffuse(oracle(uniform(4), 2)).forEach((v, i) => near(v, i === 2 ? 1 : 0));
   const s = diffuse(oracle(uniform(16), 2));
   near(s[2], 0.6875); near(s[2] ** 2, 0.4727, 1e-4);
+});
+test('箱ごとに届く分を足すと、混ぜた結果になる', () => {
+  const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
+  const s = [0.1, -0.4, 0.7, 0.2, 0.3], d = diffuse(s);
+  s.forEach((_, i) => near(sum(arrivals(s, i)), d[i]));
+  const m = oracle(uniform(4), 2);
+  [-0.25, 0.25, -0.25, 0.25].forEach((v, i) => near(arrivals(m, 0)[i], v));
+  [0.25, 0.25, 0.25, 0.25].forEach((v, i) => near(arrivals(m, 2)[i], v));
+  near(sum(arrivals(uniform(4), 0)), 0.5); // 印をつけなければ変わらない
+});
+test('本文の数字：箱が100倍になると周回は約10倍、1万個では1周で振幅が約0.02増える', () => {
+  assert.deepEqual([100, 1e4, 1e6].map(bestIterations), [7, 78, 785]);
+  let s = uniform(100); for (let k = 0; k <= 12; k++) { near(s[0], hitAmplitude(100, k)); s = diffuse(oracle(s, 0)); }
+  [[0, 0.01], [1, 0.03], [2, 0.05], [10, 0.21], [78, 1]].forEach(([k, a]) => near(hitAmplitude(1e4, k), a, 0.005));
+  near(hitAmplitude(1e4, 10) ** 2, 0.043, 5e-4); near(hitAmplitude(16, 3) ** 2, 0.961, 5e-4); near(hitAmplitude(16, 4) ** 2, 0.58, 5e-3);
 });
 test('測定は確率の区間どおりに選ぶ', () => {
   assert.equal(sample([0.25, 0.75], 0.2), 0); assert.equal(sample([0.25, 0.75], 0.25), 1); assert.equal(sample([0.5, 0.5], 0.9999999), 1);

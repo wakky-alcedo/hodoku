@@ -1,31 +1,36 @@
-import { Widget, define, lerp } from './base.ts';
-import { diffuse, mean, oracle, uniform, type State } from '../lib/quantum.ts';
-/** グローバーの1周を、箱4個で途中を省かずに計算して見せる手本。式は1歩に1つだけ */
-const HIT = 2, s0 = uniform(4), s1 = oracle(s0, HIT), m = mean(s1), s2 = diffuse(s1);
-const steps: { s: State; line?: boolean; pct?: boolean; name: string; text: string }[] = [
-  { s: s0, name: 'はじめ', text: '箱が4個なら、振幅はどれも 0.5 です。2乗すると 0.25。いま測ると、当たりが出るのは25%です。' },
-  { s: s1, name: '① 当たりの符号を逆にする', text: '当たりだけ、0.5 が −0.5 になります。2乗すればやはり 0.25 なので、確率はまだ変わりません。' },
-  { s: s1, line: true, name: '② の準備：平均を出す', text: '（0.5 ＋ 0.5 − 0.5 ＋ 0.5）÷ 4 ＝ 0.25。符号を逆にしたぶん、平均は 0.5 から下がりました。' },
-  { s: s2, line: true, name: '② 平均で折り返す', text: '新しい振幅は「平均 × 2 − もとの振幅」です。はずれは 0.25 × 2 − 0.5 ＝ 0。当たりは 0.25 × 2 −（−0.5）＝ 1。' },
-  { s: s2, pct: true, name: '測る', text: '2乗すると、はずれは 0%、当たりは 100%。箱が4個なら、たった1周で必ず当たります。' },
+import { Widget, define } from './base.ts';
+import { arrivals, diffuse, oracle, uniform } from '../lib/quantum.ts';
+/** 箱4個で「印をつける → 混ぜる」を1回。混ぜる前の振幅に倍率をかけ、行き先の箱ごとに足し算して見せる */
+const HIT = 2, s0 = uniform(4), s1 = oracle(s0, HIT), s2 = diffuse(s1);
+/** to: いま足し算をしている行き先の箱 */
+const steps: { before: number[]; to?: number; after?: number[]; name: string; text: string }[] = [
+  { before: s0, name: 'はじめ', text: '振幅はどれも 0.5。2乗すると 0.25 なので、いま測ると、当たりが出るのは25%です。' },
+  { before: s1, name: '① 印をつける', text: '当たりだけ、0.5 を −0.5 にします。2乗すれば 0.25 のままなので、確率はまだ変わりません。' },
+  { before: s1, to: 0, name: '② 混ぜる：左端のはずれに届く分', text: '−0.25 ＋ 0.25 − 0.25 ＋ 0.25 ＝ 0。プラスとマイナスが2つずつで、打ち消し合いました。' },
+  { before: s1, to: HIT, name: '② 混ぜる：当たりに届く分', text: '0.25 が4つで 1。自分から届く分も、マイナスにマイナスをかけてプラスです。1つも打ち消し合いません。' },
+  { before: s1, after: s2, name: '混ぜ終わり', text: 'ほかのはずれも、同じ計算で 0 です。当たりは 1 × 1 ＝ 1。いま測れば、必ず当たります。' },
 ];
+const num = (a: number) => a.toFixed(2).replace(/\.?0+$/, '').replace('-', '−');
 define('hd-grover-steps', class extends Widget {
   protected setup() {
-    this.innerHTML = `<p class="ask"></p><svg viewBox="0 0 460 296" style="max-width:34rem;margin-inline:auto" role="img" aria-label="4個の箱それぞれの振幅"></svg><div class="row"><button type="button" class="btn back">前へ</button><button type="button" class="btn go">次へ</button></div><p class="say" aria-live="polite"></p>`;
-    const Z = 170, K = 130, back = this.$<HTMLButtonElement>('.back'), next = this.$<HTMLButtonElement>('.go');
-    let k = 0, cur: State = s0;
-    const draw = (v: State) => {
-      const st = steps[k];
-      this.$('svg').innerHTML = `<path d="M10 ${Z}H450" stroke="var(--sub)" stroke-width="1.5"/>${v.map((a, i) => {
-        const x = 65 + i * 110, h = Math.abs(a) * K, t = st.pct ? `${Math.round(a * a * 100)}%` : a.toFixed(2).replace(/\.?0+$/, '').replace('-', '−');
-        return `<rect x="${x - 26}" y="${a >= 0 ? Z - h : Z}" width="52" height="${h}" rx="4" fill="${a < 0 ? 'var(--akane)' : 'var(--ai)'}"/><text x="${x}" y="${a >= 0 ? Z - h - 9 : Z + h + 20}" text-anchor="middle" font-size="15" font-weight="700">${t}</text><text x="${x}" y="288" text-anchor="middle" font-size="14">${i === HIT ? '★当たり' : 'はずれ'}</text>`;
-      }).join('')}${st.line ? `<path d="M10 ${Z - m * K}H450" stroke="var(--kihada)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="450" y="${Z - m * K - 7}" text-anchor="end" font-size="14">平均</text>` : ''}`;
+    this.innerHTML = `<p class="ask"></p><svg viewBox="0 0 460 462" style="max-width:34rem;margin-inline:auto" role="img" aria-label="4個の箱の振幅と、混ぜたときに1つの箱へ届く分の足し算"></svg><div class="row"><button type="button" class="btn back">前へ</button><button type="button" class="btn go">次へ</button></div><p class="say" aria-live="polite"></p>`;
+    const A = 114, B = 374, K = 100, back = this.$<HTMLButtonElement>('.back'), next = this.$<HTMLButtonElement>('.go');
+    const X = (i: number) => 48 + i * 88;
+    const bar = (x: number, z: number, a: number, label = num(a)) => {
+      const h = Math.abs(a) * K;
+      return `<rect x="${x - 24}" y="${a >= 0 ? z - h : z}" width="48" height="${h}" rx="4" fill="${a < 0 ? 'var(--akane)' : 'var(--ai)'}"/><text x="${x}" y="${a >= -1e-9 ? z - h - 8 : z + h + 19}" text-anchor="middle" font-size="15" font-weight="700">${label}</text>`;
     };
+    let k = 0;
     const go = (to: number) => {
-      const from = cur; k = to; cur = steps[k].s;
-      this.$('.ask').textContent = `${k + 1}/${steps.length}　${steps[k].name}`; this.$('.say').textContent = steps[k].text;
+      k = to;
+      const st = steps[k], t = st.to, got = t === undefined ? null : arrivals(st.before, t);
+      this.$('svg').innerHTML = `<text x="4" y="17" font-size="14">混ぜる前の振幅</text><path d="M4 ${A}H356M4 ${B}H${got ? 456 : 356}" stroke="var(--sub)" stroke-width="1.5"/>
+        ${t === undefined ? '' : `<rect x="${X(t) - 41}" y="28" width="82" height="428" rx="9" fill="none" stroke="var(--kihada)" stroke-width="3"/>`}
+        ${st.before.map((a, i) => bar(X(i), A, a) + `<text x="${X(i)}" y="448" text-anchor="middle" font-size="14">${i === HIT ? '★当たり' : 'はずれ'}</text>`).join('')}
+        ${got ? got.map((g, i) => `<text x="${X(i)}" y="226" text-anchor="middle" font-size="15">${i === t ? '×−0.5' : '×0.5'}</text><path d="M${X(i)} 236v18m-6 -7l6 7l6 -7" fill="none" stroke="var(--sub)" stroke-width="2"/>${bar(X(i), B, g)}`).join('') + bar(412, B, got.reduce((a, b) => a + b, 0)) + '<text x="412" y="448" text-anchor="middle" font-size="14">足すと</text>'
+          : `<text x="4" y="258" font-size="14">混ぜたあとの振幅</text>${st.after ? st.after.map((a, i) => bar(X(i), B, a)).join('') : st.before.map((_, i) => `<text x="${X(i)}" y="${B - 12}" text-anchor="middle" font-size="15">？</text>`).join('')}`}`;
+      this.$('.ask').textContent = `${k + 1}/${steps.length}　${st.name}`; this.$('.say').textContent = st.text;
       back.disabled = k === 0; next.textContent = k === steps.length - 1 ? 'はじめから見る' : '次へ';
-      void this.tween(700, (t) => draw(from.map((a, i) => lerp(a, cur[i], t))));
     };
     back.addEventListener('click', () => go(k - 1));
     next.addEventListener('click', () => go((k + 1) % steps.length));

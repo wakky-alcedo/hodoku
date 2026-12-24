@@ -38,6 +38,11 @@ export const mean = (s: State): number => s.reduce((x, y) => x + y, 0) / s.lengt
 /** 平均で折り返す：a → 2m − a */
 export const diffuse = (s: State): State => { const m = mean(s); return s.map((a) => 2 * m - a); };
 
+/** 混ぜる操作で、箱 to に各箱から届く分。ほかの箱からは 2/N 倍、自分からは 2/N − 1 倍。全部足すと diffuse の結果になる */
+export const arrivals = (s: State, to: number): number[] => s.map((a, from) => a * (2 / s.length - (from === to ? 1 : 0)));
+/** 箱 size 個で k 周したあとの、当たりの振幅 */
+export const hitAmplitude = (size: number, k: number): number => Math.sin((2 * k + 1) * Math.asin(1 / Math.sqrt(size)));
+
 /** 2回の H の間に位相 phi をはさんだとき、0 が出る確率 */
 export const interfere0 = (phi: number): number => Math.cos(phi / 2) ** 2;
 
