@@ -7,7 +7,7 @@ const { steps, now, label = 'この解説の道すじ' } = Astro.props;
 if (now !== undefined && !steps[now - 1]) throw new Error(`Route: now=${now} の段階がありません`);
 ---
 {now === undefined ? (
-  <nav class="route full" aria-label={label}>
+  <nav class="route full" aria-label={label} style={`--n:${steps.length}`}>
     <ol>{steps.map((s, i) => (
       <li><span class="n" aria-hidden="true">{i + 1}</span>
         <b>{s.to ? <a href={`#${s.to}`}>{s.name}</a> : s.name}</b>
@@ -24,7 +24,7 @@ if (now !== undefined && !steps[now - 1]) throw new Error(`Route: now=${now} の
 <style>
   .route { max-width: var(--wide) !important; }
   .full { margin-block: 2.5rem; }
-  .full ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.75rem 0; }
+  .full ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
   .full li { position: relative; margin: 0; padding: 3rem 1.25rem 0 0; line-height: 1.7; }
   .full li::before { content: ''; position: absolute; top: 1.05rem; left: 0; right: 0; border-top: 2px solid var(--ai); }
   .full li:last-child::before { right: auto; width: 1rem; }

@@ -11,14 +11,14 @@ const steps: { s: State; line?: boolean; pct?: boolean; name: string; text: stri
 ];
 define('hd-grover-steps', class extends Widget {
   protected setup() {
-    this.innerHTML = `<p class="ask"></p><svg viewBox="0 0 460 270" style="max-width:34rem;margin-inline:auto" role="img" aria-label="4個の箱それぞれの振幅"></svg><div class="row"><button type="button" class="btn back">前へ</button><button type="button" class="btn go">次へ</button></div><p class="say" aria-live="polite"></p>`;
+    this.innerHTML = `<p class="ask"></p><svg viewBox="0 0 460 296" style="max-width:34rem;margin-inline:auto" role="img" aria-label="4個の箱それぞれの振幅"></svg><div class="row"><button type="button" class="btn back">前へ</button><button type="button" class="btn go">次へ</button></div><p class="say" aria-live="polite"></p>`;
     const Z = 170, K = 130, back = this.$<HTMLButtonElement>('.back'), next = this.$<HTMLButtonElement>('.go');
     let k = 0, cur: State = s0;
     const draw = (v: State) => {
       const st = steps[k];
       this.$('svg').innerHTML = `<path d="M10 ${Z}H450" stroke="var(--sub)" stroke-width="1.5"/>${v.map((a, i) => {
         const x = 65 + i * 110, h = Math.abs(a) * K, t = st.pct ? `${Math.round(a * a * 100)}%` : a.toFixed(2).replace(/\.?0+$/, '').replace('-', '−');
-        return `<rect x="${x - 26}" y="${a >= 0 ? Z - h : Z}" width="52" height="${h}" rx="4" fill="${a < 0 ? 'var(--akane)' : 'var(--ai)'}"/><text x="${x}" y="${a >= 0 ? Z - h - 9 : Z + h + 20}" text-anchor="middle" font-size="15" font-weight="700">${t}</text><text x="${x}" y="262" text-anchor="middle" font-size="14">${i === HIT ? '★当たり' : 'はずれ'}</text>`;
+        return `<rect x="${x - 26}" y="${a >= 0 ? Z - h : Z}" width="52" height="${h}" rx="4" fill="${a < 0 ? 'var(--akane)' : 'var(--ai)'}"/><text x="${x}" y="${a >= 0 ? Z - h - 9 : Z + h + 20}" text-anchor="middle" font-size="15" font-weight="700">${t}</text><text x="${x}" y="288" text-anchor="middle" font-size="14">${i === HIT ? '★当たり' : 'はずれ'}</text>`;
       }).join('')}${st.line ? `<path d="M10 ${Z - m * K}H450" stroke="var(--kihada)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="450" y="${Z - m * K - 7}" text-anchor="end" font-size="14">平均</text>` : ''}`;
     };
     const go = (to: number) => {
