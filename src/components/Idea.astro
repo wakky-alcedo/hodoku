@@ -1,0 +1,22 @@
+---
+/** 特許の原理から考えた品物の案。作れるかどうかと、確かめていないことを必ず分けて書く */
+interface Props { name: string; level: string; parts: string; first: string; unknown: string }
+const { name, level, parts, first, unknown } = Astro.props;
+---
+<section class="idea">
+  <h3>{name}</h3>
+  <slot />
+  <dl>
+    <dt>作りやすさ</dt><dd>{level}</dd>
+    <dt>おもな部品</dt><dd>{parts}</dd>
+    <dt>最初の一歩</dt><dd>{first}</dd>
+    <dt>まだわからないこと</dt><dd>{unknown}</dd>
+  </dl>
+</section>
+<style>
+  .idea { border-top: 1px solid var(--line); margin-block: 2.5rem; }
+  .idea h3 { margin-block: 1.5rem .5rem; }
+  dl { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: .5rem 1rem; font-size: .9375rem; line-height: 1.8; margin: 1rem 0 0; }
+  dt { color: var(--sub); } dd { margin: 0; }
+  @media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .6rem; } }
+</style>

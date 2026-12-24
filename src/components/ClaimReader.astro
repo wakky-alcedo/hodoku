@@ -1,0 +1,22 @@
+---
+/** 請求項を要素に分け、いろいろな品物が「文言どおり」に当てはまるかを読み手に確かめてもらう */
+import { getClaim, getPatent } from '../patents/index.ts';
+import type { Case } from '../lib/claim.ts';
+interface Props { patent: string; n?: number; cases: Case[] }
+const { patent, n = 1, cases } = Astro.props;
+const p = getPatent(patent), claim = getClaim(patent, n);
+for (const c of cases) for (const id of Object.keys(c.lacks)) if (!claim.parts.some((x) => x.id === id)) throw new Error(`「${c.name}」の要素 ${id} は、第${patent}号の請求項${n}にありません`);
+---
+<hd-claim class="w" data-claim={JSON.stringify(claim)} data-cases={JSON.stringify(cases)}>
+  <p class="ask">特許第{p.number}号　請求項{n}（{claim.subject}）</p>
+  <ul>{claim.parts.map((x) => <li><b>{x.id}</b>　{x.plain}<br /><small>{x.text}</small></li>)}</ul>
+</hd-claim>
+<script>import '../widgets/claim.ts';</script>
+<style is:global>
+  hd-claim ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+  hd-claim li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: center; margin: 0; padding: .75rem 0; border-top: 1px solid var(--line); }
+  hd-claim li small { grid-column: 2; color: var(--sub); font-size: .875rem; line-height: 1.7; }
+  hd-claim li .btn { grid-column: 3; grid-row: 1; min-width: 5.2em; text-align: center; }
+  hd-claim li .why { grid-column: 2 / -1; margin: 0; font-size: .9375rem; }
+  hd-claim noscript, hd-claim li > br { display: none; }
+</style>

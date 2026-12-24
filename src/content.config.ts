@@ -13,6 +13,21 @@ export const collections = {
       description: z.string(),
     }),
   }),
+  /** 特許を1つの原理から読む解説。請求項などのデータは src/patents/data/ にある */
+  patents: defineCollection({
+    loader: glob({ pattern: '**/*.mdx', base: './src/content/patents' }),
+    schema: z.object({
+      title: z.string(),
+      lead: z.string(),
+      question: z.string(),
+      order: z.number(),
+      minutes: z.number(),
+      updated: z.string(),
+      /** 本文で読む特許の番号。先頭が主役 */
+      patents: z.array(z.string().regex(/^\d{7}$/)).min(1),
+      draft: z.boolean().default(false),
+    }),
+  }),
   articles: defineCollection({
     loader: glob({ pattern: '**/*.mdx', base: './src/content/articles' }),
     schema: z.object({

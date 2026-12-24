@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import { getPatent } from '../../patents/index.ts';
+export async function getStaticPaths() {
+  const all = await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data, list = d.patents.map(getPatent);
+const day = (s: string) => { const [y, m, dd] = s.split('-').map(Number); return `${y}年${m}月${dd}日`; };
+---
+<Base title={d.title} description={d.lead} reading>
+  <article>
+    <header class="head">
+      <p class="meta"><a href="/patents/">特許から、仕組みを読む</a></p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.lead}</p>
+      <p class="meta">さわりながら約{d.minutes}分 ・ {d.updated} 更新</p>
+      <details>
+        <summary>この解説の流れ</summary>
+        <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    </header>
+    <noscript><p class="ns">図を動かすには JavaScript を有効にしてください。文章だけでも読めるように書いています。</p></noscript>
+    <div class="prose">
+      <Content />
+      <section class="src">
+        <h2>この解説で読んだ特許</h2>
+        <ul>{list.map((p) => <li><a href={p.url}>特許第{p.number}号「{p.name}」</a><br />公報の発行 {day(p.issued)}　原文を読んだ日 {day(p.checked)}</li>)}</ul>
+        <p>チームラボとは関係のない、個人の学習用の解説です。図の色、大きさ、動きは説明用に単純にしています。請求項の読み方は文言どおりに当てはめる練習で、<strong>侵害になるかどうかの判断ではありません</strong>。作ったものを売る、展示するといったときは、最新の権利の状態を調べ、弁理士などの専門家に相談してください。</p>
+      </section>
+    </div>
+  </article>
+</Base>
+<style>
+  .head { max-width: var(--prose); margin: clamp(2.5rem, 7vw, 5rem) auto 3rem; }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.3; margin: .5rem 0 0; }
+  .lead { font-size: 1.1875rem; margin-block: 1.5rem 1rem; }
+  .meta { color: var(--sub); font-size: .875rem; }
+  summary { cursor: pointer; color: var(--ai-text); }
+  ol { padding-left: 1.6em; }
+  .ns { max-width: var(--prose); margin: 1rem auto; color: var(--akane-text); }
+  .src { font-size: .9375rem; }
+  .src h2 { font-size: 1.25rem; margin-block: 5rem 1rem; }
+</style>

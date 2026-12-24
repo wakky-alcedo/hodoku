@@ -22,6 +22,15 @@ npm run build    # dist/ に出力
 
 使える部品：`Choice`（予想の質問）、`Widget`（図）、`Evidence`（根拠と限界）、`Aside`（折りたたむ補足）、`OwnWords`（自分の言葉で説明）。
 
+## 特許の解説を1本足す
+
+1. `src/patents/data/<特許番号>.ts` に、名称、発行日、請求項の要素を書く。`text` は公報の原文どおり、`plain` は自分の言いかえ。登録の作業は要らない（`src/patents/index.ts` が自動で集める）
+2. `src/content/patents/<slug>.mdx` を書く。frontmatter の `patents: ['1234567']` に番号を並べると、出典と注意書きがページの末尾に出る
+3. 請求項を読む図は `<ClaimReader patent="1234567" cases={[...]} />`。品物ごとに、欠けている要素の記号と理由を `lacks` に書く。作れるものの案は `<Idea>` に書く
+4. 原理の図は、ふつうの解説と同じく `src/lib/` と `src/widgets/` に作る
+
+番号や要素の記号をまちがえると、ビルドが止まる。他人の図鑑や解説の文章、分類、図は使わず、公報から書き起こす。
+
 ## 機械学習コース
 
 本文7回は `src/content/ml/`、図（React）・クイズ・用語集・計算は `src/ml/` にある。

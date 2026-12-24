@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Widget from '../components/Widget.astro';
 import { SITE } from '../site.ts';
 const articles = (await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const patents = await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft);
 ---
 <Base>
   <div class="hero">
@@ -24,6 +25,11 @@ const articles = (await getCollection('articles', ({ data }) => import.meta.env.
       <span class="q">データから「学ぶ」とき、コンピュータの中では何が起きている？</span>
       <h3>機械学習を、動かして学ぶ</h3>
       <span class="m">全7回</span>
+    </a>
+    <a class="card" href="/patents/">
+      <span class="q">あの不思議な展示は、どんな仕組みで動いている？</span>
+      <h3>特許から、仕組みを読む</h3>
+      <span class="m">{patents.length}本</span>
     </a>
   </section>
 </Base>
