@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PlaygroundFrame from "../ui/PlaygroundFrame";
 import Slider from "../ui/Slider";
-import { makeDataset, makeGauss } from "../../lib/datasets";
+import { makeDataset } from "../../lib/datasets";
 import { diverging, figColors, toRGB, useDark } from "../../lib/theme";
 import type { Dataset2DKind } from "../../lib/types";
 
@@ -59,9 +59,9 @@ function trainLogReg(
       dw1 += err * x1 / n;
       db += err / n;
     }
-    // L2 正則化勾配を加える
-    w[0] -= lr * (dw0 + lambda * w[0]);
-    w[1] -= lr * (dw1 + lambda * w[1]);
+    // L2 正則化。罰の項は更新後の重みで評価する（λ が大きくても発散しない）
+    w[0] = (w[0] - lr * dw0) / (1 + lr * lambda);
+    w[1] = (w[1] - lr * dw1) / (1 + lr * lambda);
     b -= lr * db;
   }
   return { w, b };
@@ -282,8 +282,8 @@ export default function LogisticBoundary() {
       title="ロジスティック回帰の決定境界"
       guide={
         <>
-          λを最小にして境界がデータに食いつく様子を見たあと、λを少しずつ大きくして境界がなめらか（直線に近く）になることを確認しよう。／
-          しきい値スライダーを動かして、確率の色勾配の中を境界線が移動する様子を観察しよう。
+          λを上げると、境目の線と背景の色のどちらが変わるかを見てください。／
+          しきい値を動かすと、境目はどちらへ、どんな向きのまま動くでしょうか。
         </>
       }
       onReset={handleReset}
@@ -308,7 +308,7 @@ export default function LogisticBoundary() {
             label="λ（L2正則化強度）"
             value={lambda}
             min={0.0}
-            max={10}
+            max={1}
             step={0.01}
             format={(v) => (v === 0 ? "0（正則化なし）" : v.toFixed(2))}
             onChange={setLambda}

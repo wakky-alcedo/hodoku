@@ -34,7 +34,7 @@ export default function QuizBlock({ module, questions: propQuestions }: QuizBloc
   if (questions.length === 0) {
     return (
       <div className="quiz quiz--empty">
-        このモジュールのクイズは準備中です（module: {module}）。
+        この回のクイズは準備中です（module: {module}）。
       </div>
     );
   }

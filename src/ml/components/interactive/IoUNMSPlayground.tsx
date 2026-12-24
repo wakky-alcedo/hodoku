@@ -85,11 +85,11 @@ interface DraggableBoxProps {
   box: BBox;
   color: string;
   label: string;
-  onMouseDownMove: (e: React.MouseEvent) => void;
-  onMouseDownHandle: (e: React.MouseEvent, kind: HandleKind) => void;
+  onGrabBox: (e: React.PointerEvent) => void;
+  onGrabHandle: (e: React.PointerEvent, kind: HandleKind) => void;
 }
 
-function DraggableBox({ box, color, label, onMouseDownMove, onMouseDownHandle }: DraggableBoxProps) {
+function DraggableBox({ box, color, label, onGrabBox, onGrabHandle }: DraggableBoxProps) {
   const [x1, y1, x2, y2] = box;
   const handles: { x: number; y: number; kind: HandleKind }[] = [
     { x: x1, y: y1, kind: "tl" },
@@ -111,7 +111,7 @@ function DraggableBox({ box, color, label, onMouseDownMove, onMouseDownHandle }:
         strokeWidth={2.5}
         rx={3}
         style={{ cursor: "move" }}
-        onMouseDown={onMouseDownMove}
+        onPointerDown={onGrabBox}
       />
       {/* ラベル */}
       <text x={(x1 + x2) / 2} y={y1 - 6} textAnchor="middle" fontSize={13} fill={color} fontWeight={700}>
@@ -119,17 +119,11 @@ function DraggableBox({ box, color, label, onMouseDownMove, onMouseDownHandle }:
       </text>
       {/* コーナーハンドル */}
       {handles.map((h) => (
-        <circle
-          key={h.kind}
-          cx={h.x}
-          cy={h.y}
-          r={HANDLE_R}
-          fill={color}
-          stroke="var(--fig-ring)"
-          strokeWidth={1.5}
-          style={{ cursor: h.kind === "tl" || h.kind === "br" ? "nwse-resize" : "nesw-resize" }}
-          onMouseDown={(e) => onMouseDownHandle(e, h.kind)}
-        />
+        <g key={h.kind} onPointerDown={(e) => onGrabHandle(e, h.kind)} style={{ cursor: h.kind === "tl" || h.kind === "br" ? "nwse-resize" : "nesw-resize" }}>
+          {/* 指でもつかめるように、見えない当たり判定を広くとる */}
+          <circle cx={h.x} cy={h.y} r={18} fill="transparent" />
+          <circle cx={h.x} cy={h.y} r={HANDLE_R} fill={color} stroke="var(--fig-ring)" strokeWidth={1.5} />
+        </g>
       ))}
     </g>
   );
@@ -165,7 +159,7 @@ export default function IoUNMSPlayground() {
 
   const startDrag = useCallback(
     (
-      e: React.MouseEvent,
+      e: React.PointerEvent,
       boxIdx: 0 | 1,
       handle: HandleKind,
     ) => {
@@ -186,7 +180,7 @@ export default function IoUNMSPlayground() {
   useEffect(() => {
     if (mode !== "iou") return;
 
-    const onMouseMove = (e: MouseEvent) => {
+    const onDragMove = (e: PointerEvent) => {
       const d = draggingRef.current;
       const svg = svgRef.current;
       if (!d || !svg) return;
@@ -198,12 +192,10 @@ export default function IoUNMSPlayground() {
 
       let newBox: BBox;
       if (d.handle === "move") {
-        newBox = [
-          Math.max(0, ox1 + dx),
-          Math.max(0, oy1 + dy),
-          Math.min(VB_W, ox2 + dx),
-          Math.min(VB_H, oy2 + dy),
-        ];
+        // 端に当たっても大きさは変えない
+        const mx = Math.max(-ox1, Math.min(VB_W - ox2, dx));
+        const my = Math.max(-oy1, Math.min(VB_H - oy2, dy));
+        newBox = [ox1 + mx, oy1 + my, ox2 + mx, oy2 + my];
       } else {
         let [nx1, ny1, nx2, ny2] = [ox1, oy1, ox2, oy2];
         if (d.handle === "tl" || d.handle === "bl") nx1 = Math.max(0, Math.min(ox2 - MIN_BOX_SIZE, ox1 + dx));
@@ -220,15 +212,17 @@ export default function IoUNMSPlayground() {
       });
     };
 
-    const onMouseUp = () => {
+    const onDragEnd = () => {
       draggingRef.current = null;
     };
 
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseup", onMouseUp);
+    window.addEventListener("pointermove", onDragMove);
+    window.addEventListener("pointerup", onDragEnd);
+    window.addEventListener("pointercancel", onDragEnd);
     return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
+      window.removeEventListener("pointermove", onDragMove);
+      window.removeEventListener("pointerup", onDragEnd);
+      window.removeEventListener("pointercancel", onDragEnd);
     };
   }, [mode, cssW]);
 
@@ -275,8 +269,8 @@ export default function IoUNMSPlayground() {
       title="IoU / NMS プレイグラウンド"
       guide={
         <>
-          IoUモード: ボックスをドラッグ・コーナーをリサイズして、重なり方とIoU値の関係を体感しよう。半分重ねたときの値が意外と小さいことに気づくはず。／
-          NMSモード: しきい値を変えてから「次のステップ」を押して、最高スコアのボックスが残り、重なりすぎる候補が除去される流れを追ってみよう。
+          IoU モード：枠をドラッグして重ね、IoU の値の変わり方を見てください。角の丸で大きさを変えられます。／
+          NMS モード：しきい値を決めてから「次のステップ」を押し、残る枠と消える枠を追ってください。
         </>
       }
       onReset={handleReset}
@@ -331,7 +325,7 @@ export default function IoUNMSPlayground() {
                 )}
               </div>
               <div style={{ color: "var(--color-text-muted)", marginTop: 4, fontSize: 11 }}>
-                ヒント: 図のコーナーをドラッグしてリサイズ、内部をドラッグして移動できます。
+                枠の中をドラッグすると移動、角の丸をドラッグすると大きさが変わります。
               </div>
             </div>
           )}
@@ -381,7 +375,7 @@ export default function IoUNMSPlayground() {
                   <span style={{ color: "var(--color-text-muted)" }}>
                     「次のステップ」を押してNMSを実行してください。
                     <br />
-                    しきい値 {iouThreshold.toFixed(2)} 以上で重なるボックスを除去します。
+                    しきい値 {iouThreshold.toFixed(2)} をこえて重なるボックスを除去します。
                   </span>
                 ) : (
                   <>
@@ -426,6 +420,8 @@ export default function IoUNMSPlayground() {
             borderRadius: 8,
             border: "1px solid var(--color-border)",
             userSelect: "none",
+            // 枠を指で動かす間、ページのスクロールに取られないようにする
+            touchAction: mode === "iou" ? "none" : undefined,
           }}
           aria-label="IoU / NMS の可視化"
         >
@@ -452,8 +448,8 @@ export default function IoUNMSPlayground() {
                 box={iouBoxes[0]}
                 color="var(--fig-blue)"
                 label="A"
-                onMouseDownMove={(e) => startDrag(e, 0, "move")}
-                onMouseDownHandle={(e, k) => startDrag(e, 0, k)}
+                onGrabBox={(e) => startDrag(e, 0, "move")}
+                onGrabHandle={(e, k) => startDrag(e, 0, k)}
               />
 
               {/* ボックス B */}
@@ -461,8 +457,8 @@ export default function IoUNMSPlayground() {
                 box={iouBoxes[1]}
                 color="var(--fig-orange)"
                 label="B"
-                onMouseDownMove={(e) => startDrag(e, 1, "move")}
-                onMouseDownHandle={(e, k) => startDrag(e, 1, k)}
+                onGrabBox={(e) => startDrag(e, 1, "move")}
+                onGrabHandle={(e, k) => startDrag(e, 1, k)}
               />
 
               {/* IoU ラベル */}
@@ -481,7 +477,7 @@ export default function IoUNMSPlayground() {
                   fill="var(--color-text)"
                   fontWeight={600}
                 >
-                  Intersection
+                  重なり
                 </text>
               )}
             </>
@@ -555,7 +551,7 @@ export default function IoUNMSPlayground() {
                 <g>
                   <rect x={VB_W / 2 - 100} y={VB_H - 46} width={200} height={36} rx={8} fill="var(--fig-green-soft)" stroke="var(--fig-green)" strokeWidth={1.5} />
                   <text x={VB_W / 2} y={VB_H - 24} textAnchor="middle" fontSize={13} fill="var(--color-text)" fontWeight={700}>
-                    NMS 完了 — {keptSet.size}ボックス残存
+                    完了：{keptSet.size}つの枠が残った
                   </text>
                 </g>
               )}

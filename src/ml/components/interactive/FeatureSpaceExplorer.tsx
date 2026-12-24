@@ -235,8 +235,8 @@ export default function FeatureSpaceExplorer({ dataUrl }: FeatureSpaceExplorerPr
       title="特徴空間エクスプローラ"
       guide={
         <>
-          バックボーンを切り替えて、クラスの点群（同色の島）の分離がどう変わるか比べよう。／
-          「線形分離線を表示」をONにして、まっすぐな境界線だけで島をおおまかに仕切れることを確認しよう。
+          特徴の出し方を切りかえて、同じ色の点の集まり方をくらべてください。／
+          「線形分離線を表示」にチェックを入れると、まっすぐな線でどこまで分けられるかがわかります。
         </>
       }
       onReset={handleReset}

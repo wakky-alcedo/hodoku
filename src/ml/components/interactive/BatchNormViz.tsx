@@ -204,8 +204,8 @@ export default function BatchNormViz() {
       title="BatchNorm 分布正規化アニメーション"
       guide={
         <>
-          「平均シフト」を動かして入力分布が偏るのを確認し、正規化後のヒストグラムが平均0に揃う様子を観察しよう。／
-          γとβを動かして、いったん揃えた分布が「必要な形に戻っていく」動きを確認しよう。
+          ①の分布を動かしたとき、②はどうなるでしょうか。／
+          γとβを動かすと、③を①と同じ形に戻せます。どんな値のときでしょうか。
         </>
       }
       onReset={handleReset}
@@ -396,7 +396,7 @@ export default function BatchNormViz() {
           <span style={{ color: "var(--fig-blue)", fontWeight: 600 }}>①</span> 入力が偏っていても、
           <span style={{ color: "var(--fig-green)", fontWeight: 600 }}> ②</span> 正規化で平均0・分散1に揃え、
           <span style={{ color: "var(--fig-orange)", fontWeight: 600 }}> ③</span>{" "}
-          γ・βで必要な分布形に戻す——BatchNorm の二段構えです。
+          γ・βで必要な分布の形に直します。
         </p>
       </div>
     </PlaygroundFrame>

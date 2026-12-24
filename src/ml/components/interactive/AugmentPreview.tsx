@@ -225,8 +225,8 @@ export default function AugmentPreview({ imageSrc }: AugmentPreviewProps) {
       title="データ拡張プレビュー"
       guide={
         <>
-          反転と明度だけをONにして、同じ1枚から何通りの見た目が作れるか組合せ数を確かめよう。／
-          消去（RandomErasing）もONにして、隠れても分類できるよう学ぶ狙いを想像してみよう。
+          変え方を1つずつ切りかえて、画像の何が変わり、何が変わらないかを見てください。／
+          通り数は、切り出し位置を9か所などと数えたときの目安です。
         </>
       }
       onReset={handleReset}
