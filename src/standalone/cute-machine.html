@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>機械っぽいのにかわいい</title>
-<meta name="claude:search" content="BB-8やD-Oのような、機械らしいのにかわいいロボットの条件を、デザインと動きに分けてまとめた解説ページ。同じロボットの動きの工夫を1つずつ付け外しして比べたり、頭や目の大きさを変えたりできる。オレンジ地に白いロボットの図が大きく出る。電子音の抑揚を聞きくらべたり、2体の関係で評価がどう変わるかも見られる。出典と、どこまで言えるかも載せている。">
+<meta name="claude:search" content="BB-8やD-Oのような、機械らしいのにかわいいロボットの条件を、デザインと動きに分けてまとめた解説ページ。同じロボットの動きの工夫を1つずつ付け外しして比べたり、頭や目の大きさを変えたりできる。オレンジ地に白いロボットの図が大きく出る。頭と目の形を選び、ボールを追うロボットを動かし、電子音の抑揚を聞きくらべたり、2体の関係で評価がどう変わるかも見られる。出典と、どこまで言えるかも載せている。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#17181a,#f3f1ee);--soft:light-dark(#eeeeec,#26282b);--mute:light-dark(#5a5d61,#b3b4b6);--line:light-dark(#cfd0d0,#44474b);--hot:light-dark(#c9480b,#ff9458);--shell:#fff;--steel:#3a3e44;--or:#f47a35}
@@ -20,7 +20,7 @@ p{margin:0 0 12px;max-width:42em}
 .hero{background:var(--or);color:#17181a}
 .hero p{font-size:17px}
 .soft{background:var(--soft)}
-svg{display:block;width:100%;height:auto}#stage{overflow:visible}#pair{border-radius:14px}
+svg{display:block;width:100%;height:auto}#stage,#play2{overflow:visible}#pair,#face{border-radius:14px}#play2{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.hero input[type=range]{accent-color:#17181a}.pick{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}.pick b{white-space:nowrap}.pick .row{margin:4px 0}
 button,.chip{font:700 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 [aria-pressed=true]{background:#17181a;color:#fff;border-color:#17181a}
@@ -70,7 +70,9 @@ ol,ul{padding-left:1.4em;margin:0 0 12px}li{margin-bottom:8px;max-width:44em}
 <div class="two">
 <svg id="face" viewBox="0 0 420 400" role="img" aria-label="正面から見たロボット。つまみで形が変わる"></svg>
 <div>
-<p>つまみを動かして、どこで機械に見え、どこでかわいく見え、どこで「キャラクターの顔」になるかを探してください。点数は出しません。自分の感じ方で決める図です。</p>
+<p>頭の形と目のつくりを選び、つまみで大きさを変えてください。点数は出しません。自分の感じ方で決める図です。選んだ形は、このページで動くほかの2つのロボットにも使われます。</p>
+<div class="pick"><b>頭</b><div class="row" id="heads"></div><b>目</b><div class="row" id="eyes"></div></div>
+<p id="shape" class="src" aria-live="polite" style="min-height:5em"></p>
 <div class="row" id="pre"></div>
 <label for="s-head">頭の大きさ<input id="s-head" type="range" min="0" max="100"></label>
 <label for="s-eye">目の大きさ<input id="s-eye" type="range" min="0" max="100"></label>
@@ -85,7 +87,8 @@ ol,ul{padding-left:1.4em;margin:0 0 12px}li{margin-bottom:8px;max-width:44em}
 <div><h3>小さくするより、頭を大きく</h3><p>人型ロボットを170cmから120cmに縮めただけでは、見た目の年齢ははっきりとは下がりませんでした。頭を30%大きくすると、14.6歳まで下がりました。</p><p class="src"><b>実験</b>　Guidi ほか 2024、VR、97人。測ったのは幼さで、かわいさではない</p></div>
 <div><h3>丸く、線を減らす</h3><p>LOVOT の根津孝太氏は、デザイナーの仕事を「線を減らすこと」と言います。ただし、柔らかすぎると締まらず、幾何学的すぎると冷たい。その間を狙ったそうです。日米の学生の評価でも、角ばった形より丸い形がかわいいとされました。</p><p class="src"><b>証言と実験</b>　MONOist 2019、Berque・大倉ほか（後の論文での紹介を確認）</p></div>
 <div><h3>口は、つけないほうが広く使える</h3><p>LOVOT では口にセンサーを入れる案もありました。やめたのは、口をつけると表情が固定され、感情移入できなくなるからです。BB-8 にも口はなく、作り手は「目もない。あるのは頭だけ」と話しています。</p><p class="src"><b>反対の結果もある</b>　画面に顔を映すロボットでは、口のない顔は親しみにくいと評価された（ワシントン大学、157種の顔の調査）。画面に顔を描くなら、この項目は当てはまらない</p></div>
-<div><h3>画面の目なら、ひとみより形の変化</h3><p>手のひら大のロボット Cozmo の目は、ひとみのない青い光が2つです。うれしいと細くつぶれるように、形そのもので気分を見せます。映画会社から移ったデザイナーの最初の仕事も、この目でした。</p><p class="src"><b>作り手の証言と記事</b>　Gaztelumendi（TechRadar）、Fortune 2016</p></div>
+<div><h3>目は、1つより2つが無難</h3><p>12種のロボットの顔を50人が評価すると、一つ目の Jibo は特に親しみにくいほうでした。「これは顔ではなく、ただの球だ」という感想もあります。目の数だけを変えた別の実験でも、1つのほうが少し不気味とされました。</p><p class="src"><b>実験</b>　Kalegina ほか 2018、Onnasch ほか 2022（184人、不気味さは2.83と2.65で差は小さい）。どちらも静止画で、かわいさの点数ではない。動けば変わるかもしれない</p></div>
+<div><h3>画面の目なら、形を変えられる</h3><p>手のひら大のロボット Cozmo の目は、ひとみのない青い光が2つです。うれしいと細くつぶれるように、形そのもので気分を見せます。映画会社から移ったデザイナーの最初の仕事も、この目でした。</p><p class="src"><b>反対の結果もある</b>　静止画の調査では、ひとみのない顔は、ある顔より好かれなかった（Kalegina ほか 2018）。Cozmo の話は Gaztelumendi（TechRadar）と Fortune 2016</p></div>
 <div><h3>いつも、その子らしく</h3><p>同じデザイナーは、性格づくりで一番大事なのは一貫していることだと言います。うれしくても悲しくても、いつもその子らしくふるまう。だから人は「知っている相手」だと感じる、という考えです。</p><p class="src"><b>作り手の証言</b>　Gaztelumendi（TechRadar）</p></div>
 </div>
 </div></section>
@@ -107,6 +110,32 @@ ol,ul{padding-left:1.4em;margin:0 0 12px}li{margin-bottom:8px;max-width:44em}
 <div><h3>結果に反応する</h3><p>できたら喜び、できなければがっかりする。これは「かしこそう」の評価を上げましたが、魅力ははっきりとは上がりませんでした。かわいさのためというより、心があるように見せるための工夫です。</p><p class="src"><b>実験</b>　Takayama ほか 2011</p></div>
 <div><h3>止まっても、少しだけ生きている</h3><p>BDX は、指示がないときも、まばたきとアンテナの小さな動きを続けます。一方、電気スタンド型ロボットの実験では、理由のない動きをずっと続けるのは嫌だという人がいました。小さく、ときどきで十分です。</p><p class="src"><b>設計の記録と参加者の意見</b>　Disney 2025、ELEGNT 2025</p></div>
 <div><h3>機械の音は消さず、選ぶ</h3><p>BDX は、関節の速さに合わせて作りものの歯車の音を鳴らせます。反対に、同じ Disney の Olaf では、足音やがたつきが「生きている感じ」を壊すとして減らしました。聞かせる音と消す音を分けています。</p><p class="src"><b>設計の記録</b>　Disney 2025（BDX、Olaf）</p></div>
+</div>
+</div></section>
+
+<section class="band hero" id="drive"><div class="in">
+<h2>動かす：ボールを追わせる</h2>
+<p>ここの動きは、用意したアニメではありません。ロボットがボールの位置を見て、何をするかをその場で決め、倒れないように車輪を回しています。<b>ボールをつかんで動かしてください。</b>離すと落ちます。</p>
+<svg id="play2" viewBox="0 0 1000 330" role="img" tabindex="0" aria-label="ボールを追いかける2輪ロボット。左右の矢印キーでボールが動く"></svg>
+<p id="mode" style="min-height:1.8em;margin-top:8px"></p>
+<div class="row"><button data-go="far">反対側へ置く</button><button data-go="rush">急に近づける</button><button data-go="walk">ゆっくり散歩させる</button></div>
+<div class="two" style="margin-top:20px"><div>
+<h3>性格</h3>
+<div class="row" id="chars"></div>
+<label for="q-energy">元気さ<input id="q-energy" type="range" min="0" max="100"></label>
+<label for="q-fear">こわがり<input id="q-fear" type="range" min="0" max="100"></label>
+<label for="q-wait">間の長さ<input id="q-wait" type="range" min="0" max="80"></label>
+<label for="q-wobble">ふらつき<input id="q-wobble" type="range" min="0" max="100"></label>
+<p id="charsay" aria-live="polite" style="min-height:5.4em;font-size:15px"></p>
+</div><div>
+<h3>中で起きていること（直近6秒）</h3>
+<svg id="log" viewBox="0 0 420 258" role="img" aria-label="頭の向き、体の速さ、体の傾きの時間変化"></svg>
+<p style="font-size:15px;margin-top:8px">ボールを反対側へ置くと、頭の向きが先に変わり、速さはあとから立ち上がります。その差が「気づいてから動いた」に見える部分です。</p>
+</div></div>
+<div class="rules">
+<div><h3>1. 決める</h3><p>休む、気づく、追う、喜ぶ、驚く、の5つを切り替えます。遠ければ気づき、間をおいて追い、着いたら喜びます。ボールが速く迫ると驚いて下がり、しばらく様子を見ます。</p></div>
+<div><h3>2. 立つ</h3><p>車輪で立つ倒立振子です。進みたい速さとの差を、体の傾きの目標に変え、傾きのずれと傾く速さから車輪のトルクを決めます。走り出しの傾きや止まったときのゆれは、描いたのではなく、この計算から出ています。</p></div>
+<div><h3>どこまで本物か</h3><p>横から見た平面だけの計算で、質量2kg、車輪の半径5cmの仮のロボットです。センサーの誤差や遅れは入れていません。性格と動かし方を変えた810通りで、転ばないことは確かめました。実機では未確認です。</p></div>
 </div>
 </div></section>
 
@@ -160,12 +189,12 @@ ol,ul{padding-left:1.4em;margin:0 0 12px}li{margin-bottom:8px;max-width:44em}
 <ol>
 <li><b>目が先、体はあと。</b>人が動いたら、まず頭だけを向け、0.3秒ほどおいて走り出す。首の縦と横の2軸が要ります。</li>
 <li><b>走り出す前に、少しかがむ。</b>脚の伸び縮みで作れます。段差の前のかがみと同じ動きなので、跳ぶ準備にも見えます。</li>
-<li><b>大きなレンズを1つ、頭の低めに置く。</b>追従用のカメラをそのまま目に見せれば、形に仕事の理由が残ります。口とまゆは描きません。</li>
+<li><b>レンズを2つ、頭の低めに置く。</b>追従用のカメラをそのまま目に見せれば、形に仕事の理由が残ります。1つにするなら、親しみにくさを頭の動きで補う必要がありそうです。口とまゆは描きません。</li>
 <li><b>近くでは毎秒30cmほどで、弧を描いて寄る。</b>人についていくときは、もっと速くてかまいません。</li>
 <li><b>止まったときのゆれを、1回だけ残す。</b>倒立の制御で出るゆれを、全部は消さない案です。細かいふるえは生きている感じを壊すので消します。</li>
 <li><b>登れない段差では、見上げてから人を振り返る。</b>止まるだけだと故障に見えますが、振り返れば「手伝って」に見えるはずです。短い音を足すなら、終わりを上げます。</li>
 </ol>
-<p>先に確かめたいのは1番です。いちばん上の図で「目が先に動く」だけを付け外しして、差を感じるか試してください。</p>
+<p>先に確かめたいのは1番です。「動かす」の図で「間の長さ」を変えて、差を感じるか試してください。</p>
 </div></section>
 
 <section class="band"><div class="in">
@@ -180,9 +209,81 @@ ol,ul{padding-left:1.4em;margin:0 0 12px}li{margin-bottom:8px;max-width:44em}
 <ul class="refs" id="refs"></ul>
 </div></section>
 
+<script id="core">
+// 動きの計算だけを取り出したもの。表示とは切り離してある
+// 動きの計算。表示とは切り離してある。単位は m, kg, s, rad
+const Core=(()=>{
+const clip=(x,a,b)=>Math.min(b,Math.max(a,x));
+const P={M:.4,m:1.6,I:.012,r:.05,g:9.81,tmax:1.2}; // 車輪、胴体と頭の質量、慣性、車輪の半径、トルクの上限
+const bodyLen=leg=>.10+.06*leg;                      // 車軸から重心まで。leg は 0=しゃがむ 1=立つ
+const start=x=>({x,v:0,th:0,w:0,leg:.7,dleg:0,yaw:1,dyaw:0,face:1,pitch:0,dpitch:0,tau:0});
+const memory=x=>({mode:'休む',t:0,hold:x,vd:0,trip:0,flee:1,calm:0});
+
+// 1. 決める：ボールの位置と速さから、頭・足・走る速さの目標を出す
+const think=(b,s,ball,q,dt,lim)=>{
+ const d=ball.x-s.x,near=Math.abs(d),side=Math.sign(d)||1,stay=.24+.14*q.fear,go=m=>{b.mode=m;b.t=0};
+ b.t+=dt;b.calm=Math.abs(ball.vx)>.05?0:b.calm+dt;
+ const o={yaw:side,pitch:clip(Math.atan2(s.eye-ball.y,Math.max(near,.12)),-.6,.5),leg:.7,face:side,joy:0,fear:0};
+ if(!q.on){ // ふるまいなし：まっすぐ寄って止まるだけ
+  b.mode='ふるまいなし';const e=near-stay;const v=Math.abs(e)<.02?0:clip(2.5*e*side,-.8,.8);
+  o.face=near>stay+.02?side:s.face;o.yaw=s.face;o.pitch=0;b.vd=v;o.v=v;return o}
+ if(b.mode==='ふるまいなし')go('休む'),b.hold=s.x;
+ if(b.mode!=='驚く'&&-side*ball.vx>1.2-.8*q.fear&&near<.55){go('驚く');b.flee=-side}
+ let v=0;const far=near>stay+.1||near<stay-.1;
+ if(b.mode==='休む'){v=clip(1.5*(b.hold-s.x),-.15,.15);if(far)go('気づく')}
+ else if(b.mode==='気づく'){v=clip(1.5*(b.hold-s.x),-.15,.15);if(b.t>q.wait){b.trip=s.x;go('追う')}}
+ else if(b.mode==='追う'){
+  const top=near<.45?.3+.25*q.energy:.35+.6*q.energy;               // 近くではゆっくり
+  v=clip(2.4*(near-stay)*side,-top,top);
+  if(q.fear>.5&&near>stay&&b.t%1.1>.72)v=0;                          // こわがりは、止まりながら寄る
+  if(Math.abs(near-stay)<.03&&Math.abs(s.v)<.08){b.hold=s.x;go(Math.abs(s.x-b.trip)>.3&&q.energy>.15?'喜ぶ':'休む')}}
+ else if(b.mode==='喜ぶ'){v=clip(1.5*(b.hold-s.x),-.15,.15);if(b.t>.95)go('休む');else if(near>stay+.25)go('気づく')}
+ else if(b.mode==='驚く'){v=b.t<.45?b.flee*(.45+.35*q.fear):0;if(b.t<.5)b.hold=s.x;else v=clip(1.5*(b.hold-s.x),-.15,.15);if(b.t>1.2+1.4*q.fear)go('休む')}
+ b.hold=clip(b.hold,...lim);                                          // 部屋の端では、内側へ戻る
+ if(s.x<lim[0])v=Math.max(v,2*(lim[0]-s.x));if(s.x>lim[1])v=Math.min(v,2*(lim[1]-s.x));
+ v=clip(v,-2.5*Math.max(0,s.x-lim[0]),2.5*Math.max(0,lim[1]-s.x));
+ const acc=(b.mode==='驚く'?6:1.2+2.2*q.energy)*dt;b.vd+=clip(v-b.vd,-acc,acc);o.v=b.vd;
+ if(b.mode==='休む'){o.leg=.7+.05*Math.sin(b.t*2*Math.PI/3.6);if(b.calm>4&&b.calm%5<.9){o.yaw=-side;o.pitch=-.15}}
+ if(b.mode==='気づく'){o.leg=b.t>q.wait*.35?.38:.7;o.face=s.face}
+ if(b.mode==='喜ぶ'){o.joy=1;o.leg=.7+.55*q.energy*Math.sin(b.t*2*Math.PI/.47);o.pitch-=.2}
+ if(b.mode==='驚く'){o.fear=1;const peek=clip((b.t-.7)/(.5+q.fear),0,1);o.leg=.05+.35*peek;o.pitch=b.t<.5?-.35:.12;o.face=s.face}
+ return o};
+
+// 2. 立つ：体の傾きを見て、車輪のトルクを決める
+const balance=(s,v,q)=>{const wob=q.on?q.wobble:0,ref=clip((.22+.06*wob)*(v-s.v),-.25,.25);
+ return clip(5.5*(s.th-ref)+(.62-.24*wob)*s.w,-P.tmax,P.tmax)};
+
+// 3. 物理：車輪つき倒立振子。脚と首は、ばねのように目標へ向かう
+const move=(s,o,q,dt)=>{
+ const l=bodyLen(s.leg),dl=.06*s.dleg,t=balance(s,o.v,q),{M,m,I,r,g}=P,c=Math.cos(s.th),n=Math.sin(s.th);
+ const a=M*1.5+m,h=m*l*c,j=I+m*l*l,f=t/r+m*l*s.w*s.w*n-2*m*dl*s.w*c,k=m*g*l*n-t-2*m*l*dl*s.w,D=a*j-h*h;
+ s.v+=(j*f-h*k)/D*dt;s.w+=(a*k-h*f)/D*dt;s.x+=s.v*dt;s.th+=s.w*dt;s.tau=t;
+ const sp=(p,v,goal,w,z)=>{s[v]+=(w*w*(goal-s[p])-2*z*w*s[v])*dt;s[p]+=s[v]*dt};
+ sp('leg','dleg',clip(o.leg,0,1.25),q.on?17:12,q.on?.55:1);sp('yaw','dyaw',o.yaw,q.on?22:9,1);sp('pitch','dpitch',o.pitch,16,.7);
+ s.face+=clip(o.face-s.face,-dt/.17,dt/.17);return s}; // 体の向きは、約0.35秒で変わる
+const step=(b,s,ball,q,dt,lim)=>{const o=think(b,s,ball,q,dt,lim);move(s,o,q,dt);return o};
+return{P,bodyLen,start,memory,think,balance,move,step}})();
+</script>
 <script>{
 const $=i=>document.getElementById(i),C=(x,a,b)=>Math.min(b,Math.max(a,x)),S=(t,a,b)=>{const s=C((t-a)/(b-a),0,1);return s*s*(3-2*s)},bump=(t,a,b,c,d)=>S(t,a,b)-S(t,c,d);
 const K='#17181a',W='#fff',G='#d9dadb',D='#3a3e44',L='#74d3ee';
+// 頭と目。side は横から（右向き）、front は正面
+const HD=[['box','箱','線が少なく、部品を付けやすい形です。'],['dome','半球','BB-8 の形です。球の上で傾けると、向きがよく分かります。'],['cone','円すい','D-O の形です。とがった先が、向いている方向を示します。'],['ball','球','LOVOT のように、どこから見ても同じ形です。向きは目だけで示すことになります。']];
+const EY=[['two','レンズ2つ','WALL·E や BDX の型です。双眼鏡やカメラなら、機械のまま目になります。'],['one','レンズ1つ','すっきりしますが、静止画の調査では親しみにくいとされました。頭の動きで補う前提の形です。'],['pair','大小2つ','BB-8 の型です。左右がそろわないので、顔よりも計器に見えます。'],['visor','横長の窓','窓の奥で光が動く型です。視線の向きは分かりますが、気持ちは出しにくくなります。'],['screen','画面の目','Cozmo や EVE の型です。うれしいと細くなるなど、形そのものを変えられます。'],['none','目なし','D-O の型です。向きは頭の形で、気持ちはアンテナと動きで見せます。']];
+let hd='box',ey='two';
+const lens=(x,y,r,bl=1,o=1,look=.14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><g transform="translate(${x+r*look*.7} ${y}) scale(1 ${bl})"><circle r="${r*.64}" fill="${L}"/><circle cx="${r*look}" r="${r*.35*o}" fill="${K}"/><circle cx="${r*(look+.17)}" cy="${-r*.22}" r="${r*.16}" fill="${W}"/></g>`;
+const squint=(x,y,w,h,j,bl)=>{const k=h*bl*(1-.62*j);return`<rect x="${x-w/2}" y="${y-k/2-h*.12*j}" width="${w}" height="${k}" rx="${Math.min(w,k)*.38}" fill="${L}"/>`};
+const side=({bl=1,joy=0,fear=0,ant=0}={})=>{
+ const [ex,cy,z]={box:[24,-38,1],dome:[22,-32,.86],cone:[-12,-42,.62],ball:[14,-46,.88]}[hd],top={box:[-24,-76],dome:[-20,-64],cone:[-30,-74],ball:[-14,-86]}[hd],o=1+.3*joy-.45*fear;
+ const an=(dx,dy,a)=>`<g transform="translate(${top[0]+dx} ${top[1]+dy}) rotate(${a+ant})"><path d="M0 4V-30" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cy="-32" r="6" fill="${K}"/></g>`;
+ const shape={box:`<path d="M-62-10v-20a50 50 0 0 1 50-50h24a50 50 0 0 1 50 50v20a8 8 0 0 1-8 8h-108a8 8 0 0 1-8-8z" fill="${W}"/><path d="M-62-24v14a8 8 0 0 0 8 8h108a8 8 0 0 0 8-8v-14z" fill="${G}"/>`,
+ dome:`<path d="M-62-10a62 60 0 0 1 124 0z" fill="${W}"/><rect x="-62" y="-13" width="124" height="11" rx="5" fill="${G}"/>`,
+ cone:`<path d="M-44-78L72-40-44-2z" fill="${W}" stroke="${W}" stroke-width="10" stroke-linejoin="round"/><path d="M-44-22L30-26-44-2z" fill="${G}" stroke="${G}" stroke-width="8" stroke-linejoin="round"/><circle cx="72" cy="-40" r="6" fill="${D}"/>`,
+ ball:`<circle cy="-44" r="46" fill="${W}"/><path d="M-42-26a46 46 0 0 0 84 0q-42 16-84 0z" fill="${G}"/>`}[hd];
+ const e=z,eye={two:()=>lens(ex-20*e,cy,17*e,bl,o)+lens(ex+19*e,cy,17*e,bl,o),one:()=>lens(ex+8*e,cy,27*e,bl,o),pair:()=>lens(ex+10*e,cy-4*e,22*e,bl,o)+`<circle cx="${ex-24*e}" cy="${cy+10*e}" r="${8*e}" fill="${K}"/><circle cx="${ex-24*e}" cy="${cy+10*e}" r="${3.5*e}" fill="#f47a35"/>`,
+ visor:()=>`<rect x="${ex-42*e}" y="${cy-13*e}" width="${78*e}" height="${26*e}" rx="${13*e}" fill="${K}"/><rect x="${ex+(6-10*fear)*e}" y="${cy-6*e*bl}" width="${20*e}" height="${12*e*bl}" rx="${6*e*bl}" fill="${L}"/>`,
+ screen:()=>`<rect x="${ex-42*e}" y="${cy-23*e}" width="${78*e}" height="${46*e}" rx="${13*e}" fill="${K}"/>`+squint(ex-14*e,cy,18*e,(26+8*fear)*e,joy,bl)+squint(ex+15*e,cy,18*e,(26+8*fear)*e,joy,bl),none:()=>''}[ey]();
+ return(ey==='none'?an(-10,2,-34)+an(0,0,-14)+an(12,hd==='cone'?6:0,8):an(0,0,-18))+shape+eye};
 // 動きの図
 const M=[['gaze','目が先に動く','体より先に、頭だけがボールへ向きます。気づいたことが伝わります。'],['pause','一拍おく','走り出す前に少しかがみます。考えてから決めたように見えます。'],['ease','なめらかに走る','ゆっくり加速し、体を傾けて止まります。重さがあるように見えます。'],['settle','ゆり戻す','止まったあと、体と頭が少しゆれます。がんばって立っているように見えます。'],['react','喜ぶ','着いたあと、2回はずみます。行きたくて行ったように見えます。'],['breathe','息をする','止まっているあいだも、体がゆっくり上下し、ときどきまばたきします。']];
 const on=Object.fromEntries(M.map(m=>[m[0],true]));
@@ -211,9 +312,7 @@ const draw=(t,dir)=>{const p=pose(t,dir),by=212-p.h,rot=p.x/38*180/Math.PI;
   <path d="M${p.x} 268L${p.x-sg(p.bd)*(20+ -p.h*.35)} ${(268+by)/2+8}L${p.x} ${by}" fill="none" stroke="${D}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
   <g transform="translate(${p.x} ${by}) scale(${sg(p.bd)} 1)"><rect x="-54" y="-46" width="108" height="66" rx="27" fill="${W}"/><path d="M-54-19v12a27 27 0 0 0 27 27h54a27 27 0 0 0 27-27v-6q-54 18-108-6z" fill="${G}"/><rect x="-26" y="-34" width="30" height="8" rx="4" fill="${D}"/><circle cx="26" cy="-14" r="8" fill="#f47a35"/></g>
   <g transform="translate(${p.x} ${by-52})"><rect x="-9" y="-12" width="18" height="24" fill="${D}"/>
-  <g transform="scale(${sg(p.hd)} 1) rotate(${p.hp} 0 -4)"><path d="M-24-74L-34-104" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cx="-34" cy="-106" r="6" fill="${K}"/>
-  <path d="M-62-10v-20a50 50 0 0 1 50-50h24a50 50 0 0 1 50 50v20a8 8 0 0 1-8 8h-108a8 8 0 0 1-8-8z" fill="${W}"/><path d="M-62-24v14a8 8 0 0 0 8 8h108a8 8 0 0 0 8-8v-14z" fill="${G}"/>
-  <circle cx="33" cy="-36" r="27" fill="${K}"/><g transform="translate(36 -36) scale(1 ${p.bl})"><circle r="17" fill="${L}"/><circle cx="4" r="9" fill="${K}"/><circle cx="9" cy="-6" r="4.5" fill="${W}"/></g></g></g>
+  <g transform="scale(${sg(p.hd)} 1) rotate(${p.hp} 0 -4)">${side({bl:p.bl})}</g></g>
  </g>
  <g transform="rotate(${rot} ${p.x} 268)"><circle cx="${p.x}" cy="268" r="38" fill="${K}"/><circle cx="${p.x}" cy="268" r="22" fill="${W}"/><path d="M${p.x-22} 268h44M${p.x} 246v44" stroke="${D}" stroke-width="5"/></g>`};
 let clock=2.1,cyc=1,last=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=true;
@@ -230,19 +329,69 @@ const ro=new ResizeObserver(()=>{fit();draw(clock,cyc)});ro.observe($('stage'));
 // 形の図
 const P=[['産業用の機械',10,12,25,8,false],['この系統',68,66,62,72,false],['キャラクター',88,92,72,100,true]];
 let mouth=false;const v=i=>+$('s-'+i).value/100;
-const face=()=>{const hw=100+130*v('head'),hh=66+96*v('head'),r=4+v('round')*(hh/2-4),er=9+v('eye')*hh*.3,bw=170-40*v('head'),bh=128-44*v('head'),by=338-bh,hy=by-14-hh,ey=hy+er+8+(hh-2*er-(mouth?26:16))*C(v('low'),0,1),br=4+v('round')*(bh/2-4);
- $('face').innerHTML=`<rect width="420" height="400" rx="16" fill="#f47a35"/><rect y="352" width="420" height="48" fill="#d95f1c"/><ellipse cx="210" cy="372" rx="${bw/2+24}" ry="8" fill="#a94410"/>
+const face=()=>{const hw=100+130*v('head'),hh=66+96*v('head'),bw=170-40*v('head'),bh=128-44*v('head'),by=338-bh,br=4+v('round')*(bh/2-4),rr=hh*.62;
+ const round=hd==='cone'||hd==='ball',H=round?rr*2:hh,wd=round?rr*2:hw,hy=by-14-H,r=4+v('round')*(hh/2-4),er=9+v('eye')*hh*.3,ew=ey==='one'||ey==='pair'?er:er*.74;
+ const ec=hy+er+8+(H-2*er-(mouth?26:16))*C(v('low'),0,1),q=Math.min(er*1.05,wd/2-ew-5),bx=Math.min(er*2.1,wd/2-8);
+ const eye={one:()=>lens(210,ec,er,1,1,0),two:()=>lens(210-q,ec,ew,1,1,0)+lens(210+q,ec,ew,1,1,0),pair:()=>lens(210-er*.2,ec,er,1,1,0)+`<circle cx="${210+er*1.25}" cy="${ec+er*.5}" r="${er*.34}" fill="${K}"/><circle cx="${210+er*1.25}" cy="${ec+er*.5}" r="${er*.15}" fill="#f47a35"/>`,visor:()=>`<rect x="${210-bx}" y="${ec-er*.55}" width="${bx*2}" height="${er*1.1}" rx="${er*.55}" fill="${K}"/><rect x="${210-er*.45}" y="${ec-er*.25}" width="${er*.9}" height="${er*.5}" rx="${er*.25}" fill="${L}"/>`,screen:()=>`<rect x="${210-bx}" y="${ec-er}" width="${bx*2}" height="${er*2}" rx="${er*.5}" fill="${K}"/>`+squint(210-bx*.42,ec,er*.72,er*1.15,0,1)+squint(210+bx*.42,ec,er*.72,er*1.15,0,1),none:()=>''}[ey]();
+ const shape={box:`<rect x="${210-hw/2}" y="${hy}" width="${hw}" height="${hh}" rx="${r}" fill="${W}"/>`,dome:`<path d="M${210-hw/2} ${hy+hh}v-${hh*.1}a${hw/2} ${hh*.9} 0 0 1 ${hw} 0v${hh*.1}z" fill="${W}"/>`,cone:`<circle cx="210" cy="${hy+rr}" r="${rr}" fill="${W}"/><circle cx="210" cy="${hy+rr}" r="${rr*.62}" fill="none" stroke="${G}" stroke-width="5"/>${ey==='none'?`<circle cx="210" cy="${hy+rr}" r="${rr*.13}" fill="${D}"/>`:''}`,ball:`<circle cx="210" cy="${hy+rr}" r="${rr}" fill="${W}"/>`}[hd];
+ const an=(dx,a)=>`<g transform="translate(${210+dx} ${hy+8}) rotate(${a})"><path d="M0 0V-36" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cy="-38" r="6" fill="${K}"/></g>`;
+ $('face').innerHTML=`<rect width="420" height="400" fill="#f47a35"/><rect y="352" width="420" height="48" fill="#d95f1c"/><ellipse cx="210" cy="372" rx="${bw/2+24}" ry="8" fill="#a94410"/>
  <rect x="${210-bw/2-16}" y="312" width="24" height="60" rx="${4+v('round')*8}" fill="${K}"/><rect x="${210+bw/2-8}" y="312" width="24" height="60" rx="${4+v('round')*8}" fill="${K}"/>
  <rect x="${210-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="${br}" fill="${W}"/><rect x="${210-bw*.22}" y="${by+bh*.35}" width="${bw*.44}" height="8" rx="4" fill="${G}"/><circle cx="210" cy="${by+bh*.68}" r="7" fill="#f47a35"/>
- <rect x="200" y="${by-18}" width="20" height="22" fill="${D}"/><path d="M${210+hw*.28} ${hy+6}l8-34" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cx="${218+hw*.28}" cy="${hy-30}" r="6" fill="${K}"/>
- <rect x="${210-hw/2}" y="${hy}" width="${hw}" height="${hh}" rx="${r}" fill="${W}"/>
- ${mouth?[-1,1].map(d=>`<circle cx="${210+d*hw*.23}" cy="${ey}" r="${er*.72}" fill="${K}"/><circle cx="${210+d*hw*.23+er*.2}" cy="${ey-er*.24}" r="${er*.22}" fill="${W}"/><path d="M${210+d*hw*.23-er*.6} ${ey-er*.72-9}q${er*.6}-9 ${er*1.2} 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')+`<path d="M196 ${Math.min(hy+hh-16,ey+er*.55)}q14 14 28 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`:`<circle cx="210" cy="${ey}" r="${er}" fill="${K}"/><circle cx="210" cy="${ey}" r="${er*.64}" fill="${L}"/><circle cx="210" cy="${ey}" r="${er*.34}" fill="${K}"/><circle cx="${210+er*.24}" cy="${ey-er*.26}" r="${er*.16}" fill="${W}"/>`}`;
- $('mouth').setAttribute('aria-pressed',mouth)};
+ <rect x="200" y="${by-18}" width="20" height="22" fill="${D}"/>${ey==='none'?an(-14,-24)+an(0,0)+an(14,24):an(wd*.2,14)}${shape}${eye}
+ ${mouth?(ey==='none'?'':[-1,1].map(d=>{const x=ey==='one'?210+d*er*.55:ey==='two'?210+d*q:210+d*bx*.45,w=ew*.55;return`<path d="M${x-w} ${ec-er-5}q${w}-9 ${w*2} 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`}).join(''))+`<path d="M196 ${Math.min(hy+H-16,ec+er+7)}q14 14 28 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`:''}`;
+ $('mouth').setAttribute('aria-pressed',mouth);
+ const h=HD.find(x=>x[0]===hd),e=EY.find(x=>x[0]===ey);$('shape').innerHTML=`<b>${h[1]}</b>　${h[2]}<br><b>${e[1]}</b>　${e[2]}`;
+ $('heads').innerHTML=HD.map(x=>`<button id="h-${x[0]}" data-k="${x[0]}" aria-pressed="${x[0]===hd}">${x[1]}</button>`).join('');$('eyes').innerHTML=EY.map(x=>`<button id="y-${x[0]}" data-k="${x[0]}" aria-pressed="${x[0]===ey}">${x[1]}</button>`).join('')};
+$('heads').onclick=e=>{const k=e.target.dataset.k;if(!k)return;hd=k;face();$('h-'+k).focus();draw(clock,cyc);paint()};
+$('eyes').onclick=e=>{const k=e.target.dataset.k;if(!k)return;ey=k;face();$('y-'+k).focus();draw(clock,cyc);paint()};
 const preset=p=>{['head','eye','low','round'].forEach((k,i)=>$('s-'+k).value=p[i+1]);mouth=p[5];face()};
 $('pre').innerHTML=P.map((p,i)=>`<button id="p-${i}" data-i="${i}">${p[0]}</button>`).join('');
 $('pre').onclick=e=>{const i=e.target.dataset.i;if(i)preset(P[i])};
 for(const k of['head','eye','low','round'])$('s-'+k).oninput=face;
-$('mouth').onclick=()=>{mouth=!mouth;face()};preset(P[1]);
+$('mouth').onclick=()=>{mouth=!mouth;face()};
+
+// ボールを追うロボット
+const Z=600,FL=292,HB=.07; // 1mの長さ、床の高さ、重心から頭のつけ根まで
+let VW=1000;const body=Core.start(.5),mem=Core.memory(.5),q={on:true,energy:.8,fear:.1,wait:.25,wobble:.4};
+const ball2={x:.95,y:.04,vx:0,vy:0,goal:null,held:false};let live=false,seen=false,prev=0,rest=0,now=0,out={joy:0,fear:0},mix={joy:0,fear:0},walk=0,logs=[],logT=0,rot2=0;
+const CH=[['元気',{on:true,energy:.85,fear:.1,wait:.2,wobble:.4},'すぐ追いかけ、着くと弾んで喜びます。'],['こわがり',{on:true,energy:.35,fear:.95,wait:.5,wobble:.8},'D-O の作り手が言う「自信がなく、ふらつく」を数字にしたつもりのものです。止まりながら寄り、離れて止まり、少し速く近づけただけで下がります。'],['落ち着き',{on:true,energy:.3,fear:.1,wait:.45,wobble:.05},'よく見てから、ゆっくり動きます。ゆれは小さめです。'],['ふるまいなし',{on:false,energy:.5,fear:0,wait:0,wobble:0},'同じ釣り合いの制御で、寄って止まるだけです。頭は動かず、気づく、喜ぶ、驚くもありません。']];
+const SAY={休む:'休んでいる',気づく:'気づいた。頭だけ向けて、少しかがむ',追う:'追いかけている',喜ぶ:'着いて喜んでいる',驚く:'驚いて下がり、様子を見ている',ふるまいなし:'寄って止まるだけ'};
+const wide=()=>{VW=$('play2').clientWidth<620?620:1000;$('play2').setAttribute('viewBox',`0 0 ${VW} 330`);const m=VW/Z;ball2.x=C(ball2.x,.06,m-.06);if(body.x>m-.2){Object.assign(body,Core.start(m*.4));Object.assign(mem,Core.memory(m*.4))}};
+const paint=()=>{const s=body,X=s.x*Z,wy=FL-Core.P.r*Z,l=Core.bodyLen(s.leg)*Z,by=wy-l,f=Math.abs(s.face)<.15?.15*(Math.sign(s.face)||1):s.face,y=Math.abs(s.yaw)<.15?.15*(Math.sign(s.yaw)||1):s.yaw,b=now%3.4,bl=q.on?1-.94*bump(b,.3,.36,.4,.48):1,bx=ball2.x*Z,yb=FL-ball2.y*Z,tilt=s.th*180/Math.PI,A=ey==='none'?1.6:1;
+ $('play2').innerHTML=`<rect x="-2000" y="${FL}" width="5000" height="38" fill="#d95f1c"/>
+ <ellipse cx="${bx}" cy="${FL+3}" rx="${C(24-(ball2.y-.04)*30,8,24)}" ry="4" fill="#a94410"/><circle cx="${bx}" cy="${yb}" r="34" fill="transparent"/><circle cx="${bx}" cy="${yb}" r="23" fill="#ffd9c2"/><path d="M${bx-22} ${yb-5}q22 12 44 0" stroke="${K}" stroke-width="4" fill="none"/>
+ <ellipse cx="${X}" cy="${FL+3}" rx="52" ry="6" fill="#a94410"/>
+ <g transform="rotate(${tilt} ${X} ${wy})"><path d="M${X} ${wy}L${X-f*(34-14*s.leg)} ${(wy+by)/2}L${X} ${by}" fill="none" stroke="${D}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+ <g transform="translate(${X} ${by}) scale(.78)"><g transform="scale(${f} 1)"><rect x="-54" y="-46" width="108" height="66" rx="27" fill="${W}"/><path d="M-54-19v12a27 27 0 0 0 27 27h54a27 27 0 0 0 27-27v-6q-54 18-108-6z" fill="${G}"/><rect x="-26" y="-34" width="30" height="8" rx="4" fill="${D}"/><circle cx="26" cy="-14" r="8" fill="#f47a35"/></g>
+ <g transform="translate(0 -52)"><rect x="-9" y="-12" width="18" height="24" fill="${D}"/><g transform="scale(${y} 1) rotate(${s.pitch*180/Math.PI-tilt*.8*Math.sign(y)} 0 -4)">${side({bl,joy:mix.joy,fear:mix.fear,ant:q.on?A*(-s.dyaw*2+12*mix.joy*Math.sin(now*22)-34*mix.fear):0})}</g></g></g></g>
+ <g transform="rotate(${s.x/Core.P.r*180/Math.PI} ${X} ${wy})"><circle cx="${X}" cy="${wy}" r="30" fill="${K}"/><circle cx="${X}" cy="${wy}" r="17" fill="${W}"/><path d="M${X-17} ${wy}h34M${X} ${wy-17}v34" stroke="${D}" stroke-width="4"/></g>`;
+ $('mode').innerHTML=live?`<b>いまの状態：</b>${SAY[mem.mode]}`:'ボールを動かすと始まります。'};
+const chart=()=>{const rows=[['頭の向き',1,'右','左'],['体の速さ',2,'右へ 1m/s','左へ'],['体の傾き',3,'前後 15度','']],sc=[0,1,1,.262];
+ $('log').innerHTML=rows.map((w,i)=>{const y0=58+i*84;return`<path d="M4 ${y0}h412" stroke="${K}" stroke-opacity=".45"/><text x="4" y="${y0-32}" font-size="14" font-weight="700" fill="${K}">${w[0]}</text><text x="416" y="${y0-32}" font-size="13" text-anchor="end" fill="${K}">${['上が右、下が左','振れ幅いっぱいで毎秒1m','振れ幅いっぱいで15度'][i]}</text><polyline fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" points="${logs.map(p=>`${(416-(now-p[0])/6*412).toFixed(1)},${(y0-C(p[w[1]]/sc[w[1]],-1.1,1.1)*22).toFixed(1)}`).join(' ')}"/>`}).join('')};
+const wake=()=>{if(!live){live=true;prev=performance.now();requestAnimationFrame(frame)}};
+const DT=.002,frame=n=>{if(!seen){live=false;return}rest+=Math.min(.05,(n-prev)/1000);prev=n;const m=VW/Z,lim=[.2,m-.2];
+ while(rest>=DT){rest-=DT;now+=DT;const o=ball2;
+  if(walk>0){walk-=DT;o.goal={x:m/2+(m/2-.12)*Math.sin((12-walk)*.75+walk0),y:.04,s:.6}}
+  if(o.goal){const s=o.goal.s||3,vx=C((o.goal.x-o.x)*14,-s,s),vy=C((o.goal.y-o.y)*14,-3,3);o.vx=vx;o.vy=vy;if(!o.held&&walk<=0&&Math.abs(o.goal.x-o.x)<.004){o.goal=null;o.vx=0}}
+  else{o.vy-=9.8*DT;o.vx*=1-3*DT;if(Math.abs(o.vx)<.01)o.vx=0}
+  o.x=C(o.x+o.vx*DT,.05,m-.05);o.y+=o.vy*DT;if(o.y<.04){o.y=.04;o.vy=o.vy<-.4?-.5*o.vy:0}
+  body.eye=Core.P.r+Core.bodyLen(body.leg)+.12;out=Core.step(mem,body,o,q,DT,lim);
+  for(const k of['joy','fear'])mix[k]+=(out[k]-mix[k])*DT/.1}
+ if(now-logT>1/30){logT=now;logs.push([now,body.yaw,body.v,body.th]);while(logs[0][0]<now-6)logs.shift();chart()}
+ paint();requestAnimationFrame(frame)};
+let walk0=0;const P2=$('play2'),spot=e=>{const r=P2.getBoundingClientRect();return{x:C((e.clientX-r.left)/r.width*VW/Z,.05,VW/Z-.05),y:C((FL-(e.clientY-r.top)/r.height*330)/Z,.04,.45)}};
+P2.onpointerdown=e=>{walk=0;ball2.held=true;ball2.goal=spot(e);P2.setPointerCapture(e.pointerId);P2.style.cursor='grabbing';wake()};
+P2.onpointermove=e=>{if(ball2.held)ball2.goal=spot(e)};
+P2.onpointerup=P2.onpointercancel=()=>{ball2.held=false;ball2.goal=null;P2.style.cursor=''};
+P2.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();walk=0;ball2.goal={x:C((ball2.goal?.x??ball2.x)+d*.12,.06,VW/Z-.06),y:.04,s:1};wake()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const m=VW/Z,k=b.dataset.go;walk=0;ball2.held=false;
+ if(k==='far')ball2.goal={x:body.x<m/2?m-.1:.1,y:.04};if(k==='rush')ball2.goal={x:C(body.x+(Math.sign(ball2.x-body.x)||1)*.13,.06,m-.06),y:.04,s:2};if(k==='walk'){walk0=Math.asin(C((ball2.x-m/2)/(m/2-.12),-1,1));walk=12}wake()});
+const syncQ=t=>{for(const k of['energy','fear','wait','wobble']){$('q-'+k).value=q[k]*100;$('q-'+k).disabled=!q.on}$('chars').innerHTML=CH.map((c,i)=>`<button id="k-${i}" data-i="${i}" aria-pressed="${i===t}">${c[0]}</button>`).join('');$('charsay').textContent=t<0?'自分で決めた性格です。':CH[t][2]};
+$('chars').onclick=e=>{const i=e.target.dataset.i;if(!i)return;Object.assign(q,CH[i][1]);syncQ(+i);$('k-'+i).focus()};
+for(const k of['energy','fear','wait','wobble'])$('q-'+k).oninput=e=>{q[k]=e.target.value/100;syncQ(-1)};
+syncQ(0);wide();new ResizeObserver(()=>{wide();paint()}).observe(P2);new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was&&now>0)wake()}).observe(P2);chart();
+preset(P[1]);paint();
 
 // 骨組み
 const kin=[['BB-8','球＋半球','<circle cx="100" cy="112" r="44" fill="#fff"/><path d="M68 64a32 32 0 0 1 64 0z" fill="#fff"/><circle cx="106" cy="50" r="8" fill="#17181a"/>','手本は犬。操演の Herring は、アンテナを直してもらう場面で、耳をかいてほしい犬のように頭を差し出した。'],
@@ -280,6 +429,6 @@ const pair=()=>{$('pair').innerHTML=`<rect width="420" height="230" rx="16" fill
 $('pairs').onclick=e=>{const i=e.target.dataset.i;if(!i)return;pr=+i;pair();$('q-'+i).focus()};pair();
 $('count').innerHTML=[6.67,7.23,6.94,6.57,6.42,6.16,6.03,5.82,5.74,5.35].map((m,i)=>{const h=m*17,x=8+i*41;return`<g><title>${i+1}体：${m.toFixed(2)}点</title><rect x="${x-3}" y="20" width="41" height="180" fill="transparent"/><path d="M${x} 190v${-(h-4)}q0-4 4-4h27q4 0 4 4v${h-4}z" fill="var(${i===1?'--hot':'--mute'})"/><text x="${x+17.5}" y="${182-h}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${m.toFixed(1)}</text><text x="${x+17.5}" y="210" text-anchor="middle" font-size="14" fill="var(--ink)">${i+1}${i===0||i===9?'体':''}</text></g>`}).join('')+'<path d="M4 190h412" stroke="var(--ink)" stroke-width="1.5"/>';
 
-const R=[['BB-8 の制作（StarWars.com 2015）','https://www.starwars.com/news/droid-dreams-how-neal-scanlan-and-the-star-wars-the-force-awakens-team-brought-bb-8-to-life'],['BB-8 の頭の傾き、「動物のように」（Popular Science 2015）','https://www.popsci.com/qa-how-to-create-robot-icon/'],['BB-8 の操演者 Herring（StarWars.com 2018）','https://www.starwars.com/news/bb-8-and-porg-puppeteer-brian-herring-on-his-journey-to-the-last-jedi'],['D-O の由来（SYFY WIRE 2020）','https://www.syfy.com/syfy-wire/star-wars-the-rise-of-skywalker-art-book-d-o'],['WALL·E と Luxo（SlashFilm 2008）','https://www.slashfilm.com/interview-andrew-stanton/'],['WALL·E の双眼鏡（Hollywood Reporter）','https://www.hollywoodreporter.com/news/wall-e-director-andrew-stanton-film-was-inspired-by-amazon-apple-1279519'],['LOVOT 根津孝太氏・前編（MONOist 2019）','https://monoist.itmedia.co.jp/mn/articles/1905/09/news001.html'],['LOVOT 根津孝太氏・後編（MONOist 2019）','https://monoist.itmedia.co.jp/mn/articles/1905/15/news006.html'],['BDX：Grandia ほか 2025','https://arxiv.org/abs/2501.05204'],['Olaf：Disney 2025','https://arxiv.org/abs/2512.16705'],['ELEGNT 2025','https://arxiv.org/abs/2501.12493'],['車の顔と赤ちゃんの特徴：Miesler ほか 2011','https://ijdesign.org/index.php/IJDesign/article/view/1023'],['考えるそぶり：Takayama ほか 2011','https://www.wendyju.com/publications/151r-takayama.pdf'],['動きのかわいさ：菅野ほか 2015','https://www.jstage.jst.go.jp/article/jjske/14/2/14_315/_article'],['丸さと色：Berque・大倉ほか（先行研究の紹介部分）','https://par.nsf.gov/servlets/purl/10557499'],['人型の頭の大きさ：Guidi ほか 2024','https://usiena-air.unisi.it/retrieve/055f3ba4-6dd5-4fa8-8461-a1337de56484/ecce2024-15.pdf'],['157種のロボットの顔（IEEE Spectrum）','https://spectrum.ieee.org/what-people-see-in-157-robot-faces'],['ひとみのない目：Cozmo（Fortune 2016）','https://fortune.com/2016/06/27/anki-pixar-dreamworks-robot-games/'],['Cozmo の目と性格（TechRadar）','https://www.techradar.com/news/how-to-make-a-robot-with-a-real-personality'],['R2-D2 の声：Ben Burtt（StarWars.com）','https://www.starwars.com/news/5-iconic-star-wars-sound-effects-and-how-they-were-made-starwars-com'],['R2-D2 の声の作り方（Tufts 大学）','https://sites.tufts.edu/starwarssound/sound-people-or-worse/'],['電子音と感情：Read・Belpaeme 2012（IEEE Spectrum）','https://spectrum.ieee.org/beep-boop-teaching-robots-to-communicate-like-r2d2'],['ロボットアームの音：Zhang ほか 2021','https://arxiv.org/abs/2104.02191'],['D-O はよちよち歩きの子ども：Scanlan（Cheat Sheet 2019）','https://www.cheatsheet.com/news/star-wars-the-rise-of-skywalker-daisy-ridley-believes-new-toddler-droid-d-o-brings-fierce-competition-to-baby-yoda.html/'],['2体のかわいさ：塩見・林・入戸野 2023','https://doi.org/10.1371/journal.pone.0290433'],['弱いロボット：岡田美智男（ASCII.jp）','https://ascii.jp/elem/000/001/900/1900968/'],['弱いロボット：岡田美智男（東洋経済オンライン）','https://toyokeizai.net/articles/-/671355'],['まちがえるロボット：Mirnig ほか 2017','https://doi.org/10.3389/frobt.2017.00021'],['多くのロボットの写真のかわいさ：Perugia ほか 2026（要旨のみ）','https://doi.org/10.1145/3757279.3785591'],['「かわいい」感情：入戸野 2026','https://www.ccb.osaka-u.ac.jp/wpccb_handle/wp-content/uploads/2026/03/NittonoHiroshi2026JP.pdf']];
+const R=[['BB-8 の制作（StarWars.com 2015）','https://www.starwars.com/news/droid-dreams-how-neal-scanlan-and-the-star-wars-the-force-awakens-team-brought-bb-8-to-life'],['BB-8 の頭の傾き、「動物のように」（Popular Science 2015）','https://www.popsci.com/qa-how-to-create-robot-icon/'],['BB-8 の操演者 Herring（StarWars.com 2018）','https://www.starwars.com/news/bb-8-and-porg-puppeteer-brian-herring-on-his-journey-to-the-last-jedi'],['D-O の由来（SYFY WIRE 2020）','https://www.syfy.com/syfy-wire/star-wars-the-rise-of-skywalker-art-book-d-o'],['WALL·E と Luxo（SlashFilm 2008）','https://www.slashfilm.com/interview-andrew-stanton/'],['WALL·E の双眼鏡（Hollywood Reporter）','https://www.hollywoodreporter.com/news/wall-e-director-andrew-stanton-film-was-inspired-by-amazon-apple-1279519'],['LOVOT 根津孝太氏・前編（MONOist 2019）','https://monoist.itmedia.co.jp/mn/articles/1905/09/news001.html'],['LOVOT 根津孝太氏・後編（MONOist 2019）','https://monoist.itmedia.co.jp/mn/articles/1905/15/news006.html'],['BDX：Grandia ほか 2025','https://arxiv.org/abs/2501.05204'],['Olaf：Disney 2025','https://arxiv.org/abs/2512.16705'],['ELEGNT 2025','https://arxiv.org/abs/2501.12493'],['車の顔と赤ちゃんの特徴：Miesler ほか 2011','https://ijdesign.org/index.php/IJDesign/article/view/1023'],['考えるそぶり：Takayama ほか 2011','https://www.wendyju.com/publications/151r-takayama.pdf'],['動きのかわいさ：菅野ほか 2015','https://www.jstage.jst.go.jp/article/jjske/14/2/14_315/_article'],['丸さと色：Berque・大倉ほか（先行研究の紹介部分）','https://par.nsf.gov/servlets/purl/10557499'],['人型の頭の大きさ：Guidi ほか 2024','https://usiena-air.unisi.it/retrieve/055f3ba4-6dd5-4fa8-8461-a1337de56484/ecce2024-15.pdf'],['157種のロボットの顔（IEEE Spectrum）','https://spectrum.ieee.org/what-people-see-in-157-robot-faces'],['ひとみのない目：Cozmo（Fortune 2016）','https://fortune.com/2016/06/27/anki-pixar-dreamworks-robot-games/'],['Cozmo の目と性格（TechRadar）','https://www.techradar.com/news/how-to-make-a-robot-with-a-real-personality'],['R2-D2 の声：Ben Burtt（StarWars.com）','https://www.starwars.com/news/5-iconic-star-wars-sound-effects-and-how-they-were-made-starwars-com'],['R2-D2 の声の作り方（Tufts 大学）','https://sites.tufts.edu/starwarssound/sound-people-or-worse/'],['電子音と感情：Read・Belpaeme 2012（IEEE Spectrum）','https://spectrum.ieee.org/beep-boop-teaching-robots-to-communicate-like-r2d2'],['ロボットアームの音：Zhang ほか 2021','https://arxiv.org/abs/2104.02191'],['D-O はよちよち歩きの子ども：Scanlan（Cheat Sheet 2019）','https://www.cheatsheet.com/news/star-wars-the-rise-of-skywalker-daisy-ridley-believes-new-toddler-droid-d-o-brings-fierce-competition-to-baby-yoda.html/'],['2体のかわいさ：塩見・林・入戸野 2023','https://doi.org/10.1371/journal.pone.0290433'],['弱いロボット：岡田美智男（ASCII.jp）','https://ascii.jp/elem/000/001/900/1900968/'],['弱いロボット：岡田美智男（東洋経済オンライン）','https://toyokeizai.net/articles/-/671355'],['目の数と見え方：Onnasch ほか 2022','https://doi.org/10.3389/frobt.2022.848295'],['ロボットの顔の調査：Kalegina ほか 2018','https://hcrlab.cs.washington.edu/assets/pdfs/2018/kalegina2018hri.pdf'],['まちがえるロボット：Mirnig ほか 2017','https://doi.org/10.3389/frobt.2017.00021'],['多くのロボットの写真のかわいさ：Perugia ほか 2026（要旨のみ）','https://doi.org/10.1145/3757279.3785591'],['「かわいい」感情：入戸野 2026','https://www.ccb.osaka-u.ac.jp/wpccb_handle/wp-content/uploads/2026/03/NittonoHiroshi2026JP.pdf']];
 $('refs').innerHTML=R.map(r=>`<li><a href="${r[1]}">${r[0]}</a></li>`).join('');
 }</script></body></html>
