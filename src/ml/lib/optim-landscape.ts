@@ -3,7 +3,7 @@
 //
 // 4種類の地形を用意する:
 //   convex     … 素直なお椀（凸関数）。どこから始めても最小点へ収束する
-//   valley     … 細長い谷（Rosenbrock風）。SGD はジグザグして遅い、Adam は速い
+//   valley     … 細長い谷（Rosenbrock風）。谷に沿った傾きがゆるく、SGD は進みにくい
 //   saddle     … 鞍点（saddle point）。勾配が小さくなり一度は止まりかけるが最小ではない
 //   multimodal … 多峰性（局所最小がたくさん）。GD は近くの谷にはまる
 //
@@ -64,11 +64,11 @@ const convex: Landscape = {
   minimum: [0, 0],
 };
 
-/** 細長い谷（Rosenbrock 風）。谷底が湾曲した溝で、素朴なSGDはジグザグして進みにくい。 */
+/** 細長い谷（Rosenbrock 風）。谷底が湾曲した溝で、素朴なSGDは進みにくい。 */
 const valley: Landscape = {
   kind: "valley",
   name: "細長い谷",
-  description: "湾曲した溝。SGDはジグザグ、Momentum/Adamは速く進みます。",
+  description: "湾曲した溝です。谷に沿った方向の傾きがゆるく、なかなか進みません。",
   loss: (x, y) => {
     const a = 1 - x;
     const b = y - x * x;
