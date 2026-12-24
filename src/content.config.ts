@@ -23,6 +23,8 @@ export const collections = {
       order: z.number(),
       minutes: z.number(),
       updated: z.string(),
+      /** 本文の前に出す全体像。細部の用語を使わず、それぞれ1〜2文で書く */
+      overview: z.object({ /** 作品の前で何が起きるか */ scene: z.string(), /** 何に困っていたか */ problem: z.string(), /** 中心の工夫 */ idea: z.string() }),
       /** 本文で読む特許の番号。先頭が主役 */
       patents: z.array(z.string().regex(/^\d{7}$/)).min(1),
       draft: z.boolean().default(false),

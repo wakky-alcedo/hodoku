@@ -1,9 +1,12 @@
 /** 請求項を要素に分けて読むための型と計算。DOM にも特定の特許にも依存しない */
 export interface Part { id: string; /** 公報の原文 */ text: string; /** 短い言いかえ */ plain: string }
 export interface Claim { n: number; subject: string; parts: Part[] }
+/** 特許と結びつく作品。公報が作品や公開した場所を挙げていれば gazette、作品の説明と仕組みが合うだけなら guess */
+export interface Work { title: string; url: string; basis: 'gazette' | 'guess'; note: string }
 export interface Patent {
   number: string; name: string; /** 公報の発行日 */ issued: string; url: string;
   /** 原文を読んだ日 */ checked: string; claims: Claim[];
+  /** 関連する作品。見つからなければ空の配列 */ works: Work[];
 }
 /** くらべる品物。lacks に、欠けている要素の記号と理由を書く */
 export interface Case { name: string; desc: string; lacks: Record<string, string> }

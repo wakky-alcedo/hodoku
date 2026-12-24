@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import 'katex/dist/katex.min.css';
 import Base from '../../layouts/Base.astro';
+import PatentOverview from '../../components/PatentOverview.astro';
 import { getPatent } from '../../patents/index.ts';
 export async function getStaticPaths() {
   const all = await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -19,12 +20,9 @@ const day = (s: string) => { const [y, m, dd] = s.split('-').map(Number); return
       <h1>{d.title}</h1>
       <p class="lead">{d.lead}</p>
       <p class="meta">さわりながら約{d.minutes}分 ・ {d.updated} 更新</p>
-      <details>
-        <summary>この解説の流れ</summary>
-        <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-      </details>
     </header>
     <noscript><p class="ns">図を動かすには JavaScript を有効にしてください。文章だけでも読めるように書いています。</p></noscript>
+    <PatentOverview {...d.overview} patents={list} steps={headings.filter((h) => h.depth === 2)} />
     <div class="prose">
       <Content />
       <section class="src">
@@ -36,12 +34,10 @@ const day = (s: string) => { const [y, m, dd] = s.split('-').map(Number); return
   </article>
 </Base>
 <style>
-  .head { max-width: var(--prose); margin: clamp(2.5rem, 7vw, 5rem) auto 3rem; }
+  .head { max-width: var(--prose); margin: clamp(2.5rem, 7vw, 5rem) auto 2rem; }
   h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.3; margin: .5rem 0 0; }
   .lead { font-size: 1.1875rem; margin-block: 1.5rem 1rem; }
   .meta { color: var(--sub); font-size: .875rem; }
-  summary { cursor: pointer; color: var(--ai-text); }
-  ol { padding-left: 1.6em; }
   .ns { max-width: var(--prose); margin: 1rem auto; color: var(--akane-text); }
   .src { font-size: .9375rem; }
   .src h2 { font-size: 1.25rem; margin-block: 5rem 1rem; }

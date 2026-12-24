@@ -24,8 +24,8 @@ npm run build    # dist/ に出力
 
 ## 特許の解説を1本足す
 
-1. `src/patents/data/<特許番号>.ts` に、名称、発行日、請求項の要素を書く。`text` は公報の原文どおり、`plain` は自分の言いかえ。登録の作業は要らない（`src/patents/index.ts` が自動で集める）
-2. `src/content/patents/<slug>.mdx` を書く。frontmatter の `patents: ['1234567']` に番号を並べると、出典と注意書きがページの末尾に出る
+1. `src/patents/data/<特許番号>.ts` に、名称、発行日、請求項の要素を書く。`text` は公報の原文どおり、`plain` は自分の言いかえ。`works` には関連する作品を書き、公報に手がかりがあれば `gazette`、仕組みや会場からの推定なら `guess` とする。登録の作業は要らない（`src/patents/index.ts` が自動で集める）
+2. `src/content/patents/<slug>.mdx` を書く。frontmatter の `patents: ['1234567']` に番号を並べると、出典と注意書きがページの末尾に出る。`overview`（作品の前で起きること、困りごと、工夫）は必須で、作品の一覧と読む順番と一緒に本文の前に出る。本文は、この全体像を読んだ人に向けて細部から始めてよい
 3. 請求項を読む図は `<ClaimReader patent="1234567" cases={[...]} />`。品物ごとに、欠けている要素の記号と理由を `lacks` に書く。作れるものの案は `<Idea>` に書く
 4. 原理の図は、ふつうの解説と同じく `src/lib/` と `src/widgets/` に作る
 

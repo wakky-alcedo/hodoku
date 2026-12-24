@@ -33,6 +33,7 @@ test('要素が1つでも欠ければ、文言どおりには当てはまらな�
 test('特許データの形がそろい、記事が使う特許はすべて登録されている', () => {
   for (const [n, p] of patents as Map<string, Patent>) {
     assert.match(n, /^\d{7}$/); assert.ok(p.url.includes(n)); assert.match(p.issued, /^\d{4}-\d\d-\d\d$/); assert.match(p.checked, /^\d{4}-\d\d-\d\d$/);
+    for (const w of p.works) assert.match(w.url, /^https:\/\/www\.teamlab\.art\/jp\/w\/[^/]+\/$/);
     for (const c of p.claims) assert.equal(new Set(c.parts.map((x) => x.id)).size, c.parts.length);
   }
   for (const f of readdirSync('src/content/patents')) {

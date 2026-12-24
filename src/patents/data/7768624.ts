@@ -2,6 +2,9 @@ import type { Patent } from '../../lib/claim.ts';
 export default {
   number: '7768624', name: '水滴演出システム及び水滴演出方法', issued: '2025-11-12', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7768624B1/ja',
+  works: [
+    { title: 'はかない結晶の雨', url: 'https://www.teamlab.art/jp/w/ephemeral-crystallizedrain/', basis: 'guess', note: '降る雨が、宙に浮かぶ光の粒に見える作品です。公報が発明を公開した場所として挙げる会場で展示されていますが、作品名は公報にありません。' },
+  ],
   claims: [{
     n: 1, subject: '水滴演出システム',
     parts: [
