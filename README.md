@@ -17,7 +17,7 @@ npm run build    # dist/ に出力
 
 1. 計算があれば `src/lib/` に書き、`tests/` で解析解とくらべる
 2. 図を `src/widgets/<名前>.ts` に作る（カスタム要素 `hd-<名前>`。`base.ts` の `Widget` を継承）
-3. `src/content/articles/<slug>.mdx` を書く。`<Widget name="<名前>" />` で図が入り、そのページだけで読み込まれる
+3. `src/content/articles/<slug>.mdx` を書く。frontmatter の `reader`（想定読者と前提）は必須で、冒頭に出る。`<Widget name="<名前>" />` で図が入り、そのページだけで読み込まれる
 4. 書きかけは frontmatter に `draft: true`（本番ビルドから外れる）
 
 書く順番と点検の観点は、記事「わかりやすい解説とは何か」の「1本の記事を組み立てる」と「このサイトの約束」。調べた記録は `research/explanation/` にある。

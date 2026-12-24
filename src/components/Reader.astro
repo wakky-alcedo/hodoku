@@ -1,0 +1,9 @@
+---
+/** 冒頭に出す想定読者。だれに向けて書いたかと、何を知っていれば読めるか */
+---
+<p class="reader"><b>想定読者</b><span><slot /></span></p>
+<style>
+  .reader { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin-block: 1.5rem 1rem; padding-block: .8rem; border-block: 1px solid var(--line); font-size: .9375rem; line-height: 1.8; }
+  .reader b { color: var(--sub); }
+  @media (max-width: 620px) { .reader { grid-template-columns: 1fr; } }
+</style>

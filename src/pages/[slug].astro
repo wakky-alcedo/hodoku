@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import 'katex/dist/katex.min.css';
 import Base from '../layouts/Base.astro';
+import Reader from '../components/Reader.astro';
 export async function getStaticPaths() {
   const all = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
   return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -15,6 +16,7 @@ const toc = headings.filter((h) => h.depth === 2);
     <header class="head">
       <h1>{entry.data.title}</h1>
       <p class="lead">{entry.data.lead}</p>
+      <Reader>{entry.data.reader}</Reader>
       <p class="meta">さわりながら約{entry.data.minutes}分 ・ {entry.data.updated} 更新</p>
       <details>
         <summary>この解説の流れ</summary>

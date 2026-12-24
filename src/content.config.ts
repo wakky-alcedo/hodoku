@@ -35,6 +35,8 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       lead: z.string(),
+      /** 想定読者と、必要な前提。冒頭に出す */
+      reader: z.string(),
       question: z.string(),
       order: z.number(),
       minutes: z.number(),
