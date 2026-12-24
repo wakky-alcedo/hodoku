@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機械っぽいのにかわいい</title>
+<meta name="claude:search" content="BB-8やD-Oのような、機械らしいのにかわいいロボットの条件を、デザインと動きに分けてまとめた解説ページ。同じロボットの動きの工夫を1つずつ付け外しして比べたり、頭や目の大きさを変えたりできる。オレンジ地に白いロボットの図が大きく出る。電子音の抑揚を聞きくらべたり、2体の関係で評価がどう変わるかも見られる。出典と、どこまで言えるかも載せている。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#17181a,#f3f1ee);--soft:light-dark(#eeeeec,#26282b);--mute:light-dark(#5a5d61,#b3b4b6);--line:light-dark(#cfd0d0,#44474b);--hot:light-dark(#c9480b,#ff9458);--shell:#fff;--steel:#3a3e44;--or:#f47a35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:800;line-height:1.3;margin:0;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.12}
+h2{font-size:clamp(25px,3.4vw,36px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:4px}
+p{margin:0 0 12px;max-width:42em}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.hero{background:var(--or);color:#17181a}
+.hero p{font-size:17px}
+.soft{background:var(--soft)}
+svg{display:block;width:100%;height:auto}#stage{overflow:visible}#pair{border-radius:14px}
+button,.chip{font:700 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+[aria-pressed=true]{background:#17181a;color:#fff;border-color:#17181a}
+.band:not(.hero) [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #1a7fd6;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px clamp(24px,4vw,56px);align-items:start}
+.kin{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:26px 18px;margin-top:20px}
+.kin svg{background:var(--or);border-radius:14px;margin-bottom:10px}
+.kin p{font-size:15px;line-height:1.7;margin-bottom:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 48px;margin-top:28px}
+.rules p{margin-bottom:4px}
+.src{font-size:14px;line-height:1.65;color:var(--mute)}
+.src b{color:var(--hot)}
+label{display:grid;grid-template-columns:8em 1fr;gap:12px;align-items:center;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--hot);height:32px}
+.poses{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:18px 0 32px}
+.poses figure{margin:0}.poses svg{background:var(--or);border-radius:14px}
+figcaption{font-size:15px;line-height:1.6;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:4px 14px;align-items:center;margin:8px 0;font-size:15px;line-height:1.5}
+.bar div{display:flex;align-items:center;gap:8px;font-weight:700}
+.bar i{display:block;height:22px;border-radius:0 6px 6px 0;background:var(--hot);min-width:3px}
+.bar.off i{background:var(--mute)}
+a{color:var(--hot);text-underline-offset:3px}.hero a{color:inherit}
+ol,ul{padding-left:1.4em;margin:0 0 12px}li{margin-bottom:8px;max-width:44em}
+.refs li{font-size:14px;line-height:1.6;margin-bottom:5px;overflow-wrap:anywhere}
+@media(max-width:560px){.bar{grid-template-columns:1fr}label{grid-template-columns:7em 1fr}}
+</style></head><body>
+
+<header class="band hero"><div class="in">
+<h1>機械っぽいのに、かわいい</h1>
+<p style="margin-top:14px"><b>形は機械のまま、ふるまいの手本を動物や子どもに取る。</b>BB-8 と D-O の作り手の話をたどると、ここに行き着きます。下の2輪ロボットは、どのボタンを押しても形は変わりません。変わるのは動き方だけです。</p>
+<svg id="stage" viewBox="0 0 1000 360" role="img" aria-label="2輪ロボットが、現れたボールに気づいて近づくところ"></svg>
+<div class="row"><button id="none">全部はずす</button><button id="all">全部つける</button><button id="play">止める</button></div>
+<div class="row" id="chips"></div>
+<p id="say" aria-live="polite" style="min-height:3.6em"></p>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>5体の骨組みをくらべる</h2>
+<p>どれも、丸・箱・円すいのような単純な形の組み合わせです。ただし、かわいさへの近づき方は2通りあります。BB-8、D-O、WALL·E、BDX は機械らしさを見せます。LOVOT は、ロボットらしさを感じさせないように作られました。</p>
+<div class="kin" id="kin"></div>
+<p style="margin-top:24px">「機械っぽいけどかわいい」は、上の4体のほうです。LOVOT からは、形の整え方と「足さない」判断を借りられます。</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>デザイン：顔を描かず、部品を顔に見せる</h2>
+<div class="two">
+<svg id="face" viewBox="0 0 420 400" role="img" aria-label="正面から見たロボット。つまみで形が変わる"></svg>
+<div>
+<p>つまみを動かして、どこで機械に見え、どこでかわいく見え、どこで「キャラクターの顔」になるかを探してください。点数は出しません。自分の感じ方で決める図です。</p>
+<div class="row" id="pre"></div>
+<label for="s-head">頭の大きさ<input id="s-head" type="range" min="0" max="100"></label>
+<label for="s-eye">目の大きさ<input id="s-eye" type="range" min="0" max="100"></label>
+<label for="s-low">目の低さ<input id="s-low" type="range" min="0" max="100"></label>
+<label for="s-round">角の丸さ<input id="s-round" type="range" min="0" max="100"></label>
+<div class="row"><button id="mouth" aria-pressed="false">口とまゆを足す</button></div>
+</div></div>
+<div class="rules">
+<div><h3>目は、仕事をする部品でつくる</h3><p>WALL·E の目は双眼鏡です。監督の Stanton は、野球場で借りた双眼鏡を曲げて遊び、うれしい顔や悲しい顔に見えることに気づきました。レンズやランプなら、機械のままで目になります。</p><p class="src"><b>作り手の証言</b>　Stanton（Hollywood Reporter、SlashFilm）</p></div>
+<div><h3>形に、仕事の理由を残す</h3><p>Stanton は電気スタンドの Luxo を手本に挙げ、「仕事のためだけに作られた形なのに、性格を感じて役を与えたくなる」と話しています。飾りの耳より、役目のあるアンテナのほうがこの系統に合います。</p><p class="src"><b>作り手の証言</b>　後半のアンテナの話は、そこからの推測</p></div>
+<div><h3>目を大きく、ほかを小さく</h3><p>車の正面写真でヘッドライトを20%大きく、真ん中のグリルを20%小さくし、空気の取り入れ口を狭く厚くすると、かわいさの評価が3.49から3.75に上がりました。赤ちゃんの顔の特徴は、機械にも効きます。</p><p class="src"><b>実験</b>　Miesler ほか 2011、車を見た28人。差は小さく、写真での評価</p></div>
+<div><h3>小さくするより、頭を大きく</h3><p>人型ロボットを170cmから120cmに縮めただけでは、見た目の年齢ははっきりとは下がりませんでした。頭を30%大きくすると、14.6歳まで下がりました。</p><p class="src"><b>実験</b>　Guidi ほか 2024、VR、97人。測ったのは幼さで、かわいさではない</p></div>
+<div><h3>丸く、線を減らす</h3><p>LOVOT の根津孝太氏は、デザイナーの仕事を「線を減らすこと」と言います。ただし、柔らかすぎると締まらず、幾何学的すぎると冷たい。その間を狙ったそうです。日米の学生の評価でも、角ばった形より丸い形がかわいいとされました。</p><p class="src"><b>証言と実験</b>　MONOist 2019、Berque・大倉ほか（後の論文での紹介を確認）</p></div>
+<div><h3>口は、つけないほうが広く使える</h3><p>LOVOT では口にセンサーを入れる案もありました。やめたのは、口をつけると表情が固定され、感情移入できなくなるからです。BB-8 にも口はなく、作り手は「目もない。あるのは頭だけ」と話しています。</p><p class="src"><b>反対の結果もある</b>　画面に顔を映すロボットでは、口のない顔は親しみにくいと評価された（ワシントン大学、157種の顔の調査）。画面に顔を描くなら、この項目は当てはまらない</p></div>
+<div><h3>画面の目なら、ひとみより形の変化</h3><p>手のひら大のロボット Cozmo の目は、ひとみのない青い光が2つです。うれしいと細くつぶれるように、形そのもので気分を見せます。映画会社から移ったデザイナーの最初の仕事も、この目でした。</p><p class="src"><b>作り手の証言と記事</b>　Gaztelumendi（TechRadar）、Fortune 2016</p></div>
+<div><h3>いつも、その子らしく</h3><p>同じデザイナーは、性格づくりで一番大事なのは一貫していることだと言います。うれしくても悲しくても、いつもその子らしくふるまう。だから人は「知っている相手」だと感じる、という考えです。</p><p class="src"><b>作り手の証言</b>　Gaztelumendi（TechRadar）</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>動き：頭の向きと「間」で気持ちを見せる</h2>
+<p>BB-8 を作った Josh Lee は、発泡材の小さな人形を半日で作り、手に取ったとたんに「とても表情がある」と感じました。首を伸ばすような仕掛けは要らず、頭の傾きと球の転がりで足りたのです。次の読み取り方も Lee の説明です。</p>
+<div class="poses" id="poses"></div>
+<div class="two">
+<div><h3>形がかわいくなくても、動きはかわいくなる</h3>
+<p>白いカバーをかけたルンバ型ロボットを20人に見せた実験です。写真だけでは、8割が「かわいくない」側でした。ところが、うずまきに動く映像は、見た人の8割がかわいいと答えました。</p>
+<p class="src"><b>実験</b>　菅野・宮治・富山 2015。20人中17人が男性で、小さな実験</p></div>
+<div id="bars" role="img" aria-label="かわいいと答えた割合。写真だけは20パーセント、うずまき毎秒30センチは80パーセント、ぶつかって下がり向きを変える動き毎秒50センチは75パーセント、うずまき毎秒10センチは70パーセント、急な変化のない速い動きは0パーセント"></div>
+</div>
+<div class="rules">
+<div><h3>目が先、体はあと</h3><p>BDX の操縦装置は、視線と体の姿勢を別々に動かせます。大きく横を向くと、体が頭のあとからついていきます。アンテナや目の光は0.1秒、体は0.35秒かけて切り替わり、顔のほうが先に変わります。</p><p class="src"><b>設計の記録</b>　Grandia ほか（Disney）2025</p></div>
+<div><h3>始める前に、考えるそぶり</h3><p>動く前に「これからやるぞ」というしぐさを見せると、ロボットの魅力は4.27から4.83に、近づきやすさは4.54から5.05に上がりました（7点満点）。</p><p class="src"><b>実験</b>　Takayama ほか 2011、273人。アニメの動画での評価</p></div>
+<div><h3>まっすぐより、弧を描く</h3><p>上の実験では、曲線の動きのほうが直線よりかわいいとされる傾向がありました。速さは毎秒30cm、次に10cmがよく、50cmは下がりました。</p><p class="src"><b>実験</b>　菅野ほか 2015。急な加減速の効果は、人や動きによってばらばらだった</p></div>
+<div><h3>結果に反応する</h3><p>できたら喜び、できなければがっかりする。これは「かしこそう」の評価を上げましたが、魅力ははっきりとは上がりませんでした。かわいさのためというより、心があるように見せるための工夫です。</p><p class="src"><b>実験</b>　Takayama ほか 2011</p></div>
+<div><h3>止まっても、少しだけ生きている</h3><p>BDX は、指示がないときも、まばたきとアンテナの小さな動きを続けます。一方、電気スタンド型ロボットの実験では、理由のない動きをずっと続けるのは嫌だという人がいました。小さく、ときどきで十分です。</p><p class="src"><b>設計の記録と参加者の意見</b>　Disney 2025、ELEGNT 2025</p></div>
+<div><h3>機械の音は消さず、選ぶ</h3><p>BDX は、関節の速さに合わせて作りものの歯車の音を鳴らせます。反対に、同じ Disney の Olaf では、足音やがたつきが「生きている感じ」を壊すとして減らしました。聞かせる音と消す音を分けています。</p><p class="src"><b>設計の記録</b>　Disney 2025（BDX、Olaf）</p></div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>音：電子音に、抑揚をつける</h2>
+<div class="two"><div>
+<svg id="wave" viewBox="0 0 420 230" role="img" aria-label="音の高さの変わり方"></svg>
+<div class="row" id="emo"></div>
+<div class="row"><button id="bend" aria-pressed="true">抑揚をつける</button></div>
+<p id="hear" aria-live="polite" style="min-height:3.6em">ボタンを押すと音が出ます。抑揚をはずすと、長さと間はそのままで、高さだけが一定になります。</p>
+</div><div>
+<p>R2-D2 の声は、最初はシンセサイザーだけで作られました。けれども音響の Ben Burtt は、それでは感情が出ないと感じます。たどり着いたのは、<b>電子音と、自分の声でつけたおかしな抑揚を半分ずつ混ぜる</b>方法でした。言葉を音に置きかえるのもやめ、「うれしい」「こわい」といった感情だけを、赤ちゃんの声のように出しています。</p>
+<p>ここでも、材料は機械、手本は子どもです。ボタンで鳴る音はこのページで合成したもので、R2-D2 の声ではありません。</p>
+<p class="src"><b>作り手の証言</b>　StarWars.com の記事、Tufts 大学の授業の記事</p>
+</div></div>
+<div class="rules">
+<div><h3>伝わるのは、大きな気持ちだけ</h3><p>6〜8歳の子どもに電子音を聞かせると、うれしい、悲しい、怒っている、こわい、驚いた、疲れた、のどれかにはっきり分けて受け取りました。細かい気持ちは、ほとんど読み取られません。</p><p class="src"><b>実験</b>　Read・Belpaeme 2012（IEEE Spectrum での紹介を確認）。数十人の子ども</p></div>
+<div><h3>機械の音は、静かで高めに</h3><p>ロボットアームの動作音だけを高くすると、より温かく、うれしそうで、不快でないと評価されました。感想には「かわいい」「WALL·E のよう」という声もあります。音を小さくすると、不快さが減りました。</p><p class="src"><b>実験</b>　Zhang ほか 2021、4つの調査で各89〜100人。差は小さく、かわいさの点数は測っていない</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>D-O がかわいいのは、弱さとつながりが見えるから</h2>
+<div class="two"><div>
+<p>D-O の頭は円すいで、丸い赤ちゃん顔ではありません。設定画集の著者も、R2-D2 や BB-8 より人の顔から遠いと話しています。形だけなら不利なはずです。</p>
+<p>補っているのは、動きと物語だと考えられます。制作を率いた Neal Scanlan は、D-O をよちよち歩きの子どもにたとえました。<b>1輪なので釣り合いが難しく、幼い子のようにふらつく。自信もなく、何をすればいいのかよく分かっていない。</b>機械としての弱点が、そのまま性格になっています。</p>
+<p>もう1つは、つながりです。電池が切れていた D-O は、充電してくれた BB-8 を慕い、アヒルのひなのようについて回って、まねをします。Scanlan が一番好きなのも、この2体の関係だそうです。なでられるのを怖がるところは、脚本家が保護施設から引き取った犬がもとです。</p></div><div>
+<p>心理学者の入戸野宏氏は、「かわいい」を物の性質ではなく、<b>見ていたい、近づきたいと感じる気持ち</b>として研究しています。そう考えると、だれかを慕ってついていく動きは、それ自体がかわいさになりえます。</p>
+<p class="src"><b>出典</b>　Disney の会員誌での Scanlan の話（Cheat Sheet の引用を確認）、SYFY WIRE 2020（画集の紹介記事）、入戸野 2026。形の不利を動きが補うという見方は、ここでの推測</p></div></div>
+<h3 style="margin-top:36px">2体のつながりは、実験でも効いた</h3>
+<div class="two" style="margin-top:12px"><div>
+<svg id="pair" viewBox="0 0 420 230" role="img" aria-label="ロボットの並び方"></svg>
+<div class="row" id="pairs"></div>
+<p id="pairsay" aria-live="polite" style="min-height:3.6em"></p>
+</div><div>
+<p style="margin-bottom:6px"><b>体数とかわいさの評価</b>（0〜10点、つながりを見せる動画）</p>
+<svg id="count" viewBox="0 38 420 180" role="img" aria-label="かわいさの平均点。1体6.67、2体7.23、3体6.94、4体6.57、5体6.42、6体6.16、7体6.03、8体5.82、9体5.74、10体5.35"></svg>
+<p>一番高いのは2体です。1体より高く、6体以上になると2体より下がります。2体から5体のあいだには、はっきりした差はありません。</p>
+<p class="src"><b>実験</b>　塩見・林・入戸野 2023。小型の人型ロボット Sota の写真（162人）と動画（179人、152人）。図のロボットは説明用で、実験で見せたものではない</p>
+</div></div>
+<div class="rules">
+<div><h3>できないことを、隠さない</h3><p>岡田美智男氏の「ゴミ箱ロボット」は、ごみを見つけても拾えません。よたよた近づき、体を震わせて知らせ、入れてもらうと少しおじぎをします。すると子どもたちが集まり、ごみを拾ってくれます。</p><p class="src"><b>作り手の証言</b>　ASCII.jp、東洋経済オンライン</p></div>
+<div><h3>少しの失敗は、好かれることもある</h3><p>ブロックの組み立てを頼むロボットが、途中で何度かまちがえる。そのほうが、完璧なロボットより好かれました。かしこさの評価に、はっきりした差はありません。ただし、別の研究では、まちがえると信頼は下がっています。</p><p class="src"><b>実験</b>　Mirnig ほか 2017、45人、人型の NAO。測ったのは好感で、かわいさではない。安全に関わる失敗は別の話</p></div>
+</div>
+
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>後ろをついてくる2輪ロボットに当てはめると</h2>
+<p>人の後ろをついてきて、2本の脚の先の車輪で立つ。そんなロボットを考えます。条件は D-O によく似ています。次の順で試すのがおすすめです。秒数や角度は出発点で、根拠のある最適値ではありません。</p>
+<ol>
+<li><b>目が先、体はあと。</b>人が動いたら、まず頭だけを向け、0.3秒ほどおいて走り出す。首の縦と横の2軸が要ります。</li>
+<li><b>走り出す前に、少しかがむ。</b>脚の伸び縮みで作れます。段差の前のかがみと同じ動きなので、跳ぶ準備にも見えます。</li>
+<li><b>大きなレンズを1つ、頭の低めに置く。</b>追従用のカメラをそのまま目に見せれば、形に仕事の理由が残ります。口とまゆは描きません。</li>
+<li><b>近くでは毎秒30cmほどで、弧を描いて寄る。</b>人についていくときは、もっと速くてかまいません。</li>
+<li><b>止まったときのゆれを、1回だけ残す。</b>倒立の制御で出るゆれを、全部は消さない案です。細かいふるえは生きている感じを壊すので消します。</li>
+<li><b>登れない段差では、見上げてから人を振り返る。</b>止まるだけだと故障に見えますが、振り返れば「手伝って」に見えるはずです。短い音を足すなら、終わりを上げます。</li>
+</ol>
+<p>先に確かめたいのは1番です。いちばん上の図で「目が先に動く」だけを付け外しして、差を感じるか試してください。</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>どこまで言えるか</h2>
+<ul>
+<li>BB-8 や D-O のような形を使い、何がかわいさを決めるかを直接くらべた実験は見つかりませんでした。このページは、作り手の話と、車・掃除機・人型・ロボットアームでの実験をつないだものです。</li>
+<li>反対向きの証拠もあります。多くのロボットの写真を156人が評価した2026年の研究では、幼く見えるほど、そして<b>顔の部品があるほど</b>、かわいいとされました。D-O のように顔のない形は、写真では不利かもしれません。この研究は要旨だけを確認しました。</li>
+<li>作り手の話は、うまくいった作品をあとから説明したものです。同じことをすれば必ずかわいくなる証拠ではありません。</li>
+<li>BB-8 の作り手は「ロボットに見えたら失敗。動物のように見せたい」と言います。機械らしさは形に残し、動きには残さない、という分担だと読めます。ここと、冒頭の「形は機械のまま」という結論は、証言をつないだこのページの解釈です。</li>
+</ul>
+<h3 style="margin-top:24px">出典</h3>
+<ul class="refs" id="refs"></ul>
+</div></section>
+
+<script>{
+const $=i=>document.getElementById(i),C=(x,a,b)=>Math.min(b,Math.max(a,x)),S=(t,a,b)=>{const s=C((t-a)/(b-a),0,1);return s*s*(3-2*s)},bump=(t,a,b,c,d)=>S(t,a,b)-S(t,c,d);
+const K='#17181a',W='#fff',G='#d9dadb',D='#3a3e44',L='#74d3ee';
+// 動きの図
+const M=[['gaze','目が先に動く','体より先に、頭だけがボールへ向きます。気づいたことが伝わります。'],['pause','一拍おく','走り出す前に少しかがみます。考えてから決めたように見えます。'],['ease','なめらかに走る','ゆっくり加速し、体を傾けて止まります。重さがあるように見えます。'],['settle','ゆり戻す','止まったあと、体と頭が少しゆれます。がんばって立っているように見えます。'],['react','喜ぶ','着いたあと、2回はずみます。行きたくて行ったように見えます。'],['breathe','息をする','止まっているあいだも、体がゆっくり上下し、ときどきまばたきします。']];
+const on=Object.fromEntries(M.map(m=>[m[0],true]));
+let A=250,B=750;const T=7.2;
+const fit=()=>{const n=$('stage').clientWidth<620;A=n?140:250;B=n?480:750;$('stage').setAttribute('viewBox',n?'0 60 620 300':'0 0 1000 360')};fit();
+const pose=(t,dir)=>{ // dir: 1なら左から右へ
+ const t0=.8,ms=t0+.6+(on.pause?.65:0),dur=2.1,ar=ms+dur,from=dir>0?A:B,to=dir>0?B-105*1:A+105*1,u=C((t-ms)/dur,0,1);
+ const start=dir>0?A+105:B-105;
+ const e=on.ease?u*u*(3-2*u):u, x=start+(to-start)*e;
+ const bd=-dir+2*dir*S(t,ms-.42,ms-.12), hd=on.gaze?-dir+2*dir*S(t,t0+.1,t0+.3):bd;
+ let pitch=0,h=0,hp=0,bl=1;
+ if(on.gaze)hp+=10*S(t,t0+.1,t0+.35)+18*S(t,ar-.9,ar);
+ if(on.pause){const q=bump(t,ms-.5,ms-.2,ms,ms+.3);h-=20*q;pitch-=5*q}
+ if(on.ease)pitch+=u>0&&u<1?13*Math.sin(2*Math.PI*u):0;
+ if(on.settle&&t>ar){const s=t-ar,k=Math.exp(-2.6*s);pitch+=-9*k*Math.sin(8*s);hp+=11*k*Math.sin(8*s-.9)*S(s,0,.15)}
+ if(on.react){const s=t-ar-.75;if(s>0&&s<1.1){const j=Math.abs(Math.sin(Math.PI*s/.55));h+=24*j;hp-=16*j}}
+ hp*=1-S(t,T-.55,T-.05);
+ if(on.breathe){h+=3.2*Math.sin(t*2*Math.PI/3.6);const b=t%3.6;bl=1-.94*bump(b,.3,.36,.4,.48)}
+ return{x,bd,hd,pitch,h,hp,bl,ball:dir>0?B+20:A-20,bo:S(t,t0-.12,t0+.05)*(1-S(t,T-.35,T-.1))}};
+const sg=v=>Math.abs(v)<.12?(v<0?-.12:.12):v;
+const draw=(t,dir)=>{const p=pose(t,dir),by=212-p.h,rot=p.x/38*180/Math.PI;
+ $('stage').innerHTML=`<rect x="-2000" y="306" width="5000" height="54" fill="#d95f1c"/>
+ <g opacity="${p.bo}"><ellipse cx="${p.ball}" cy="309" rx="24" ry="5" fill="#a94410"/><circle cx="${p.ball}" cy="284" r="23" fill="#ffd9c2"/><path d="M${p.ball-22} 279q22 12 44 0" stroke="${K}" stroke-width="4" fill="none"/></g>
+ <ellipse cx="${p.x}" cy="309" rx="62" ry="7" fill="#a94410"/>
+ <g transform="rotate(${p.pitch*Math.sign(p.bd||1)} ${p.x} 268)">
+  <path d="M${p.x} 268L${p.x-sg(p.bd)*(20+ -p.h*.35)} ${(268+by)/2+8}L${p.x} ${by}" fill="none" stroke="${D}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(${p.x} ${by}) scale(${sg(p.bd)} 1)"><rect x="-54" y="-46" width="108" height="66" rx="27" fill="${W}"/><path d="M-54-19v12a27 27 0 0 0 27 27h54a27 27 0 0 0 27-27v-6q-54 18-108-6z" fill="${G}"/><rect x="-26" y="-34" width="30" height="8" rx="4" fill="${D}"/><circle cx="26" cy="-14" r="8" fill="#f47a35"/></g>
+  <g transform="translate(${p.x} ${by-52})"><rect x="-9" y="-12" width="18" height="24" fill="${D}"/>
+  <g transform="scale(${sg(p.hd)} 1) rotate(${p.hp} 0 -4)"><path d="M-24-74L-34-104" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cx="-34" cy="-106" r="6" fill="${K}"/>
+  <path d="M-62-10v-20a50 50 0 0 1 50-50h24a50 50 0 0 1 50 50v20a8 8 0 0 1-8 8h-108a8 8 0 0 1-8-8z" fill="${W}"/><path d="M-62-24v14a8 8 0 0 0 8 8h108a8 8 0 0 0 8-8v-14z" fill="${G}"/>
+  <circle cx="33" cy="-36" r="27" fill="${K}"/><g transform="translate(36 -36) scale(1 ${p.bl})"><circle r="17" fill="${L}"/><circle cx="4" r="9" fill="${K}"/><circle cx="9" cy="-6" r="4.5" fill="${W}"/></g></g></g>
+ </g>
+ <g transform="rotate(${rot} ${p.x} 268)"><circle cx="${p.x}" cy="268" r="38" fill="${K}"/><circle cx="${p.x}" cy="268" r="22" fill="${W}"/><path d="M${p.x-22} 268h44M${p.x} 246v44" stroke="${D}" stroke-width="5"/></g>`};
+let clock=2.1,cyc=1,last=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=true;
+const tick=n=>{if(run&&vis){clock+=Math.min(.05,(n-last)/1000);if(clock>=T){clock-=T;cyc=-cyc}draw(clock,cyc)}last=n;requestAnimationFrame(tick)};
+const say=m=>$('say').textContent=m;
+const sync=()=>{$('chips').innerHTML=M.map(m=>`<button id="c-${m[0]}" data-k="${m[0]}" aria-pressed="${on[m[0]]}">${m[1]}</button>`).join('');$('play').textContent=run?'止める':'動かす';draw(clock,cyc)};
+$('chips').onclick=e=>{const k=e.target.dataset.k;if(!k)return;on[k]=!on[k];const m=M.find(m=>m[0]===k);say(on[k]?`「${m[1]}」をつけました。${m[2]}`:`「${m[1]}」をはずしました。`);sync();$('c-'+k).focus()};
+const setAll=v=>{for(const m of M)on[m[0]]=v;clock=.4;say(v?'6つとも入っています。1つずつはずして、いちばん効いているものを探してください。':'同じ場所へ着きますが、ただの移動に見えます。1つずつ足してみてください。');sync()};
+$('none').onclick=()=>setAll(false);$('all').onclick=()=>setAll(true);
+$('play').onclick=()=>{run=!run;sync()};
+say('6つとも入っています。1つずつはずして、いちばん効いているものを探してください。');sync();
+const ro=new ResizeObserver(()=>{fit();draw(clock,cyc)});ro.observe($('stage'));const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting});io.observe($('stage'));requestAnimationFrame(tick);
+
+// 形の図
+const P=[['産業用の機械',10,12,25,8,false],['この系統',68,66,62,72,false],['キャラクター',88,92,72,100,true]];
+let mouth=false;const v=i=>+$('s-'+i).value/100;
+const face=()=>{const hw=100+130*v('head'),hh=66+96*v('head'),r=4+v('round')*(hh/2-4),er=9+v('eye')*hh*.3,bw=170-40*v('head'),bh=128-44*v('head'),by=338-bh,hy=by-14-hh,ey=hy+er+8+(hh-2*er-(mouth?26:16))*C(v('low'),0,1),br=4+v('round')*(bh/2-4);
+ $('face').innerHTML=`<rect width="420" height="400" rx="16" fill="#f47a35"/><rect y="352" width="420" height="48" fill="#d95f1c"/><ellipse cx="210" cy="372" rx="${bw/2+24}" ry="8" fill="#a94410"/>
+ <rect x="${210-bw/2-16}" y="312" width="24" height="60" rx="${4+v('round')*8}" fill="${K}"/><rect x="${210+bw/2-8}" y="312" width="24" height="60" rx="${4+v('round')*8}" fill="${K}"/>
+ <rect x="${210-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="${br}" fill="${W}"/><rect x="${210-bw*.22}" y="${by+bh*.35}" width="${bw*.44}" height="8" rx="4" fill="${G}"/><circle cx="210" cy="${by+bh*.68}" r="7" fill="#f47a35"/>
+ <rect x="200" y="${by-18}" width="20" height="22" fill="${D}"/><path d="M${210+hw*.28} ${hy+6}l8-34" stroke="${D}" stroke-width="5" stroke-linecap="round"/><circle cx="${218+hw*.28}" cy="${hy-30}" r="6" fill="${K}"/>
+ <rect x="${210-hw/2}" y="${hy}" width="${hw}" height="${hh}" rx="${r}" fill="${W}"/>
+ ${mouth?[-1,1].map(d=>`<circle cx="${210+d*hw*.23}" cy="${ey}" r="${er*.72}" fill="${K}"/><circle cx="${210+d*hw*.23+er*.2}" cy="${ey-er*.24}" r="${er*.22}" fill="${W}"/><path d="M${210+d*hw*.23-er*.6} ${ey-er*.72-9}q${er*.6}-9 ${er*1.2} 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')+`<path d="M196 ${Math.min(hy+hh-16,ey+er*.55)}q14 14 28 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`:`<circle cx="210" cy="${ey}" r="${er}" fill="${K}"/><circle cx="210" cy="${ey}" r="${er*.64}" fill="${L}"/><circle cx="210" cy="${ey}" r="${er*.34}" fill="${K}"/><circle cx="${210+er*.24}" cy="${ey-er*.26}" r="${er*.16}" fill="${W}"/>`}`;
+ $('mouth').setAttribute('aria-pressed',mouth)};
+const preset=p=>{['head','eye','low','round'].forEach((k,i)=>$('s-'+k).value=p[i+1]);mouth=p[5];face()};
+$('pre').innerHTML=P.map((p,i)=>`<button id="p-${i}" data-i="${i}">${p[0]}</button>`).join('');
+$('pre').onclick=e=>{const i=e.target.dataset.i;if(i)preset(P[i])};
+for(const k of['head','eye','low','round'])$('s-'+k).oninput=face;
+$('mouth').onclick=()=>{mouth=!mouth;face()};preset(P[1]);
+
+// 骨組み
+const kin=[['BB-8','球＋半球','<circle cx="100" cy="112" r="44" fill="#fff"/><path d="M68 64a32 32 0 0 1 64 0z" fill="#fff"/><circle cx="106" cy="50" r="8" fill="#17181a"/>','手本は犬。操演の Herring は、アンテナを直してもらう場面で、耳をかいてほしい犬のように頭を差し出した。'],
+['D-O','円すい＋1輪','<circle cx="86" cy="118" r="38" fill="#17181a"/><circle cx="86" cy="118" r="20" fill="#fff"/><path d="M86 96L96 58" stroke="#3a3e44" stroke-width="7"/><path d="M80 34l62 24-62 24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M80 34L66 22M80 34L70 14" stroke="#17181a" stroke-width="3"/>','手本はアヒルのひなと、人を怖がる保護犬。頭には、目鼻のある顔がほとんどない。'],
+['WALL·E','箱＋双眼鏡','<rect x="62" y="78" width="76" height="60" rx="5" fill="#fff"/><path d="M46 156l12-34h16l8 34zM154 156l-12-34h-16l-8 34z" fill="#17181a"/><path d="M100 78V54" stroke="#3a3e44" stroke-width="8"/><g fill="#fff" stroke="#17181a" stroke-width="4"><rect x="60" y="28" width="38" height="30" rx="12" transform="rotate(-9 79 43)"/><rect x="102" y="28" width="38" height="30" rx="12" transform="rotate(9 121 43)"/></g><circle cx="81" cy="43" r="7" fill="#17181a"/><circle cx="119" cy="43" r="7" fill="#17181a"/>','先に決まったのは「ごみを固める」仕事。箱の形も履帯も、そこから来ている。'],
+['BDX','大きな頭＋2本足','<rect x="52" y="28" width="96" height="50" rx="16" fill="#fff"/><circle cx="82" cy="54" r="9" fill="#17181a"/><circle cx="118" cy="54" r="9" fill="#17181a"/><path d="M64 28L54 10M136 28l10-18" stroke="#17181a" stroke-width="4" stroke-linecap="round"/><path d="M100 78v14" stroke="#3a3e44" stroke-width="10"/><rect x="72" y="88" width="56" height="28" rx="10" fill="#fff"/><path d="M82 114l-12 18 10 18M118 114l12 18-10 18" stroke="#3a3e44" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M64 153h26M110 153h26" stroke="#17181a" stroke-width="8" stroke-linecap="round"/>','高さ66cm。機能ではなく、演技のしやすさから形と関節を決めた。首だけで4軸ある。'],
+['LOVOT','2つの球','<circle cx="100" cy="106" r="46" fill="#fff"/><circle cx="100" cy="56" r="35" fill="#fff"/><circle cx="87" cy="58" r="7" fill="#17181a"/><circle cx="113" cy="58" r="7" fill="#17181a"/><rect x="93" y="10" width="14" height="16" rx="6" fill="#17181a"/><path d="M52 126v24M148 126v24" stroke="#17181a" stroke-width="10" stroke-linecap="round"/>','抱き上げやすさから出た形。何かの動物ではなく「新しい生き物」を目指した。']];
+$('kin').innerHTML=kin.map(k=>`<div><svg viewBox="0 0 200 172" role="img" aria-label="${k[0]}の形を単純にした図">${k[2]}</svg><h3>${k[0]}</h3><p><b>${k[1]}</b></p><p>${k[3]}</p></div>`).join('');
+
+// 頭の傾き
+const ball=(hx,hy,r,car='')=>`<svg viewBox="0 0 200 190" aria-hidden="true"><path d="M10 172h180" stroke="#a94410" stroke-width="5"/>${car}<circle cx="100" cy="126" r="44" fill="#fff"/><circle cx="100" cy="126" r="19" fill="${G}"/><g transform="translate(${hx} ${hy}) rotate(${r})"><path d="M-33 0v-6a33 33 0 0 1 66 0v6z" fill="#fff" stroke="#f47a35" stroke-width="4"/><circle cx="12" cy="-16" r="10" fill="${K}"/><circle cx="15" cy="-19" r="3" fill="#fff"/></g></svg>`;
+const turn='<path d="M30 40q-14 50 18 104" fill="none" stroke="#17181a" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M20 52l11-16 12 15" fill="none" stroke="#17181a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+$('poses').innerHTML=[[ball(100,79,0),'基本の姿勢'],[ball(126,85,24),'<b>前に倒して走る</b><br>やる気がある'],[ball(140,103,62),'<b>頭を落とす</b><br>悲しい'],[ball(75,85,-24,turn),'<b>曲がる側へ倒す</b><br>落ち着いている'],[ball(125,85,24,turn),'<b>曲がる側と逆に倒す</b><br>おどけている']].map(p=>`<figure>${p[0]}<figcaption>${p[1]}</figcaption></figure>`).join('');
+$('bars').innerHTML='<p style="margin-bottom:6px"><b>かわいいと答えた割合</b></p>'+[['写真だけ（「まあまあ」）',20,1],['うずまき 毎秒30cm',80],['ぶつかって下がり、向きを変える 毎秒50cm',75],['うずまき 毎秒10cm',70],['急な変化のない速い動き',0,1]].map(b=>`<div class="bar${b[2]?' off':''}"><span>${b[0]}</span><div><i style="width:${b[1]*.8}%"></i>${b[1]}%</div></div>`).join('');
+
+// 音（このページで合成。R2-D2 の声ではない）。[始まり, 長さ, 高さ(Hz)の列]
+const E=[['うれしい',[[0,.13,[900,1350]],[.17,.13,[1050,1600]],[.35,.42,[1300,2200,1750]]],'短く跳ねて、上がります。'],['悲しい',[[0,.5,[900,960,560]],[.6,.75,[640,600,300]]],'ゆっくり、下がります。'],['驚いた',[[0,.08,[700,800]],[.13,.45,[800,2300,2500]]],'一気に上がって、止まります。'],['たずねる',[[0,.18,[760,680]],[.24,.16,[680,760]],[.46,.38,[700,760,1400]]],'終わりだけ、上がります。']];
+let emo=0,bend=true,ac,playing=[];
+const at=(f,u)=>{const n=(f.length-1)*u,i=Math.min(f.length-2,Math.floor(n)),k=n-i,s=k*k*(3-2*k);return f[i]*Math.pow(f[i+1]/f[i],s)},hz=(f,u)=>bend?at(f,u):880;
+const wave=()=>{const X=t=>34+t*270,Y=f=>200-Math.log2(f/250)*50;
+ $('wave').innerHTML=`<rect width="420" height="230" rx="16" fill="#f47a35"/><g font-size="14" font-weight="700" fill="${K}"><text x="14" y="26">高い</text><text x="14" y="218">低い</text><text x="406" y="218" text-anchor="end">時間</text></g>`+E[emo][1].map(([a,d,f])=>`<polyline points="${Array.from({length:25},(_,i)=>X(a+d*i/24)+','+Y(hz(f,i/24))).join(' ')}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+ $('wave').setAttribute('aria-label',`「${E[emo][0]}」の音の高さの変わり方。${bend?E[emo][2]:'高さは一定です。'}`);
+ $('emo').innerHTML=E.map((e,i)=>`<button id="e-${i}" data-i="${i}" aria-pressed="${i===emo}">${e[0]}</button>`).join('');$('bend').setAttribute('aria-pressed',bend)};
+const beep=()=>{ac??=new AudioContext();ac.resume();for(const o of playing)try{o.stop()}catch{}playing=[];const t0=ac.currentTime+.05;
+ for(const[a,d,f]of E[emo][1]){const o=ac.createOscillator(),g=ac.createGain(),n=48;o.type=bend?'triangle':'square';o.frequency.setValueCurveAtTime(Float32Array.from({length:n},(_,i)=>hz(f,i/(n-1))*(bend?1+.018*Math.sin(i/(n-1)*d*2*Math.PI*9):1)),t0+a,d);const v=bend?.16:.05;g.gain.setValueAtTime(0,t0+a);g.gain.linearRampToValueAtTime(v,t0+a+.02);g.gain.setValueAtTime(v,t0+a+d-.04);g.gain.linearRampToValueAtTime(0,t0+a+d);o.connect(g).connect(ac.destination);o.start(t0+a);o.stop(t0+a+d);playing.push(o)}};
+const heard=()=>$('hear').textContent=bend?`「${E[emo][0]}」：${E[emo][2]}`:`「${E[emo][0]}」の抑揚をはずしました。長さと間だけで、気持ちが分かりますか。`;
+$('emo').onclick=e=>{const i=e.target.dataset.i;if(!i)return;emo=+i;wave();$('e-'+i).focus();heard();beep()};
+$('bend').onclick=()=>{bend=!bend;wave();heard();beep()};wave();
+
+// 2体の関係
+const PR=[['1体','6.58','7.01','1体だけです。'],['ならぶだけ','6.54','7.42','2体いますが、互いを見ていません。写真では1体のときと差がなく、動画では少し上がりました。'],['見つめ合う','6.99','7.86','同じ2体が、互いを見ています。写真でも動画でも、これが一番高くなりました。']];let pr=2;
+const bot=(x,look)=>`<g transform="translate(${x} 0)"><ellipse cx="0" cy="203" rx="44" ry="6" fill="#a94410"/><rect x="-37" y="152" width="15" height="50" rx="7" fill="${K}"/><rect x="22" y="152" width="15" height="50" rx="7" fill="${K}"/><rect x="-26" y="124" width="52" height="58" rx="18" fill="${W}"/><rect x="-6" y="112" width="12" height="16" fill="${D}"/><g transform="rotate(${look*5} 0 112)"><rect x="-44" y="46" width="88" height="70" rx="26" fill="${W}"/><circle cx="${look*17}" cy="84" r="20" fill="${K}"/><circle cx="${look*20}" cy="84" r="12" fill="${L}"/><circle cx="${look*22}" cy="84" r="6.5" fill="${K}"/></g></g>`;
+const pair=()=>{$('pair').innerHTML=`<rect width="420" height="230" rx="16" fill="#f47a35"/><rect y="198" width="420" height="32" fill="#d95f1c"/>`+(pr===0?bot(210,0):pr===1?bot(140,0)+bot(280,0):bot(145,1)+bot(275,-1));$('pair').setAttribute('aria-label',PR[pr][3]);
+ $('pairs').innerHTML=PR.map((q,i)=>`<button id="q-${i}" data-i="${i}" aria-pressed="${i===pr}">${q[0]}</button>`).join('');$('pairsay').innerHTML=`<b>写真 ${PR[pr][1]}点、動画 ${PR[pr][2]}点</b>（10点満点）<br>${PR[pr][3]}`};
+$('pairs').onclick=e=>{const i=e.target.dataset.i;if(!i)return;pr=+i;pair();$('q-'+i).focus()};pair();
+$('count').innerHTML=[6.67,7.23,6.94,6.57,6.42,6.16,6.03,5.82,5.74,5.35].map((m,i)=>{const h=m*17,x=8+i*41;return`<g><title>${i+1}体：${m.toFixed(2)}点</title><rect x="${x-3}" y="20" width="41" height="180" fill="transparent"/><path d="M${x} 190v${-(h-4)}q0-4 4-4h27q4 0 4 4v${h-4}z" fill="var(${i===1?'--hot':'--mute'})"/><text x="${x+17.5}" y="${182-h}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${m.toFixed(1)}</text><text x="${x+17.5}" y="210" text-anchor="middle" font-size="14" fill="var(--ink)">${i+1}${i===0||i===9?'体':''}</text></g>`}).join('')+'<path d="M4 190h412" stroke="var(--ink)" stroke-width="1.5"/>';
+
+const R=[['BB-8 の制作（StarWars.com 2015）','https://www.starwars.com/news/droid-dreams-how-neal-scanlan-and-the-star-wars-the-force-awakens-team-brought-bb-8-to-life'],['BB-8 の頭の傾き、「動物のように」（Popular Science 2015）','https://www.popsci.com/qa-how-to-create-robot-icon/'],['BB-8 の操演者 Herring（StarWars.com 2018）','https://www.starwars.com/news/bb-8-and-porg-puppeteer-brian-herring-on-his-journey-to-the-last-jedi'],['D-O の由来（SYFY WIRE 2020）','https://www.syfy.com/syfy-wire/star-wars-the-rise-of-skywalker-art-book-d-o'],['WALL·E と Luxo（SlashFilm 2008）','https://www.slashfilm.com/interview-andrew-stanton/'],['WALL·E の双眼鏡（Hollywood Reporter）','https://www.hollywoodreporter.com/news/wall-e-director-andrew-stanton-film-was-inspired-by-amazon-apple-1279519'],['LOVOT 根津孝太氏・前編（MONOist 2019）','https://monoist.itmedia.co.jp/mn/articles/1905/09/news001.html'],['LOVOT 根津孝太氏・後編（MONOist 2019）','https://monoist.itmedia.co.jp/mn/articles/1905/15/news006.html'],['BDX：Grandia ほか 2025','https://arxiv.org/abs/2501.05204'],['Olaf：Disney 2025','https://arxiv.org/abs/2512.16705'],['ELEGNT 2025','https://arxiv.org/abs/2501.12493'],['車の顔と赤ちゃんの特徴：Miesler ほか 2011','https://ijdesign.org/index.php/IJDesign/article/view/1023'],['考えるそぶり：Takayama ほか 2011','https://www.wendyju.com/publications/151r-takayama.pdf'],['動きのかわいさ：菅野ほか 2015','https://www.jstage.jst.go.jp/article/jjske/14/2/14_315/_article'],['丸さと色：Berque・大倉ほか（先行研究の紹介部分）','https://par.nsf.gov/servlets/purl/10557499'],['人型の頭の大きさ：Guidi ほか 2024','https://usiena-air.unisi.it/retrieve/055f3ba4-6dd5-4fa8-8461-a1337de56484/ecce2024-15.pdf'],['157種のロボットの顔（IEEE Spectrum）','https://spectrum.ieee.org/what-people-see-in-157-robot-faces'],['ひとみのない目：Cozmo（Fortune 2016）','https://fortune.com/2016/06/27/anki-pixar-dreamworks-robot-games/'],['Cozmo の目と性格（TechRadar）','https://www.techradar.com/news/how-to-make-a-robot-with-a-real-personality'],['R2-D2 の声：Ben Burtt（StarWars.com）','https://www.starwars.com/news/5-iconic-star-wars-sound-effects-and-how-they-were-made-starwars-com'],['R2-D2 の声の作り方（Tufts 大学）','https://sites.tufts.edu/starwarssound/sound-people-or-worse/'],['電子音と感情：Read・Belpaeme 2012（IEEE Spectrum）','https://spectrum.ieee.org/beep-boop-teaching-robots-to-communicate-like-r2d2'],['ロボットアームの音：Zhang ほか 2021','https://arxiv.org/abs/2104.02191'],['D-O はよちよち歩きの子ども：Scanlan（Cheat Sheet 2019）','https://www.cheatsheet.com/news/star-wars-the-rise-of-skywalker-daisy-ridley-believes-new-toddler-droid-d-o-brings-fierce-competition-to-baby-yoda.html/'],['2体のかわいさ：塩見・林・入戸野 2023','https://doi.org/10.1371/journal.pone.0290433'],['弱いロボット：岡田美智男（ASCII.jp）','https://ascii.jp/elem/000/001/900/1900968/'],['弱いロボット：岡田美智男（東洋経済オンライン）','https://toyokeizai.net/articles/-/671355'],['まちがえるロボット：Mirnig ほか 2017','https://doi.org/10.3389/frobt.2017.00021'],['多くのロボットの写真のかわいさ：Perugia ほか 2026（要旨のみ）','https://doi.org/10.1145/3757279.3785591'],['「かわいい」感情：入戸野 2026','https://www.ccb.osaka-u.ac.jp/wpccb_handle/wp-content/uploads/2026/03/NittonoHiroshi2026JP.pdf']];
+$('refs').innerHTML=R.map(r=>`<li><a href="${r[1]}">${r[0]}</a></li>`).join('');
+}</script></body></html>

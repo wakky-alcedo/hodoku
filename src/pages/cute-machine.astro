@@ -1,0 +1,18 @@
+---
+// 見た目も操作も1枚で完結したページを、そのまま出す。足すのはサイトへ戻るリンクと、検索や共有のための情報だけ
+import html from '../standalone/cute-machine.html?raw';
+import { SITE } from '../site.ts';
+const title = `機械っぽいのに、かわいい | ${SITE.name}`;
+const description = 'BB-8 や D-O は、機械らしいのになぜかわいいのか。デザイン、動き、音、関係に分けて、動かしながらくらべます。';
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const head = `<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:site_name" content="${SITE.name}"><meta property="og:url" content="${url}">`;
+const page = html
+  .replace(/<title>.*?<\/title>/, () => head)
+  .replace(/<meta name="claude:search"[^>]*>\n?/, '')
+  .replace('<h1>', () => `<p style="margin:0 0 20px;font-size:15px"><a href="/#articles">${SITE.name}の一覧へ</a></p>\n<h1>`);
+---
+<Fragment set:html={page} />
