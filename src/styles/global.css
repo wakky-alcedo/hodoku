@@ -93,3 +93,4 @@ textarea { width: 100%; min-height: 8rem; padding: .8rem 1rem; border: 1.5px sol
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+.film { display: flex; align-items: center; justify-content: center; gap: .6em; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-weight: 700; cursor: pointer; }

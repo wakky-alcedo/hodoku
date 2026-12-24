@@ -36,7 +36,7 @@ test('特許データの形がそろい、記事が使う特許はすべて登�
     assert.match(n, /^\d{7}$/); assert.ok(p.url.includes(n)); assert.match(p.issued, /^\d{4}-\d\d-\d\d$/); assert.match(p.checked, /^\d{4}-\d\d-\d\d$/);
     const rank = Object.keys(BASIS), order = p.works.map((w) => rank.indexOf(w.basis));
     assert.deepEqual(order, [...order].sort((a, b) => a - b), `${n} の作品は根拠の強い順に並べる`);
-    for (const w of p.works) { assert.match(w.url, /^https:\/\/www\.teamlab\.art\/jp\/(w|ew)\/[^/]+\/$/); assert.ok(w.proof.length > 10, n); }
+    for (const w of p.works) { assert.match(w.url, /^https:\/\/www\.teamlab\.art\/jp\/(w|ew)\/[^/]+\/$/); assert.ok(w.proof.length > 10, n); if (w.video) assert.match(w.video.id, /^[\w-]{11}$/); }
     for (const c of p.claims) assert.equal(new Set(c.parts.map((x) => x.id)).size, c.parts.length);
   }
   for (const f of readdirSync('src/content/patents')) {

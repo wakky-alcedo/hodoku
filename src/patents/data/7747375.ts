@@ -2,8 +2,10 @@ import type { Patent } from '../../lib/claim.ts';
 export default {
   number: '7747375', name: '液体容器、発光制御システム、及び発光制御方法', issued: '2025-10-01', checked: '2026-12-24',
   url: 'https://patents.google.com/patent/JP7747375B1/ja',
-  works: [],
-  worksNote: '公報には、2024年11月14日に「GC Corporate Center」で関連する作品を公開したとありますが、作品名はありません。公報が描くのは、茶室のような空間にたくさんの光を吊り、器の動きに合わせて光らせる演出です。公式サイトの《共鳴する茶 - 動的定常色》に近いものの、器を回すという説明は見つからず、特定はできていません。',
+  works: [
+    { title: '共鳴する茶 - 動的定常色', url: 'https://www.teamlab.art/jp/ew/tea-spontaneousorder-gc/', basis: 'guess', note: '器を持ち上げると茶が強く輝き、周りの茶や光の球が続いて光る作品です。',
+      proof: '公報は、2024年11月14日に「GC Corporate Center」で関連する作品を公開した、と書いていますが、作品名はありません。公式ページのアドレスに「gc」と付くことから、その会場の作品と見ています。同じく「gc」の付く《メガリス》は、会場を持つジーシーが設置を発表した作品と同じ名前です。ただし、請求項1の中心である「器を回す」動きは、公式の説明に出てきません。', source: 'https://prtimes.jp/main/html/rd/p/000000012.000098557.html' },
+  ],
   guide: {
     title: 'グラスを回した向きに、まわりの光が応える', cue: 'push', widget: 'glass',
     scene: '飲み物の入った器を手の中で回すと、器の外にある照明が、回した向きに応じて変わります。',

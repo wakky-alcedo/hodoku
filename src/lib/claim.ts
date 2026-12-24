@@ -11,7 +11,7 @@ export const BASIS = {
 } as const;
 export type Basis = keyof typeof BASIS;
 /** 特許と結びつく作品。根拠の強い順に並べる。proof には、なぜ結びつくと言えるか、どこが弱いかを書く */
-export interface Work { title: string; url: string; basis: Basis; note: string; proof: string; /** 根拠を読めるページ */ source?: string }
+export interface Work { title: string; url: string; basis: Basis; note: string; proof: string; /** 根拠を読めるページ */ source?: string; /** 公式チャンネルの動画。look には見るところを書く */ video?: { id: string; title: string; look: string } }
 /** 図鑑で何をきっかけに変わるかの分け方。push=触る・動かす、place=位置で決まる、watch=見ているだけ */
 export type Cue = 'push' | 'place' | 'watch';
 /** 図鑑のページに出す説明。公報を読んで自分の言葉で書く */
