@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import PatentOverview from '../../../components/PatentOverview.astro';
 import Widget from '../../../components/Widget.astro';
-import { getPatent, patents } from '../../../patents/index.ts';
+import { getPatent, getThumb, patents } from '../../../patents/index.ts';
 export const getStaticPaths = () => [...patents.keys()].map((number) => ({ params: { number } }));
 const p = getPatent(Astro.params.number!), g = p.guide;
 const deep = (await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft)).filter((e) => e.data.patents.includes(p.number));
@@ -14,6 +14,7 @@ const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return 
   <article>
     <header class="head">
       <p class="meta"><a href="/patents/#all">特許の図鑑</a></p>
+      <div class="th" set:html={getThumb(p.number)} />
       <h1>{g.title}</h1>
       <p class="meta">特許第{p.number}号「{p.name}」</p>
     </header>
@@ -46,6 +47,7 @@ const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return 
 <style>
   .head { max-width: var(--prose); margin: clamp(2.5rem, 7vw, 5rem) auto 2rem; }
   h1 { font-size: clamp(1.875rem, 1.3rem + 2.6vw, 2.875rem); line-height: 1.35; margin: .5rem 0 1rem; }
+  .th { max-width: 18rem; margin-block: 1rem; } .th :global(svg) { width: 100%; height: auto; border-radius: 10px; }
   .meta, .d { color: var(--sub); font-size: .9375rem; }
   .prose h2 { margin-block: 4rem 1rem; }
   summary { cursor: pointer; color: var(--ai-text); }

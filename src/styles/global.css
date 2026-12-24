@@ -9,6 +9,7 @@
   --ai-text: #2650b8; --akane-text: #b8302c; --moegi-text: #14704f;
   --ai-soft: #dfe8fb; --kihada-soft: #fbeecb; --moegi-soft: #d8f0e6;
   --moon: #f3d374; --night: #26304a; --on-ai: #ffffff;
+  --glow-ai: #7ea2ff; --glow-akane: #ff7d86; --glow-moegi: #5fd6a8; /* 夜の背景（--night）に置く光。明暗どちらのモードでも同じ */
   --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
   --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
   --prose: 40rem; --wide: 54rem;

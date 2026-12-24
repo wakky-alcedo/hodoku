@@ -24,7 +24,7 @@ npm run build    # dist/ に出力
 
 ## 特許を図鑑に1件足す
 
-`src/patents/data/<特許番号>.ts` を1つ置くと、`/patents/no/<番号>/` のページと一覧への掲載が自動でできる。
+`src/patents/data/<特許番号>.ts` と、一覧の絵 `src/patents/thumbs/<特許番号>.svg`（160×100。仕組みを自分で描く。公式の写真は使わず、写しもしない）を置くと、`/patents/no/<番号>/` のページと一覧への掲載が自動でできる。
 
 - `claims`：請求項の要素。`text` は公報の原文どおり、`plain` は自分の言いかえ
 - `works`：関連する作品。公報に手がかりがあれば `gazette`、仕組みや会場からの推定なら `guess`。見つからなければ空にして、分かっていることを `worksNote` に書く

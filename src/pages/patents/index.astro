@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import type { Cue } from '../../lib/claim.ts';
-import { getPatent, patents } from '../../patents/index.ts';
+import { getPatent, getThumb, patents } from '../../patents/index.ts';
 const all = (await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const cues: [Cue, string, string][] = [
   ['push', '触ったり動かしたりすると応える', '押す、弾く、回すといった動きをセンサで調べます。'],
@@ -20,6 +20,7 @@ const list = [...patents.values()];
     <ol class="list">
       {all.map(({ id, data }) => (
         <li><a href={`/patents/${id}/`}>
+          <span class="th" set:html={getThumb(data.patents[0])} />
           <span class="q">{data.question}</span>
           <b>{data.title}</b>
           <span class="d">作品：{data.patents.flatMap((n) => getPatent(n).works.map((w) => `《${w.title}》${w.basis === 'guess' ? '（推定）' : ''}`)).join('、') || '見つかっていません'}</span>
@@ -33,9 +34,10 @@ const list = [...patents.values()];
       <section>
         <h3>{name}</h3>
         <p class="d">{about}</p>
-        <ul class="list">
+        <ul class="cards">
           {list.filter((p) => p.guide.cue === cue).map((p) => (
             <li><a href={`/patents/no/${p.number}/`}>
+              <span class="th" set:html={getThumb(p.number)} />
               <b>{p.guide.title}</b>
               <span class="d">{p.works.length ? `作品：《${p.works[0].title}》${p.works[0].basis === 'guess' ? '（推定）' : ''}` : '作品：特定できていません'}</span>
               <span class="d">特許第{p.number}号</span>
@@ -44,7 +46,7 @@ const list = [...patents.values()];
         </ul>
       </section>
     ))}
-    <p class="src">チームラボとは関係のない、個人の学習用の解説です。この図鑑は、別の作者による<a href="https://teamlab-patent-atlas.vercel.app/">Patent Atlas</a>に触発されて作りました。もっと多くの特許を見わたせます。このサイトの文章、図、分け方は、公報を読んで新しく作ったものです。</p>
+    <p class="src">チームラボとは関係のない、個人の学習用の解説です。絵は仕組みを表したもので、作品の写しではありません。実際の姿は、各ページのリンクから公式サイトで見られます。この図鑑は、別の作者による<a href="https://teamlab-patent-atlas.vercel.app/">Patent Atlas</a>に触発されて作りました。もっと多くの特許を見わたせます。このサイトの文章、図、分け方は、公報を読んで新しく作ったものです。</p>
   </div>
 </Base>
 <style>
@@ -54,7 +56,13 @@ const list = [...patents.values()];
   .list li:last-child { border-bottom: 1px solid var(--line); }
   .list a { display: grid; gap: .25rem; padding: 1.5rem 0; color: var(--ink); text-decoration: none; }
   .q, .d, .src { color: var(--sub); font-size: .9375rem; line-height: 1.75; }
-  section .list { margin-block: 1rem 3rem; } section .list b { font-size: 1.125rem; }
+  .cards { list-style: none; padding: 0; margin-block: 1.25rem 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
+  .cards li { margin: 0; }
+  .cards a { display: grid; gap: .3rem; color: var(--ink); text-decoration: none; }
+  .cards b { font-size: 1.125rem; margin-top: .4rem; } .cards a:hover b { color: var(--ai-text); }
+  .prose > section { max-width: var(--wide); }
+  .th :global(svg) { width: 100%; height: auto; border-radius: 10px; }
+  .list .th { width: 11rem; margin-bottom: .5rem; }
   .prose h2 { margin-block: 4rem 1rem; }
   b { font: 700 1.375rem/1.5 var(--display); }
   .list a:hover b { color: var(--ai-text); }

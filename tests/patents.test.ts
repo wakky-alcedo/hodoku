@@ -46,6 +46,8 @@ test('図鑑の全件に説明と図があり、近い特許の番号も登録�
   for (const [n, p] of patents) {
     const g = p.guide;
     assert.ok(existsSync(`src/widgets/${g.widget}.ts`), `${n} の図 ${g.widget}`);
+    const svg = readFileSync(`src/patents/thumbs/${n}.svg`, 'utf8');
+    assert.ok(svg.startsWith('<svg viewBox="0 0 160 100" aria-hidden="true">') && !/<script|<image|href/.test(svg), `${n} の絵`);
     assert.ok(g.title && g.scene && g.problem && g.idea && g.key && g.how.length >= 3, n);
     for (const s of g.see) { assert.notEqual(s.number, n); getPatent(s.number); }
     assert.ok(p.works.length || p.worksNote, `${n} は作品も手がかりも無い`);
