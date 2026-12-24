@@ -1,9 +1,10 @@
 ---
 /** 本文の前に置く全体像。作品 → 困りごと → 工夫 → 読む順番。作品は src/patents/data/ の works から出す */
 import type { Patent } from '../lib/claim.ts';
-interface Props { scene: string; problem: string; idea: string; patents: Patent[]; steps: { slug: string; text: string }[] }
-const { scene, problem, idea, patents, steps } = Astro.props;
+interface Props { scene: string; problem: string; idea: string; patents: Patent[]; steps?: { slug: string; text: string }[] }
+const { scene, problem, idea, patents, steps = [] } = Astro.props;
 const basis = { gazette: '公報に手がかりあり', guess: '仕組みや会場からの推定' };
+const notes = patents.flatMap((p) => p.worksNote ?? []);
 const works = patents.flatMap((p) => p.works.map((w) => ({ ...w, number: p.number })));
 ---
 <section class="ov" aria-labelledby="overview">
@@ -14,12 +15,12 @@ const works = patents.flatMap((p) => p.works.map((w) => ({ ...w, number: p.numbe
       <p>{scene}</p>
       {works.length ? (
         <ul>{works.map((w) => <li><a href={w.url}>{w.title}</a>{patents.length > 1 && <span>（特許第{w.number}号）</span>}<br /><span>{w.note}［{basis[w.basis]}］</span></li>)}</ul>
-      ) : <p>公報と公式サイトの説明からは、結びつく作品を見つけられませんでした。</p>}
+      ) : <p class="m">{notes.join('') || '公報と公式サイトの説明からは、結びつく作品を見つけられませんでした。'}</p>}
     </dd>
     <dt>何に困っていたか</dt><dd><p>{problem}</p></dd>
     <dt>どう解いたか</dt><dd><p>{idea}</p></dd>
-    <dt>このあとの順番</dt>
-    <dd><ol>{steps.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ol></dd>
+    {steps.length > 0 && <><dt>このあとの順番</dt>
+    <dd><ol>{steps.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ol></dd></>}
   </dl>
   {works.some((w) => w.basis === 'guess') && <p class="n">「推定」は、作品の公式の説明と特許の仕組みをくらべて結びつけたものです。チームラボが対応を示したものではありません。</p>}
 </section>
@@ -28,7 +29,7 @@ const works = patents.flatMap((p) => p.works.map((w) => ({ ...w, number: p.numbe
   h2 { font-size: 1.375rem; margin: 0 0 1.25rem; }
   dl { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 1.25rem 1.5rem; margin: 0; }
   dt { font-weight: 700; } dd { margin: 0; } p { margin: 0; }
-  ul, ol { margin: 0; padding-left: 1.4em; } ul { margin-top: .75rem; } li + li { margin-top: .4rem; }
+  ul, ol { margin: 0; padding-left: 1.4em; } ul, .m { margin-top: .75rem; } li + li { margin-top: .4rem; }
   span, .n { color: var(--sub); font-size: .9375rem; } .n { margin-top: 1.5rem; }
   @media (max-width: 600px) { dl { grid-template-columns: 1fr; gap: .3rem; } dd { margin-bottom: 1.1rem; } }
 </style>

@@ -1,8 +1,9 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { apparentHz, colorAt, colorDwell, colorSegments } from '../src/lib/strobe.ts';
 import { coversAll, mistakes, type Patent } from '../src/lib/claim.ts';
+import { assign, mapColor, nextBeat, onBeam, within } from '../src/lib/patent-demos.ts';
 import { getPatent, patents } from '../src/patents/index.ts';
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
@@ -40,4 +41,25 @@ test('特許データの形がそろい、記事が使う特許はすべて登�
     const head = readFileSync(`src/content/patents/${f}`, 'utf8').split('---')[1];
     for (const n of head.match(/^patents: \[(.*)\]$/m)![1].match(/\d{7}/g)!) getPatent(n);
   }
+});
+test('図鑑の全件に説明と図があり、近い特許の番号も登録されている', () => {
+  for (const [n, p] of patents) {
+    const g = p.guide;
+    assert.ok(existsSync(`src/widgets/${g.widget}.ts`), `${n} の図 ${g.widget}`);
+    assert.ok(g.title && g.scene && g.problem && g.idea && g.key && g.how.length >= 3, n);
+    for (const s of g.see) { assert.notEqual(s.number, n); getPatent(s.number); }
+    assert.ok(p.works.length || p.worksNote, `${n} は作品も手がかりも無い`);
+  }
+});
+test('音は、動いた時刻より前にならず、必ず合図の時刻に鳴る', () => {
+  for (let t = 0; t < 6; t += 0.13) { const s = nextBeat(t, 0.75); assert.ok(s >= t - 1e-6 && s - t < 0.75); near(s / 0.75, Math.round(s / 0.75), 1e-9); }
+  near(nextBeat(1.5, 0.75), 1.5);
+});
+test('順番にずらすと3色が必ずそろい、まとめると1色になる', () => {
+  for (let s = 0; s < 9; s++) { assert.equal(new Set([0, 1, 2].map((i) => assign(i, s, 3, false))).size, 3); assert.equal(new Set([0, 1, 2].map((i) => assign(i, s, 3, true))).size, 1); }
+});
+test('光の筋は前にあるものだけに当たり、色の地図は端でも範囲を出ない', () => {
+  assert.equal(onBeam(0, 100, 10, 20), true); assert.equal(onBeam(0, 100, 30, 20), false); assert.equal(onBeam(0, -100, 0, 20), false);
+  assert.deepEqual([mapColor('stripes', 0, 0), mapColor('stripes', 1, 0), mapColor('ring', 0.5, 0.5), mapColor('ring', 0, 0)], [0, 2, 0, 2]);
+  assert.deepEqual(within([[0, 0], [3, 4], [9, 9]], 0, 5), [0, 1]);
 });

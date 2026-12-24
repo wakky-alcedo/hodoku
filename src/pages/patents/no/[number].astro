@@ -1,0 +1,53 @@
+---
+/** 図鑑の1件。src/patents/data/<番号>.ts を置くと、自動でページができる。順番は、全体像 → 動かす → 手順 → 請求項 */
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PatentOverview from '../../../components/PatentOverview.astro';
+import Widget from '../../../components/Widget.astro';
+import { getPatent, patents } from '../../../patents/index.ts';
+export const getStaticPaths = () => [...patents.keys()].map((number) => ({ params: { number } }));
+const p = getPatent(Astro.params.number!), g = p.guide;
+const deep = (await getCollection('patents', ({ data }) => import.meta.env.DEV || !data.draft)).filter((e) => e.data.patents.includes(p.number));
+const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return `${y}年${m}月${d}日`; };
+---
+<Base title={g.title} description={g.idea} reading>
+  <article>
+    <header class="head">
+      <p class="meta"><a href="/patents/#all">特許の図鑑</a></p>
+      <h1>{g.title}</h1>
+      <p class="meta">特許第{p.number}号「{p.name}」</p>
+    </header>
+    <PatentOverview scene={g.scene} problem={g.problem} idea={g.idea} patents={[p]} />
+    <div class="prose">
+      <h2>動かして確かめる</h2>
+      <Widget name={g.widget} {...g.opts}><p>図を動かすには JavaScript を有効にしてください。{g.idea}</p></Widget>
+      <p class="d">仕組みを見やすくするため、数値、色、動きは説明用に決めています。</p>
+      <h2>どう動くか</h2>
+      <ol>{g.how.map((h) => <li>{h}</li>)}</ol>
+      <h2>特許の中心</h2>
+      <p>{g.key}</p>
+      {p.claims.map((c) => (
+        <>
+          <h3>請求項{c.n}（{c.subject}）の条件</h3>
+          <p>次のすべてがそろったものを指しています。</p>
+          <ol type="A">{c.parts.map((x) => <li>{x.plain}</li>)}</ol>
+          <details><summary>公報の原文を読む</summary><blockquote>{c.parts.map((x) => <p>{x.text}</p>)}</blockquote></details>
+        </>
+      ))}
+      <h2>次に読む</h2>
+      <ul>
+        {deep.map((e) => <li><a href={`/patents/${e.id}/`}>{e.data.title}</a><br /><span class="d">この特許をくわしく読む解説です。約{e.data.minutes}分</span></li>)}
+        {g.see.map((s) => <li><a href={`/patents/no/${s.number}/`}>{getPatent(s.number).guide.title}</a><br /><span class="d">{s.why}</span></li>)}
+      </ul>
+      <p class="d src"><a href={p.url}>公報の原文（Google Patents）</a>　公報の発行 {day(p.issued)}　原文を読んだ日 {day(p.checked)}<br />チームラボとは関係のない、個人の学習用の解説です。侵害になるかどうかや、いまも権利が続いているかは判断していません。</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .head { max-width: var(--prose); margin: clamp(2.5rem, 7vw, 5rem) auto 2rem; }
+  h1 { font-size: clamp(1.875rem, 1.3rem + 2.6vw, 2.875rem); line-height: 1.35; margin: .5rem 0 1rem; }
+  .meta, .d { color: var(--sub); font-size: .9375rem; }
+  .prose h2 { margin-block: 4rem 1rem; }
+  summary { cursor: pointer; color: var(--ai-text); }
+  .src { margin-top: 4rem; }
+</style>
