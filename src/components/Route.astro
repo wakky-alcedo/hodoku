@@ -1,0 +1,45 @@
+---
+/** 解説の道すじ。now なしで全体の地図、now（1から）ありで「いまどこか」の細い帯になる。
+    more は、答えを伏せておきたい間は書かず、最後のまとめで足す */
+interface Step { name: string; note: string; more?: string; to?: string }
+interface Props { steps: Step[]; now?: number; label?: string }
+const { steps, now, label = 'この解説の道すじ' } = Astro.props;
+if (now !== undefined && !steps[now - 1]) throw new Error(`Route: now=${now} の段階がありません`);
+---
+{now === undefined ? (
+  <nav class="route full" aria-label={label}>
+    <ol>{steps.map((s, i) => (
+      <li><span class="n" aria-hidden="true">{i + 1}</span>
+        <b>{s.to ? <a href={`#${s.to}`}>{s.name}</a> : s.name}</b>
+        <span class="note">{s.note}</span>
+        {s.more && <span class="more">{s.more}</span>}
+      </li>
+    ))}</ol>
+  </nav>
+) : (
+  <div class="route strip" role="img" aria-label={`${label}：全${steps.length}段階の${now}つ目「${steps[now - 1].name}」`}>
+    {steps.map((s, i) => <span class:list={['s', { on: i + 1 === now, done: i + 1 < now }]}>{s.name}</span>)}
+  </div>
+)}
+<style>
+  .route { max-width: var(--wide) !important; }
+  .full { margin-block: 2.5rem; }
+  .full ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.75rem 0; }
+  .full li { position: relative; margin: 0; padding: 3rem 1.25rem 0 0; line-height: 1.7; }
+  .full li::before { content: ''; position: absolute; top: 1.05rem; left: 0; right: 0; border-top: 2px solid var(--ai); }
+  .full li:last-child::before { right: auto; width: 1rem; }
+  .n { position: absolute; top: 0; left: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ai); color: var(--on-ai); display: grid; place-items: center; font: 700 1rem/1 var(--display); }
+  .full b { display: block; font-family: var(--display); font-size: 1.1875rem; }
+  .note { display: block; font-size: .9375rem; }
+  .more { display: block; font-size: .9375rem; margin-top: .5rem; color: var(--sub); }
+  .strip { max-width: var(--prose) !important; display: flex; gap: .3rem; margin-block: -.4rem 2rem; font-size: .8125rem; line-height: 1.5; }
+  .s { flex: 1; border-top: 4px solid var(--line); padding-top: .35rem; color: var(--sub); }
+  .s.done { border-color: var(--ai-soft); }
+  .s.on { border-color: var(--ai); color: var(--ai-text); font-weight: 700; }
+  @media (max-width: 620px) {
+    .full ol { grid-template-columns: 1fr; gap: 0; }
+    .full li { padding: 0 0 1.5rem 3.2rem; }
+    .full li::before, .full li:last-child::before { top: 0; bottom: 0; left: 1.05rem; right: auto; width: 0; border-top: 0; border-left: 2px solid var(--ai); }
+    .full li:last-child::before { display: none; }
+  }
+</style>

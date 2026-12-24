@@ -8,12 +8,12 @@ const rounds = [
   { at: 315, options: [135, 45, 90, 315], why: '月は太陽に近い方向にあるので、光っている側はほとんど向こうを向いています。左の縁だけが細く見えます。' },
 ];
 define('hd-moon', class extends Widget {
-  private theta = rad(60);
+  private theta = rad(30); // どのお題の答えにもならない位置から始める
   private shown = true;
   protected setup() {
     const predict = this.dataset.mode === 'predict';
     this.innerHTML = `<p class="ask"></p><div class="cols"><div><svg class="top" viewBox="0 0 400 320" role="img" aria-label="宇宙の上から見た、太陽の光と地球と月の位置"></svg><p class="note" style="margin:0">宇宙から見おろした図（大きさと距離は実際とちがいます）</p></div><div><svg class="view" viewBox="-110 -100 220 200" style="max-height:15rem" role="img" aria-label="地球から見た月"></svg><p class="note" style="margin:0;text-align:center">地球（日本）から見た月</p></div></div>
-      ${predict ? '<div class="row opts"></div>' : `<label class="range"><span>月の位置</span><input type="range" min="0" max="359" value="60" aria-label="月の位置（太陽の方向からの角度）"><output></output></label><div class="row"><button type="button" class="btn play">1か月を再生</button></div>`}
+      ${predict ? '<div class="row opts"></div>' : `<label class="range"><span>月の位置</span><input type="range" min="0" max="359" value="30" aria-label="月の位置（太陽の方向からの角度）"><output></output></label><div class="row"><button type="button" class="btn play">1か月を再生</button></div>`}
       <p class="say" aria-live="polite"></p>${predict ? '<div class="row"><button type="button" class="btn go" hidden>次の位置へ</button></div>' : '<div class="tasks"></div>'}`;
     const top = this.$<SVGSVGElement>('.top');
     top.innerHTML = `<g stroke="var(--kihada)" stroke-width="2" fill="none">${[40, 100, 160, 220, 280].map((y) => `<path d="M396 ${y}H346m9-5l-9 5l9 5"/>`).join('')}</g><text x="396" y="22" text-anchor="end" font-size="14">太陽の光</text>

@@ -20,7 +20,9 @@ npm run build    # dist/ に出力
 3. `src/content/articles/<slug>.mdx` を書く。`<Widget name="<名前>" />` で図が入り、そのページだけで読み込まれる
 4. 書きかけは frontmatter に `draft: true`（本番ビルドから外れる）
 
-使える部品：`Choice`（予想の質問）、`Widget`（図）、`Evidence`（根拠と限界）、`Aside`（折りたたむ補足）、`OwnWords`（自分の言葉で説明）。
+書く順番と点検の観点は、記事「わかりやすい解説とは何か」の「1本の記事を組み立てる」と「このサイトの約束」。調べた記録は `research/explanation/` にある。
+
+使える部品：`Route`（全体の道すじ。`now={2}` を付けると「いまどこか」の帯になる）、`Choice`（予想の質問）、`Widget`（図）、`Evidence`（根拠と限界）、`Aside`（折りたたむ補足）、`OwnWords`（自分の言葉で説明）。
 
 ## 特許を図鑑に1件足す
 
